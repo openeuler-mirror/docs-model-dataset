@@ -512,7 +512,7 @@ async def main_async():
         'base_url': 'http://localhost:15070',
         'model_name': '/remote-home1/fyyuan/tool_research/models/QwQ-32B',
         'input_file': '../data/processed/units_prs_merged.jsonl',
-        'output_dir': './evaluation_results',
+        'output_dir': '../logs/evaluation_results',
         'max_concurrency': 20
     }
     

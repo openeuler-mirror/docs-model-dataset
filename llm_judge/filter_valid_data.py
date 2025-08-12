@@ -135,7 +135,7 @@ def generate_label_report(label_distribution: Dict[str, int], output_file: str):
 def main():
     parser = argparse.ArgumentParser(description='筛选有效数据并统计标签分布')
     parser.add_argument('input_file', help='输入的JSONL文件路径')
-    parser.add_argument('--output-dir', default='./filtered_data', help='输出目录')
+    parser.add_argument('--output-dir', default='../data/filtered_data', help='输出目录')
     parser.add_argument('--save-valid', action='store_true', help='是否保存有效数据到新文件')
     
     args = parser.parse_args()
