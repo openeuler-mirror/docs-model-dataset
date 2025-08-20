@@ -5,9 +5,12 @@
 每个unit导出格式：
 ==== PR:xxx File:xxx ====
 [TYPE: add/delete/modify]
-[BEFORE]
+[CONTEXT BEFORE]
 xxx
-[AFTER]
+[CHANGES]
+BEFORE: xxx
+AFTER: xxx
+[CONTEXT AFTER]
 xxx
 ------------------------
 """
@@ -36,13 +39,25 @@ def export_diff_txt(input_file, output_txt):
             change_type = unit.get('change_type', 'unknown')
             before = unit.get('remove_content', '')
             after = unit.get('add_content', '')
+            context_before = unit.get('context_before', '')
+            context_after = unit.get('context_after', '')
             
             out.write(f"==== PR:{pr_number} File:{file_path} ====" + "\n")
             out.write(f"[TYPE: {change_type}]" + "\n")
-            out.write("[BEFORE]\n")
-            out.write(before.strip() + "\n")
-            out.write("[AFTER]\n")
-            out.write(after.strip() + "\n")
+            
+            # 添加上下文信息
+            if context_before.strip():
+                out.write("[CONTEXT BEFORE]\n")
+                out.write(context_before.strip() + "\n")
+            
+            out.write("[CHANGES]\n")
+            out.write("BEFORE: " + before.strip() + "\n")
+            out.write("AFTER: " + after.strip() + "\n")
+            
+            if context_after.strip():
+                out.write("[CONTEXT AFTER]\n")
+                out.write(context_after.strip() + "\n")
+            
             out.write("------------------------\n\n")
     print(f"已导出对比txt: {output_txt}")
 
