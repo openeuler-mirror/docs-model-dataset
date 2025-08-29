@@ -13,30 +13,49 @@ import threading
 from queue import Queue
 
 DOCUMENT_QUALITY_TAGS = [
-    {"id": 1, "primary": "错别字", "secondary": "英文错别字", "detail": "专业名词大小写错误（专业名词写法错误）", "unit": "句子", "importance": "高"},
-    {"id": 2, "primary": "错别字", "secondary": "英文错别字", "detail": "同一单词大小写不一致", "unit": "章节", "importance": "中"},
-    {"id": 3, "primary": "错别字", "secondary": "中文错别字", "detail": "中文相似字或词写错，如'阈值'写成'阀值'", "unit": "句子", "importance": "高"},
-    {"id": 4, "primary": "错别字", "secondary": "中文错别字", "detail": "键盘误触造成多余文字，句子不通顺", "unit": "句子", "importance": "中"},
-    {"id": 5, "primary": "超链接错误", "secondary": "超链接错误", "detail": "超链接文字描述有误", "unit": "超链接", "importance": "中"},
-    {"id": 6, "primary": "超链接错误", "secondary": "超链接错误", "detail": "外链缺少书名号", "unit": "超链接", "importance": "高"},
-    {"id": 7, "primary": "标点符号错误", "secondary": "空格错误", "detail": "句末或短语末有多余空格", "unit": "句子/代码行", "importance": "中"},
-    {"id": 8, "primary": "标点符号错误", "secondary": "空格错误", "detail": "中文文字之间无空格", "unit": "句子", "importance": "中"},
-    {"id": 9, "primary": "标点符号错误", "secondary": "空格错误", "detail": "中英混排时，英文单词前后无空格", "unit": "句子", "importance": "高"},
-    {"id": 10, "primary": "标点符号错误", "secondary": "空格错误", "detail": "中文标点前后无空格（运算符和章节符除外）", "unit": "句子", "importance": "高"},
-    {"id": 11, "primary": "标点符号错误", "secondary": "空格错误", "detail": "英文标点前无空格，后最多一个空格", "unit": "句子", "importance": "中"},
-    {"id": 12, "primary": "标点符号错误", "secondary": "标点符号错误", "detail": "英文代码示例中含中文标点（注释除外）", "unit": "句子", "importance": "中"},
-    {"id": 13, "primary": "标点符号错误", "secondary": "标点符号错误", "detail": "成对标点不完整", "unit": "段落", "importance": "中"},
-    {"id": 14, "primary": "标点符号错误", "secondary": "标点符号错误", "detail": "段落中中英文标点混用", "unit": "段落", "importance": "高"},
-    {"id": 15, "primary": "标点符号错误", "secondary": "标点符号错误", "detail": "中文字段使用英文标点", "unit": "句子", "importance": "高"},
-    {"id": 16, "primary": "标点符号错误", "secondary": "标点符号错误", "detail": "同一级内容结尾标点一致性", "unit": "章节内容", "importance": "高"},
-    {"id": 17, "primary": "标点符号错误", "secondary": "标点符号错误", "detail": "表格/列表结尾符号一致性", "unit": "表格", "importance": "中"},
-    {"id": 18, "primary": "标点符号错误", "secondary": "标点符号错误", "detail": "同一级内容换行格式不一致", "unit": "段落", "importance": "中"},
-    {"id": 19, "primary": "标点符号错误", "secondary": "标点符号错误", "detail": "顿号'、'用于并列词语停顿", "unit": "句子", "importance": "中"},
-    {"id": 20, "primary": "标点符号错误", "secondary": "标点符号错误", "detail": "代码中的注释符号错误", "unit": "代码", "importance": "中"},
-    {"id": 21, "primary": "风格问题", "secondary": "风格问题", "detail": "图片插入位置错误，文本有重叠", "unit": "", "importance": "中"},
-    {"id": 22, "primary": "风格问题", "secondary": "风格问题", "detail": "上下文行间距不一致", "unit": "", "importance": "中"},
-    {"id": 23, "primary": "其他", "secondary": "其他分类", "detail": "不属于以上任何分类", "unit": "", "importance": "中"},
+    # ===== 拼写类 =====
+    {"label_id": 1, "type": "拼写-英文大小写规范", "detail": "英文单词大小写错误或不一致（含专有名词、同词多种写法）", "unit": "句子/章节"},
+    {"label_id": 2, "type": "拼写-中文相似字错误", "detail": "中文相似字或词写错，如'阈值'写成'阀值'", "unit": "句子"},
+    {"label_id": 3, "type": "拼写-中文误触多余字", "detail": "键盘误触造成多余文字，句子不通顺", "unit": "句子"},
+
+    # ===== 超链接类 =====
+    {"label_id": 4, "type": "超链接-描述与格式错误", "detail": "超链接文字描述或格式（如缺少书名号）错误", "unit": "超链接"},
+
+    # ===== 空格类 =====
+    {"label_id": 5, "type": "空格-中英文与标点空格错误", "detail": "中英文混排、标点、句尾等空格使用不规范", "unit": "句子/代码行"},
+
+    # ===== 标点类 =====
+    {"label_id": 6, "type": "标点-代码中含中文标点", "detail": "英文代码示例中含中文标点（注释除外）", "unit": "句子"},
+    {"label_id": 7, "type": "标点-中文用英文标点", "detail": "中文字段错误使用英文标点", "unit": "句子"},
+    {"label_id": 8, "type": "标点-同级内容结尾一致性", "detail": "同一级内容结尾标点不一致", "unit": "章节内容"},
+    {"label_id": 9, "type": "标点-表格列表结尾一致性", "detail": "表格/列表结尾符号不一致", "unit": "表格"},
+    {"label_id": 10, "type": "标点-顿号使用错误", "detail": "顿号'、'使用不当", "unit": "句子"},
+    {"label_id": 11, "type": "标点-其他错误", "detail": "成对标点缺失、中英文标点混用、注释符错误等", "unit": "句子/段落/代码"},
+
+    # ===== 格式 & 版式类 =====
+    {"label_id": 12, "type": "格式-换行不一致", "detail": "同一级内容换行格式不一致", "unit": "段落"},
+    {"label_id": 13, "type": "版式-排版错误", "detail": "图片位置、行间距等排版错误", "unit": "文档"},
+
+    # ===== 内容优化类 =====
+    {"label_id": 14, "type": "内容-语义与表达优化", "detail": "句子表达不清晰或有歧义，需要优化", "unit": "句子/段落"},
+    {"label_id": 15, "type": "内容-结构优化", "detail": "文档结构或标题层级混乱，需要调整", "unit": "章节/文档"},
+    {"label_id": 16, "type": "内容-完整性补充", "detail": "缺失的信息或步骤，需要补充", "unit": "句子/段落"},
+    {"label_id": 17, "type": "内容-冗余与精简", "detail": "存在重复或无效内容，应精简", "unit": "句子/段落"},
+    {"label_id": 18, "type": "内容-标题优化", "detail": "标题不准确、不精炼或层级不合理", "unit": "标题"},
+    {"label_id": 19, "type": "内容-术语与技术准确性", "detail": "专业术语、参数、路径、命令等不准确", "unit": "句子/段落"},
+
+    # ===== 标记与代码类 =====
+    {"label_id": 20, "type": "标记-文档标记规范化", "detail": "Markdown/HTML/XML/注释/元数据等标记不规范", "unit": "文档/代码块"},
+    {"label_id": 21, "type": "标记-代码块规范", "detail": "代码块缺少语言标识或格式不正确", "unit": "代码块"},
+
+    # ===== 文件与路径类 =====
+    {"label_id": 22, "type": "文件-命名与路径规范", "detail": "文件名、路径或扩展名使用不一致/错误", "unit": "文件"},
+
+    # ===== 兜底类 =====
+    {"label_id": 23, "type": "其他", "detail": "不属于以上任何类别的情况", "unit": "文档/句子"}
 ]
+
+
 
 # 配置日志
 logging.basicConfig(
@@ -114,22 +133,26 @@ class AsyncDocumentQualityEvaluator:
         
         return full_document, original_content, modified_content
     
-    def create_prompt(self, sample: Dict) -> str:
-        """创建评估提示词"""
+    # 合并式提示词已废弃（改为 create_validity_prompt 与 create_classification_prompt 分步使用）
+    
+    def create_validity_prompt(self, sample: Dict) -> str:
+        """创建仅用于有效性判断的提示词（步骤1）"""
         full_doc, original, modified = self.construct_context(sample)
-        
-        # 构建标签描述
+        # 构建标签描述，让模型了解什么样的修改是有意义的
         tags_description = ""
         for tag in DOCUMENT_QUALITY_TAGS:
-            tags_description += f"{tag['id']}. {tag['primary']}-{tag['secondary']}: {tag['detail']}\n"
+            tags_description += f"{tag['label_id']}. {tag['type']}: {tag['detail']} ({tag['unit']})\n"
         
-        prompt = f"""你是一位专业的技术文档优化模型训练师。你现在的任务是**评估一条文档变更是否具备“教学价值”**，是否可以被用作训练文档优化模型的示例。
-## 你的目标
-从“教学角度”出发，判断以下文档修改是否具有以下价值：
-- 是否展示了明确的优化模式（如错别字修复、表达更清晰、结构更合理）
-- 是否具有普遍适用性（不是个别风格偏好，而是通用写作原则）
-- 是否能教会模型如何写出更好、可维护的技术文档
-如果修改满足上述任一项，说明它是「有效优化样本」；否则，即便内容合理，也不一定值得模型学习，视为「无效训练样本」。
+        prompt = f"""你是一位专业的技术文档优化模型训练师。请只完成"步骤1 有效性判断"，不要进行分类。
+
+## 参考标准
+以下是我们定义的23个文档质量优化标签，用于指导你判断什么样的修改是有意义的：
+{tags_description}
+
+## 有效性判断原则
+基于上述标签体系，判断本次修改是否具备足够的优化教学价值：
+- 如果修改属于上述标签中的某一类，说明它是「有效优化样本」
+- 如果修改过于细微、不具普适性，或属于编辑者个人偏好，则视为「无效训练样本」
 
 ## 文档内容
 ### 完整上下文：
@@ -138,38 +161,60 @@ class AsyncDocumentQualityEvaluator:
 - **修改前内容**：{original}
 - **修改后内容**：{modified}
 
-## 评估任务
-
+## 评估任务（仅执行步骤1）
 ### 步骤1：判断是否具备训练价值（is_valid）
-判断本次修改是否具备足够的优化教学价值，是否能成为一个有代表性的模型学习样本。
+基于上述标签体系，判断本次修改是否具备足够的优化教学价值：
 
-有效修改的常见类型包括但不限于：
-- 改进用词表达，使句子更清晰
-- 修复语法、拼写、标点、空格、术语格式等
-- 提升结构条理（如并列表达一致性、排版统一）
-- 增添关键上下文、示例或澄清含义
+有效修改特征（通常对应上述标签）：
+- 改进用词表达，使句子更清晰（对应标签14：内容-语义与表达优化）
+- 修复语法、拼写、标点、空格、术语格式等（对应标签1-11：拼写/超链接/空格/标点类）
+- 提升结构条理，如并列表达一致性、排版统一（对应标签12-13：格式与版式类）
+- 增添关键上下文、示例或澄清含义（对应标签16：内容-完整性补充）
+- 优化结构与标题层级（对应标签15/18：内容-结构优化/标题优化）
+- 规范化文档标记和代码块（对应标签20-21：标记类）
 
-无效修改通常包括：
-- 内容等价，修改过于细微（如换行位置）
+无效修改特征（不属于上述标签范围）：
+- 内容等价，修改过于细微（如换行位置、空格数量微调）
 - 编辑者习惯或风格差异，不具普适优化规律
 - 仅格式或标点微调，缺乏学习价值
 - 删除/替换造成信息缺失
+- 属于个人写作偏好，不具通用性
 
+## 输出要求
+请严格返回如下JSON，仅包含有效性判断：
+{{
+"is_valid": true/false,
+"valid_reason": "为什么是有效/无效"
+}}
+"""
+        return prompt
 
-### 步骤2：若有效，请分类标签匹配（label_id, label_name）
-请从下列 23 个优化类型标签中选出最贴合的一项，用于指导下游模型学习不同类别的优化策略。
+    def create_classification_prompt(self, sample: Dict) -> str:
+        """创建仅用于分类的提示词（步骤2），仅在有效时调用"""
+        full_doc, original, modified = self.construct_context(sample)
+        tags_description = ""
+        for tag in DOCUMENT_QUALITY_TAGS:
+            tags_description += f"{tag['label_id']}. {tag['type']}: {tag['detail']} ({tag['unit']})\n"
+        prompt = f"""你是一位专业的技术文档优化模型训练师。该修改已被判定为“具备训练价值”。请只完成“步骤2 分类标签匹配”。
+
+## 文档内容（用于参考分类）：
+### 完整上下文：
+{full_doc}
+### 修改详情：
+- **修改前内容**：{original}
+- **修改后内容**：{modified}
+
+## 步骤2：从下列 23 个优化类型标签中选择最贴合的一项
 {tags_description}
 
 ## 输出要求
-请严格按照以下JSON格式输出评估结果：
+请严格返回如下JSON，仅包含分类信息：
 {{
-"is_valid": true/false,
-"valid_reason": "详细说明为什么这个修改是有效/无效的",
-"label_id": "标签编号(1-22)，如果无效则为null",
-"label_name": "标签名称，如'中文错别字'，如果无效则为null",
-"label_reason": "解释为什么选择这个标签分类，如果无效则为null"
+"label_id": "1-23",
+"label_name": "标签名称",
+"label_reason": "为何选择此标签"
 }}
-        """
+"""
         return prompt
         
     async def call_model_async(self, session: aiohttp.ClientSession, prompt: str) -> str:
@@ -268,16 +313,45 @@ API地址: {self.base_url}
     async def evaluate_sample_async(self, session: aiohttp.ClientSession, sample: Dict) -> Tuple[Dict, EvaluationResult]:
         """异步评估单个样本"""
         try:
-            # 创建prompt
-            prompt = self.create_prompt(sample)
-            
-            # 调用模型
-            model_output = await self.call_model_async(session, prompt)
-            
-            # 解析结果
-            result = self.parse_model_output(model_output)
-            
-            return sample, result
+            # 第一步：先进行有效性判断
+            validity_prompt = self.create_validity_prompt(sample)
+            validity_output = await self.call_model_async(session, validity_prompt)
+            validity_result = self.parse_model_output(validity_output)
+
+            # 若无效，直接返回（不进行分类）
+            if not validity_result.is_valid:
+                # 记录提示词
+                sample = {**sample, 'prompts': {'validity': validity_prompt, 'classification': None}}
+                return sample, EvaluationResult(
+                    is_valid=False,
+                    valid_reason=validity_result.valid_reason,
+                    label_id=None,
+                    label_name=None,
+                    label_reason=None,
+                    error=validity_result.error,
+                    raw_output=validity_result.raw_output
+                )
+
+            # 第二步：仅对有效样本进行分类
+            classification_prompt = self.create_classification_prompt(sample)
+            classification_output = await self.call_model_async(session, classification_prompt)
+            classification_result = self.parse_model_output(classification_output)
+
+            # 记录提示词
+            sample = {**sample, 'prompts': {'validity': validity_prompt, 'classification': classification_prompt}}
+
+            # 合并结果：有效性来自第一步，分类来自第二步
+            merged = EvaluationResult(
+                is_valid=True,
+                valid_reason=validity_result.valid_reason,
+                label_id=classification_result.label_id,
+                label_name=classification_result.label_name,
+                label_reason=classification_result.label_reason,
+                error=classification_result.error,
+                raw_output=classification_result.raw_output
+            )
+
+            return sample, merged
             
         except Exception as e:
             # 将评估失败的样本信息写入error.log文件
@@ -349,7 +423,8 @@ unit_id: {sample.get('unit_id')}
                 'label_name': result.label_name,
                 'label_reason': result.label_reason,
                 'error': result.error
-            }
+            },
+            'prompts': sample.get('prompts')
         }
         
         # 线程安全写入JSONL
@@ -508,12 +583,12 @@ async def main_async():
     """异步主函数"""
     # 配置参数
     config = {
-        'api_key': "EMPTY",
-        'base_url': 'http://localhost:15070',
-        'model_name': '/remote-home1/fyyuan/tool_research/models/QwQ-32B',
+        'api_key': os.getenv('API_KEY', 'EMPTY'),
+        'base_url': os.getenv('BASE_URL', 'http://localhost:15070'),
+        'model_name': os.getenv('MODEL_NAME', '/remote-home1/fyyuan/tool_research/models/QwQ-32B'),
         'input_file': '../data/processed/units_prs_merged.jsonl',
         'output_dir': '../logs/evaluation_results',
-        'max_concurrency': 20
+        'max_concurrency': int(os.getenv('MAX_CONCURRENCY', '20'))
     }
     
     # 创建异步评估器
