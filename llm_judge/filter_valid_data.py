@@ -2,6 +2,11 @@
 # -*- coding: utf-8 -*-
 """
 筛选有效数据并统计标签分布
+
+新增：按 evaluation.category 将数据分三类导出：
+- auto_pass（自动通过）：票数≥80% 且 avg_prob≥0.8
+- weak_consensus（弱一致）：默认N=5时，票数=3
+- confusing（易混淆）：票数≤2 或未能形成有效投票
 """
 
 import json
@@ -34,14 +39,12 @@ def load_jsonl_data(file_path: str) -> List[Dict]:
         return []
 
 def filter_valid_data(data: List[Dict]) -> List[Dict]:
-    """筛选有效数据"""
+    """筛选有效数据（保持原有逻辑：只要有效且有label即算有效）"""
     valid_data = []
     invalid_count = 0
     
     for record in data:
         evaluation = record.get('evaluation', {})
-        
-        # 检查是否为有效数据
         if (evaluation.get('is_valid', False) and 
             evaluation.get('label_id') is not None and
             evaluation.get('label_name') is not None):
@@ -51,9 +54,24 @@ def filter_valid_data(data: List[Dict]) -> List[Dict]:
     
     print(f"有效数据: {len(valid_data)} 条")
     print(f"无效数据: {invalid_count} 条")
-    print(f"有效率: {len(valid_data)/(len(valid_data)+invalid_count)*100:.1f}%")
+    total = len(valid_data) + invalid_count
+    if total > 0:
+        print(f"有效率: {len(valid_data)/total*100:.1f}%")
     
     return valid_data
+
+def split_by_category(valid_data: List[Dict]) -> Tuple[List[Dict], List[Dict], List[Dict]]:
+    """按 evaluation.category 分为 auto_pass / weak_consensus / confusing"""
+    auto_pass, weak_consensus, confusing = [], [], []
+    for record in valid_data:
+        category = record.get('evaluation', {}).get('category')
+        if category == 'auto_pass':
+            auto_pass.append(record)
+        elif category == 'weak_consensus':
+            weak_consensus.append(record)
+        elif category == 'confusing':
+            confusing.append(record)
+    return auto_pass, weak_consensus, confusing
 
 def analyze_label_distribution(valid_data: List[Dict]) -> Tuple[Dict[str, int], Dict[str, str]]:
     """分析标签分布"""
@@ -74,12 +92,12 @@ def analyze_label_distribution(valid_data: List[Dict]) -> Tuple[Dict[str, int], 
     return dict(label_counter), label_id_to_name
 
 def save_valid_data(valid_data: List[Dict], output_file: str):
-    """保存有效数据到新的JSONL文件"""
+    """保存数据到新的JSONL文件"""
     try:
         with open(output_file, 'w', encoding='utf-8') as f:
             for record in valid_data:
                 f.write(json.dumps(record, ensure_ascii=False) + '\n')
-        print(f"有效数据已保存到: {output_file}")
+        print(f"数据已保存到: {output_file}")
     except Exception as e:
         print(f"保存文件失败: {e}")
 
@@ -115,7 +133,9 @@ def main():
     parser = argparse.ArgumentParser(description='筛选有效数据并统计标签分布')
     parser.add_argument('input_file', help='输入的JSONL文件路径')
     parser.add_argument('--output-dir', default='../data/filtered_data', help='输出目录')
-    parser.add_argument('--save-valid', action='store_true', help='是否保存有效数据到新文件')
+    parser.add_argument('--save-valid', action='store_true', help='是否保存有效数据到新文件（自动通过）')
+    parser.add_argument('--save-weak', action='store_true', help='是否保存弱一致数据到新文件')
+    parser.add_argument('--save-confusing', action='store_true', help='是否保存易混淆数据到新文件')
     
     args = parser.parse_args()
     
@@ -145,10 +165,19 @@ def main():
     # 生成时间戳
     timestamp = datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
     
-    # 保存有效数据（可选）
+    # 按类别分割
+    auto_pass, weak_consensus, confusing = split_by_category(valid_data)
+
+    # 保存数据（可选）
     if args.save_valid:
         valid_data_file = os.path.join(args.output_dir, f'valid_data_{timestamp}.jsonl')
-        save_valid_data(valid_data, valid_data_file)
+        save_valid_data(auto_pass, valid_data_file)
+    if args.save_weak:
+        weak_file = os.path.join(args.output_dir, f'weak_consensus_{timestamp}.jsonl')
+        save_valid_data(weak_consensus, weak_file)
+    if args.save_confusing:
+        confusing_file = os.path.join(args.output_dir, f'confusing_{timestamp}.jsonl')
+        save_valid_data(confusing, confusing_file)
     
     # 生成标签分布报告
     report_file = os.path.join(args.output_dir, f'label_distribution_{timestamp}.txt')
@@ -157,7 +186,7 @@ def main():
     # 打印简要统计
     print(f"\n简要统计:")
     print(f"总样本数: {len(data)}")
-    print(f"有效样本数: {len(valid_data)}")
+    print(f"有效样本数: {len(valid_data)} (auto_pass={len(auto_pass)}, weak={len(weak_consensus)}, confusing={len(confusing)})")
     print(f"标签种类数: {len(label_distribution)}")
     print(f"结果保存在: {args.output_dir}")
 

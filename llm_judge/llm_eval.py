@@ -12,47 +12,50 @@ import aiohttp
 import threading
 from queue import Queue
 
-DOCUMENT_QUALITY_TAGS = [
+DOCUMENT_EDIT_LABELS = [
     # ===== 拼写类 =====
-    {"label_id": 1, "type": "拼写-英文大小写规范", "detail": "英文单词大小写错误或不一致（含专有名词、同词多种写法）", "unit": "句子/章节"},
-    {"label_id": 2, "type": "拼写-中文相似字错误", "detail": "中文相似字或词写错，如'阈值'写成'阀值'", "unit": "句子"},
-    {"label_id": 3, "type": "拼写-中文误触多余字", "detail": "键盘误触造成多余文字，句子不通顺", "unit": "句子"},
+    {"label_id": 1, "type": "拼写-英文专业名词大小写", "detail": "英文专业术语、单位、品牌名等的大小写不规范，需要统一为标准形式，如cpu→CPU、api→API、github→GitHub、8gb→8GB、Install.md→install.md", "unit": "句子"},
+    {"label_id": 2, "type": "拼写-英文同词大小写一致", "detail": "同一章节内相同的非专业英文单词大小写不一致，需要统一为同一形式，如test/Test/TEST在同一章节内应统一为test", "unit": "章节"},
+    {"label_id": 3, "type": "拼写-中文相似字错误", "detail": "中文词汇使用了同音字或形近字，需要替换为正确汉字，如区块连→区块链、阀值→阈值、布署→部署", "unit": "句子"},
+    {"label_id": 4, "type": "拼写-中文误触多余字", "detail": "因键盘误操作产生的重复字符，需要删除多余字符，如安装包包→安装包、打开开文档→打开文档", "unit": "句子"},
 
     # ===== 超链接类 =====
-    {"label_id": 4, "type": "超链接-描述与格式错误", "detail": "超链接文字描述或格式（如缺少书名号）错误", "unit": "超链接"},
+    {"label_id": 5, "type": "超链接-描述与格式错误", "detail": "超链接的文字描述与目标不符、格式不规范或地址错误，需要更正链接描述、补充格式标记或修正地址", "unit": "超链接"},
 
     # ===== 空格类 =====
-    {"label_id": 5, "type": "空格-中英文与标点空格错误", "detail": "中英文混排、标点、句尾等空格使用不规范", "unit": "句子/代码行"},
+    {"label_id": 6, "type": "空格-中英文与标点空格错误", "detail": "空格使用不规范，包括纯中文间的多余空格、中英文混排时英文前后缺少空格、中英文标点前后空格不当等问题", "unit": "句子/代码行"},
 
     # ===== 标点类 =====
-    {"label_id": 6, "type": "标点-代码中含中文标点", "detail": "英文代码示例中含中文标点（注释除外）", "unit": "句子"},
-    {"label_id": 7, "type": "标点-中文用英文标点", "detail": "中文字段错误使用英文标点", "unit": "句子"},
-    {"label_id": 8, "type": "标点-同级内容结尾一致性", "detail": "同一级内容结尾标点不一致", "unit": "章节内容"},
-    {"label_id": 9, "type": "标点-表格列表结尾一致性", "detail": "表格/列表结尾符号不一致", "unit": "表格"},
-    {"label_id": 10, "type": "标点-顿号使用错误", "detail": "顿号'、'使用不当", "unit": "句子"},
-    {"label_id": 11, "type": "标点-其他错误", "detail": "成对标点缺失、中英文标点混用、注释符错误等", "unit": "句子/段落/代码"},
+    {"label_id": 7, "type": "标点-中英文标点使用错误", "detail": "中英文标点符号混用，如英文代码中使用中文标点、中文文本中使用英文标点，需要统一标点类型", "unit": "代码行/句子"},
+    {"label_id": 8, "type": "标点-顿号使用错误", "detail": "顿号使用场景不当，应该仅在句子内并列词语间使用顿号，其他场景需改用适当标点", "unit": "句子"},
+    {"label_id": 9, "type": "标点-成对标点缺失", "detail": "成对标点符号缺少一侧，需要补齐缺失的引号、括号、书名号等", "unit": "句子/段落"},
+    {"label_id": 10, "type": "标点-同级内容标点一致", "detail": "同级内容的标点使用不统一，需要调整为相同的标点规则，确保段落结尾、列表项等标点保持一致", "unit": "段落/表格/列表"},
 
     # ===== 格式 & 版式类 =====
-    {"label_id": 12, "type": "格式-换行不一致", "detail": "同一级内容换行格式不一致", "unit": "段落"},
-    {"label_id": 13, "type": "版式-排版错误", "detail": "图片位置、行间距等排版错误", "unit": "文档"},
-
-    # ===== 内容优化类 =====
-    {"label_id": 14, "type": "内容-语义与表达优化", "detail": "句子表达不清晰或有歧义，需要优化", "unit": "句子/段落"},
-    {"label_id": 15, "type": "内容-结构优化", "detail": "文档结构或标题层级混乱，需要调整", "unit": "章节/文档"},
-    {"label_id": 16, "type": "内容-完整性补充", "detail": "缺失的信息或步骤，需要补充", "unit": "句子/段落"},
-    {"label_id": 17, "type": "内容-冗余与精简", "detail": "存在重复或无效内容，应精简", "unit": "句子/段落"},
-    {"label_id": 18, "type": "内容-标题优化", "detail": "标题不准确、不精炼或层级不合理", "unit": "标题"},
-    {"label_id": 19, "type": "内容-术语与技术准确性", "detail": "专业术语、参数、路径、命令等不准确", "unit": "句子/段落"},
-
+    {"label_id": 11, "type": "格式-换行不一致", "detail": "同级内容的换行格式不统一，需要调整为相同的换行逻辑和缩进规范", "unit": "段落"},
+    {"label_id": 12, "type": "版式-视觉排版优化", "detail": "文档中存在影响视觉一致性和阅读体验的排版问题，包括图片位置不当（如遮挡文字、偏离语义位置）、行间距/段落间距不统一、对齐方式混乱等，需调整布局以提升可读性", "unit": "段落/文档"},
     # ===== 标记与代码类 =====
-    {"label_id": 20, "type": "标记-文档标记规范化", "detail": "Markdown/HTML/XML/注释/元数据等标记不规范", "unit": "文档/代码块"},
-    {"label_id": 21, "type": "标记-代码块规范", "detail": "代码块缺少语言标识或格式不正确", "unit": "代码块"},
+    {"label_id": 13, "type": "标记-文档标记规范化", "detail": "文档标记语法错误或格式不统一，包括Markdown、HTML、XML标签语法错误，格式风格不一致，文档内路径描述错误等", "unit": "文档/代码块"},
+    {"label_id": 14, "type": "标记-代码块规范", "detail": "代码块缺语言标识、命令语法错误、注释符号错误等（如“```→```python”“//注释→#注释”）", "unit": "代码块"},
 
     # ===== 文件与路径类 =====
-    {"label_id": 22, "type": "文件-命名与路径规范", "detail": "文件名、路径或扩展名使用不一致/错误", "unit": "文件"},
+    {"label_id": 15, "type": "文件-命名规范", "detail": "文件名语义不当或扩展名错误，需要更正文件名含义或修正扩展名类型，不含文件名大小写错误", "unit": "文件"},
+    {"label_id": 16, "type": "文件-路径规范", "detail": "实际文件路径错误，需要更正为正确的文件系统路径", "unit": "文件"},
 
-    # ===== 兜底类 =====
-    {"label_id": 23, "type": "其他", "detail": "不属于以上任何类别的情况", "unit": "文档/句子"}
+    # ===== 表达类 =====
+    {"label_id": 17, "type": "表达-语义优化", "detail": "句子表达不够准确或流畅，需要优化语义表达以提升内容的准确性和可读性", "unit": "句子/段落"},
+    {"label_id": 18, "type": "表达-冗余精简", "detail": "存在语义重复或冗余表达，需要删除重复内容并精简表述", "unit": "句子/段落"},
+
+    # ===== 结构类 =====
+    {"label_id": 19, "type": "结构-章节顺序优化", "detail": "章节编号或逻辑顺序不合理，需要调整为正确的章节序号和逻辑结构", "unit": "章节/文档"},
+
+    # ===== 标题类 =====
+    {"label_id": 20, "type": "标题-语义优化", "detail": "标题语义不够准确或描述性不强，需要优化标题内容使其更好地概括章节内容", "unit": "标题"},
+
+    # ===== 信息类=====
+    {"label_id": 21, "type": "信息-完整性补充", "detail": "信息不完整或缺失关键内容，需要补充操作步骤、参数说明、技术背景等必要信息", "unit": "句子/段落"},
+
+    {"label_id": 22, "type": "其他", "detail": "不属于以上任何类别的情况", "unit": "文档/句子"}
 ]
 
 
@@ -74,6 +77,13 @@ class EvaluationResult:
     label_reason: Optional[str] = None
     error: Optional[str] = None
     raw_output: Optional[str] = None
+    # 多次分类投票的聚合信息（新增）
+    probability: Optional[float] = None
+    votes_for_winner: Optional[int] = None
+    total_votes: Optional[int] = None
+    avg_prob_for_winner: Optional[float] = None
+    vote_distribution: Optional[Dict[str, int]] = None
+    category: Optional[str] = None  # auto_pass | weak_consensus | confusing | invalid
 
 class ThreadSafeFileWriter:
     """线程安全的文件写入器"""
@@ -94,7 +104,7 @@ class ThreadSafeFileWriter:
                 self.file_handle.close()
 
 class AsyncDocumentQualityEvaluator:
-    """异步文档质量评估器"""
+    """异步文档编辑评估器"""
     
     def __init__(self, api_key: str, base_url: str, model_name: str = "Qwen/Qwen3-8B", max_concurrency: int = 10):
         self.api_key = api_key
@@ -103,6 +113,8 @@ class AsyncDocumentQualityEvaluator:
         self.max_concurrency = max_concurrency
         self.evaluation_results = []
         self.output_files = {}  # 存储线程安全的文件写入器
+        # 多轮分类设置
+        self.num_classify_runs = int(os.getenv('NUM_CLASSIFY_RUNS', '5'))
         
     def load_samples(self, file_path: str) -> List[Dict]:
         """加载测试样本"""
@@ -140,14 +152,20 @@ class AsyncDocumentQualityEvaluator:
         full_doc, original, modified = self.construct_context(sample)
         # 构建标签描述，让模型了解什么样的修改是有意义的
         tags_description = ""
-        for tag in DOCUMENT_QUALITY_TAGS:
+        for tag in DOCUMENT_EDIT_LABELS:
             tags_description += f"{tag['label_id']}. {tag['type']}: {tag['detail']} ({tag['unit']})\n"
+        tags_count = len(DOCUMENT_EDIT_LABELS)
+        max_label_id = max(tag['label_id'] for tag in DOCUMENT_EDIT_LABELS)
         
         prompt = f"""你是一位专业的技术文档优化模型训练师。请只完成"步骤1 有效性判断"，不要进行分类。
 
 ## 参考标准
-以下是我们定义的23个文档质量优化标签，用于指导你判断什么样的修改是有意义的：
+以下是我们定义的{tags_count}个文档编辑优化标签（括号内为推荐的unit粒度），用于指导你判断什么样的修改是有意义的：
 {tags_description}
+
+关于unit（粒度）
+- unit用于说明该类修改主要发生在何种粒度：句子/段落/代码块/文件/章节/标题/超链接/文档等。
+- 当判断有效性时，可参考与修改相匹配的unit：局部表达更可能是句子/代码行；结构或规范类更可能是段落/章节/文件/代码块/文档。
 
 ## 有效性判断原则
 基于上述标签体系，判断本次修改是否具备足够的优化教学价值：
@@ -155,6 +173,7 @@ class AsyncDocumentQualityEvaluator:
 - 如果修改过于细微、不具普适性，或属于编辑者个人偏好，则视为「无效训练样本」
 
 ## 文档内容
+当前修改单元ID：{sample.get('unit_id')}
 ### 完整上下文：
 {full_doc}
 ### 修改详情：
@@ -165,13 +184,13 @@ class AsyncDocumentQualityEvaluator:
 ### 步骤1：判断是否具备训练价值（is_valid）
 基于上述标签体系，判断本次修改是否具备足够的优化教学价值：
 
-有效修改特征（通常对应上述标签）：
-- 改进用词表达，使句子更清晰（对应标签14：内容-语义与表达优化）
-- 修复语法、拼写、标点、空格、术语格式等（对应标签1-11：拼写/超链接/空格/标点类）
-- 提升结构条理，如并列表达一致性、排版统一（对应标签12-13：格式与版式类）
-- 增添关键上下文、示例或澄清含义（对应标签16：内容-完整性补充）
-- 优化结构与标题层级（对应标签15/18：内容-结构优化/标题优化）
-- 规范化文档标记和代码块（对应标签20-21：标记类）
+有效修改特征（通常可在上述标签中找到对应项）：
+- 改进用词表达，使语义更清晰准确
+- 修复语法、拼写、标点、空格、术语格式等规范性问题
+- 提升结构条理、并列表达一致性与版式统一
+- 增添关键上下文、示例或澄清含义以补全信息
+- 优化标题/层级或章节/文件结构
+- 规范化文档标记与代码块（语言标识、标记语法、代码格式）
 
 无效修改特征（不属于上述标签范围）：
 - 内容等价，修改过于细微（如换行位置、空格数量微调）
@@ -193,8 +212,10 @@ class AsyncDocumentQualityEvaluator:
         """创建仅用于分类的提示词（步骤2），仅在有效时调用"""
         full_doc, original, modified = self.construct_context(sample)
         tags_description = ""
-        for tag in DOCUMENT_QUALITY_TAGS:
+        for tag in DOCUMENT_EDIT_LABELS:
             tags_description += f"{tag['label_id']}. {tag['type']}: {tag['detail']} ({tag['unit']})\n"
+        tags_count = len(DOCUMENT_EDIT_LABELS)
+        max_label_id = max(tag['label_id'] for tag in DOCUMENT_EDIT_LABELS)
         prompt = f"""你是一位专业的技术文档优化模型训练师。该修改已被判定为“具备训练价值”。请只完成“步骤2 分类标签匹配”。
 
 ## 文档内容（用于参考分类）：
@@ -203,14 +224,19 @@ class AsyncDocumentQualityEvaluator:
 ### 修改详情：
 - **修改前内容**：{original}
 - **修改后内容**：{modified}
+当前修改单元ID：{sample.get('unit_id')}
 
-## 步骤2：从下列 23 个优化类型标签中选择最贴合的一项
+## 步骤2：从下列 {tags_count} 个优化类型标签中选择最贴合的一项
 {tags_description}
+
+选择原则（结合各标签中的unit）：
+- 如果多个标签均可覆盖该修改，优先选择其unit与本次修改主要发生粒度相匹配的标签（句子/段落/代码块/文件/章节/标题/超链接/文档等）。
+- 若修改跨越多个粒度，请以主要改动发生的粒度为准。
 
 ## 输出要求
 请严格返回如下JSON，仅包含分类信息：
 {{
-"label_id": "1-23",
+"label_id": "1-{max_label_id}",
 "label_name": "标签名称",
 "label_reason": "为何选择此标签"
 }}
@@ -275,7 +301,8 @@ API地址: {self.base_url}
                     label_id=data.get('label_id'),
                     label_name=data.get('label_name'),
                     label_reason=data.get('label_reason'),
-                    raw_output=output
+                    raw_output=output,
+                    probability=(data.get('prob') if isinstance(data.get('prob'), (int, float)) else None)
                 )
                 return result
             else:
@@ -332,23 +359,71 @@ API地址: {self.base_url}
                     raw_output=validity_result.raw_output
                 )
 
-            # 第二步：仅对有效样本进行分类
+            # 第二步：仅对有效样本进行分类（进行多次投票与概率聚合）
             classification_prompt = self.create_classification_prompt(sample)
-            classification_output = await self.call_model_async(session, classification_prompt)
-            classification_result = self.parse_model_output(classification_output)
+            num_runs = max(1, getattr(self, 'num_classify_runs', 5))
+            vote_counter = {}
+            last_output = None
+            last_result = None
+            for _ in range(num_runs):
+                classification_output = await self.call_model_async(session, classification_prompt)
+                last_output = classification_output
+                classification_result = self.parse_model_output(classification_output)
+                last_result = classification_result
+                if not classification_result.label_id or not classification_result.label_name:
+                    continue
+                key = f"{classification_result.label_id}|||{classification_result.label_name}"
+                vote_counter[key] = vote_counter.get(key, 0) + 1
 
             # 记录提示词
             sample = {**sample, 'prompts': {'validity': validity_prompt, 'classification': classification_prompt}}
 
-            # 合并结果：有效性来自第一步，分类来自第二步
+            # 若无有效投票，按易混淆处理
+            if not vote_counter:
+                return sample, EvaluationResult(
+                    is_valid=True,
+                    valid_reason=validity_result.valid_reason,
+                    label_id=None,
+                    label_name=None,
+                    label_reason="分类未产生有效结果",
+                    error="no_valid_votes",
+                    raw_output=last_output or "",
+                    votes_for_winner=0,
+                    total_votes=num_runs,
+                    avg_prob_for_winner=0.0,
+                    vote_distribution={},
+                    category='confusing'
+                )
+
+            # 胜出标签
+            winner_key = max(vote_counter.items(), key=lambda x: x[1])[0]
+            winner_votes = vote_counter[winner_key]
+            winner_label_id, winner_label_name = winner_key.split('|||', 1)
+
+            # 类别判定
+            majority_ratio = 0.8
+            auto_pass_threshold = int(majority_ratio * num_runs + 1e-9)
+            if auto_pass_threshold < 1:
+                auto_pass_threshold = 1
+            if winner_votes >= auto_pass_threshold:
+                category = 'auto_pass'
+            elif winner_votes >= (num_runs // 2 + 1):
+                category = 'weak_consensus'
+            else:
+                category = 'confusing'
+
             merged = EvaluationResult(
                 is_valid=True,
                 valid_reason=validity_result.valid_reason,
-                label_id=classification_result.label_id,
-                label_name=classification_result.label_name,
-                label_reason=classification_result.label_reason,
-                error=classification_result.error,
-                raw_output=classification_result.raw_output
+                label_id=winner_label_id,
+                label_name=winner_label_name,
+                label_reason=f"多数票={winner_votes}/{num_runs}",
+                error=None,
+                raw_output=last_output or "",
+                votes_for_winner=winner_votes,
+                total_votes=num_runs,
+                vote_distribution=vote_counter,
+                category=category
             )
 
             return sample, merged
@@ -390,10 +465,16 @@ unit_id: {sample.get('unit_id')}
         jsonl_path = os.path.join(output_dir, f'evaluation_results_{timestamp}.jsonl')
         log_path = os.path.join(output_dir, f'evaluation_log_{timestamp}.txt')
         error_log_path = os.path.join(output_dir, f'error_{timestamp}.log')
+        auto_pass_path = os.path.join(output_dir, f'auto_pass_{timestamp}.jsonl')
+        weak_consensus_path = os.path.join(output_dir, f'weak_consensus_{timestamp}.jsonl')
+        confusing_path = os.path.join(output_dir, f'confusing_{timestamp}.jsonl')
         
         self.output_files['jsonl'] = ThreadSafeFileWriter(jsonl_path)
         self.output_files['log'] = ThreadSafeFileWriter(log_path)
         self.output_files['error'] = ThreadSafeFileWriter(error_log_path)
+        self.output_files['auto_pass'] = ThreadSafeFileWriter(auto_pass_path)
+        self.output_files['weak_consensus'] = ThreadSafeFileWriter(weak_consensus_path)
+        self.output_files['confusing'] = ThreadSafeFileWriter(confusing_path)
         
         self.output_dir = output_dir
         self.timestamp = timestamp
@@ -402,6 +483,9 @@ unit_id: {sample.get('unit_id')}
         logger.info(f"  - JSONL: {jsonl_path}")
         logger.info(f"  - 日志: {log_path}")
         logger.info(f"  - 错误日志: {error_log_path}")
+        logger.info(f"  - 自动通过: {auto_pass_path}")
+        logger.info(f"  - 弱一致: {weak_consensus_path}")
+        logger.info(f"  - 易混淆: {confusing_path}")
     
     def close_output_files(self):
         """关闭所有打开的文件"""
@@ -422,7 +506,13 @@ unit_id: {sample.get('unit_id')}
                 'label_id': result.label_id,
                 'label_name': result.label_name,
                 'label_reason': result.label_reason,
-                'error': result.error
+                'error': result.error,
+                'prob': result.probability,
+                'votes_for_winner': result.votes_for_winner,
+                'total_votes': result.total_votes,
+                'avg_prob_for_winner': result.avg_prob_for_winner,
+                'vote_distribution': result.vote_distribution,
+                'category': result.category
             },
             'prompts': sample.get('prompts')
         }
@@ -430,6 +520,10 @@ unit_id: {sample.get('unit_id')}
         # 线程安全写入JSONL
         jsonl_line = json.dumps(jsonl_record, ensure_ascii=False) + '\n'
         self.output_files['jsonl'].write(jsonl_line)
+        # 按类别额外写入分片
+        category = jsonl_record.get('evaluation', {}).get('category')
+        if category and category in self.output_files:
+            self.output_files[category].write(jsonl_line)
         
         # 2. 写入日志文件
         log_entry = f"""{'='*80}
@@ -557,7 +651,7 @@ unit_id: {sample.get('unit_id')}
         
         # 生成报告
         with open(file_path, 'w', encoding='utf-8') as f:
-            f.write("文档质量评估统计报告\n")
+            f.write("文档编辑评估统计报告\n")
             f.write(f"生成时间: {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
             f.write(f"{'='*60}\n\n")
             

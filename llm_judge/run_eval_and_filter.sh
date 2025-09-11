@@ -14,11 +14,12 @@ FILTER_OUT_DIR="$PROJECT_ROOT/data/filtered_data"
 
 mkdir -p "$EVAL_OUT_DIR" "$FILTER_OUT_DIR"
 
-echo "[1/2] 运行评估脚本（两步：有效性 -> 分类）..."
+echo "[1/2] 运行评估脚本（两步：有效性 -> 多轮分类投票）..."
 API_KEY="${API_KEY:-EMPTY}" \
 BASE_URL="${BASE_URL:-http://localhost:15070}" \
 MODEL_NAME="${MODEL_NAME:-/remote-home1/fyyuan/tool_research/models/QwQ-32B}" \
-MAX_CONCURRENCY="${MAX_CONCURRENCY:-20}" \
+MAX_CONCURRENCY="${MAX_CONCURRENCY:-40}" \
+NUM_CLASSIFY_RUNS="${NUM_CLASSIFY_RUNS:-5}" \
 python3 "$EVAL_PY"
 
 echo "定位最新的评估结果 JSONL..."
@@ -29,8 +30,8 @@ if [[ -z "${LATEST_JSONL:-}" ]]; then
 fi
 echo "使用结果文件: $LATEST_JSONL"
 
-echo "[2/2] 运行筛选与标签分布统计..."
-python3 "$FILTER_PY" "$LATEST_JSONL" --output-dir "$FILTER_OUT_DIR" --save-valid
+echo "[2/2] 运行筛选与标签分布统计（导出三类：auto_pass/weak/confusing）..."
+python3 "$FILTER_PY" "$LATEST_JSONL" --output-dir "$FILTER_OUT_DIR" --save-valid --save-weak --save-confusing
 
 echo "完成。筛选数据与报告已保存到: $FILTER_OUT_DIR"
 
