@@ -1,8 +1,0 @@
-{
-  "label_id": "4",
-  "label_name": "拼写-中文误触多余字",
-  "sample_count": 156,
-  "embedding_dimension": 768,
-  "model_name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
-  "created_time": "2025-09-28 21:14:29"
-}

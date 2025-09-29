@@ -1,8 +1,0 @@
-{
-  "label_id": "13",
-  "label_name": "标记-文档标记规范化",
-  "sample_count": 2911,
-  "embedding_dimension": 768,
-  "model_name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
-  "created_time": "2025-09-28 21:14:29"
-}
