@@ -1,0 +1,8 @@
+{
+  "label_id": "6",
+  "label_name": "空格-中英文与标点空格错误",
+  "sample_count": 2055,
+  "embedding_dimension": 768,
+  "model_name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+  "created_time": "2025-09-28 21:14:29"
+}

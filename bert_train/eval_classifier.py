@@ -35,13 +35,23 @@ class EvalDataset(Dataset):
 
     def __getitem__(self, idx: int):
         it = self.items[idx]
-        enc = self.tokenizer(
-            it["text"],
-            max_length=self.max_length,
-            padding="max_length",
-            truncation=True,
-            return_tensors="pt",
-        )
+        if it.get("text_a") is not None and it.get("text_b") is not None:
+            enc = self.tokenizer(
+                it["text_a"],
+                it["text_b"],
+                max_length=self.max_length,
+                padding="max_length",
+                truncation=True,
+                return_tensors="pt",
+            )
+        else:
+            enc = self.tokenizer(
+                it["text"],
+                max_length=self.max_length,
+                padding="max_length",
+                truncation=True,
+                return_tensors="pt",
+            )
         item = {k: v.squeeze(0) for k, v in enc.items()}
         item["labels"] = torch.tensor(it["label"], dtype=torch.long)
         item["id"] = it["id"]
@@ -49,10 +59,10 @@ class EvalDataset(Dataset):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Evaluate a saved classifier on fold_5")
-    parser.add_argument("--data_dir", type=str, default=os.path.join(os.path.dirname(__file__), "data", "23_label_v2"))
-    parser.add_argument("--model_dir", type=str, default=os.path.join(os.path.dirname(__file__), "models"))
-    parser.add_argument("--result_dir", type=str, default=os.path.join(os.path.dirname(__file__), "data", "result"))
+    parser = argparse.ArgumentParser(description="评测已保存模型（fold_5 作为测试集）")
+    parser.add_argument("--data_dir", type=str, default="data")
+    parser.add_argument("--model_dir", type=str, default="models")
+    parser.add_argument("--result_dir", type=str, default="data/result")
     parser.add_argument("--max_length", type=int, default=256)
     args = parser.parse_args()
     
@@ -60,10 +70,18 @@ def main():
     ensure_dir(args.result_dir)
 
     # Load label mapping
-    with open(os.path.join(args.model_dir, "label_mapping.json"), "r", encoding="utf-8") as f:
-        mapping = json.load(f)
-    label2id = mapping["label2id"]
-    id2label = {int(k): v for k, v in mapping["id2label"].items()}
+    label_mapping_path = os.path.join(args.model_dir, "label_mapping.json")
+    if not os.path.exists(label_mapping_path):
+        # 如果模型目录没有label_mapping.json，尝试从模型配置中获取
+        from transformers import AutoConfig
+        config = AutoConfig.from_pretrained(args.model_dir)
+        label2id = config.label2id
+        id2label = config.id2label
+    else:
+        with open(label_mapping_path, "r", encoding="utf-8") as f:
+            mapping = json.load(f)
+        label2id = mapping["label2id"]
+        id2label = {int(k): v for k, v in mapping["id2label"].items()}
 
     # Load tokenizer and model
     from transformers import AutoTokenizer, AutoModelForSequenceClassification, Trainer
@@ -76,17 +94,21 @@ def main():
     # Map labels to indices as training time
     test_items = []
     for r in test_rows:
-        lid = r.get("label_id") or r.get("label")
+        lid = r.get("label_id")
         if lid not in label2id:
-            # Skip unseen label
             continue
-        test_items.append({
+        item: Dict[str, Any] = {
             "id": r["id"],
-            "text": r["text"],
             "label": label2id[lid],
             "label_id": lid,
             "label_name": r.get("label_name"),
-        })
+        }
+        if r.get("text_a") is not None and r.get("text_b") is not None:
+            item["text_a"] = r.get("text_a")
+            item["text_b"] = r.get("text_b")
+        else:
+            item["text"] = r.get("text")
+        test_items.append(item)
 
     ds = EvalDataset(test_items, tokenizer, max_length=args.max_length)
     trainer = Trainer(model=model, tokenizer=tokenizer)
@@ -110,95 +132,45 @@ def main():
     with open(os.path.join(args.result_dir, "eval_metrics.json"), "w", encoding="utf-8") as f:
         json.dump(metrics, f, ensure_ascii=False, indent=2)
 
-    # 确定实际出现的类别
-    unique_labels = sorted(set(y_true + y_pred))
-    actual_labels = list(range(len(unique_labels)))
-    actual_id2label = {i: id2label[unique_labels[i]] for i in range(len(unique_labels))}
-    
-    print(f"训练时总类别数: {len(id2label)}")
-    print(f"测试时实际出现类别数: {len(unique_labels)}")
-    print(f"实际出现的类别: {[actual_id2label[i] for i in actual_labels]}")
-    
-    # 重新映射标签到连续索引
-    label_remap = {unique_labels[i]: i for i in range(len(unique_labels))}
-    y_true_remapped = [label_remap[label] for label in y_true]
-    y_pred_remapped = [label_remap[label] for label in y_pred]
-
-    # Confusion matrix（基础版：纯矩阵）
-    cm = confusion_matrix(y_true_remapped, y_pred_remapped, labels=actual_labels)
+    all_labels = list(range(len(id2label)))
+    cm = confusion_matrix(y_true, y_pred, labels=all_labels)
     with open(os.path.join(args.result_dir, "confusion_matrix.json"), "w", encoding="utf-8") as f:
         json.dump(cm.tolist(), f, ensure_ascii=False, indent=2)
-
-    # 美化输出：保存标签顺序与名称映射
-    ordered_label_ids = [actual_id2label[i] for i in actual_labels]
-    # 从测试样本中收集 label_id -> label_name 的映射（若存在）
-    label_id_to_name = {}
-    for it in test_items:
-        lid = it.get("label_id")
-        lname = it.get("label_name")
-        if lid is not None and lname:
-            label_id_to_name[lid] = lname
-    ordered_label_names = [label_id_to_name.get(lid) for lid in ordered_label_ids]
-
-    labels_meta = {
-        "label_ids": ordered_label_ids,
-        "label_names": ordered_label_names,
-        "note": "order aligns with rows(真实)/cols(预测) of confusion_matrix"
-    }
-    with open(os.path.join(args.result_dir, "labels_order.json"), "w", encoding="utf-8") as f:
-        json.dump(labels_meta, f, ensure_ascii=False, indent=2)
-
-    # 美化输出：带表头的CSV
-    try:
-        import csv
-        csv_path = os.path.join(args.result_dir, "confusion_matrix_labeled.csv")
-        with open(csv_path, "w", encoding="utf-8", newline="") as fcsv:
-            writer = csv.writer(fcsv)
-            header = ["true\\pred"] + ordered_label_ids
-            writer.writerow(header)
-            for i, row in enumerate(cm.tolist()):
-                writer.writerow([ordered_label_ids[i]] + row)
-    except Exception as e:
-        print("写入 confusion_matrix_labeled.csv 失败:", e)
-
-
-    # 美化输出：易读的TXT表格
-    txt_path = os.path.join(args.result_dir, "confusion_matrix_readable.txt")
-    try:
-        width = max(6, max(len(s) for s in ordered_label_ids)) if ordered_label_ids else 6
-        with open(txt_path, "w", encoding="utf-8") as ft:
-            ft.write("labels order (rows=true, cols=pred):\n")
-            ft.write(", ".join(ordered_label_ids) + "\n\n")
-            ft.write("".rjust(width) + " " + " ".join(s.rjust(width) for s in ordered_label_ids) + "\n")
-            for i, row in enumerate(cm.tolist()):
-                ft.write(ordered_label_ids[i].rjust(width) + " " + " ".join(str(v).rjust(width) for v in row) + "\n")
-    except Exception as e:
-        print("写入 confusion_matrix_readable.txt 失败:", e)
-
-    # Classification report
-    report = classification_report(y_true_remapped, y_pred_remapped, target_names=[actual_id2label[i] for i in actual_labels])
+    report = classification_report(y_true, y_pred, target_names=[id2label[i] for i in all_labels])
     with open(os.path.join(args.result_dir, "classification_report.txt"), "w", encoding="utf-8") as f:
         f.write(report)
 
-    # Per-sample predictions 与 误分类样本
+    import csv
+    csv_path = os.path.join(args.result_dir, "confusion_matrix_labeled.csv")
+    ordered_label_ids = [id2label[i] for i in all_labels]
+    with open(csv_path, "w", encoding="utf-8", newline="") as fcsv:
+        writer = csv.writer(fcsv)
+        header = ["true\\pred"] + ordered_label_ids
+        writer.writerow(header)
+        for i, row in enumerate(cm.tolist()):
+            writer.writerow([ordered_label_ids[i]] + row)
+
     preds_path = os.path.join(args.result_dir, "test_predictions.jsonl")
     miscls_path = os.path.join(args.result_dir, "misclassified.jsonl")
     mis_count = 0
     with open(preds_path, "w", encoding="utf-8") as f_all, open(miscls_path, "w", encoding="utf-8") as f_bad:
         for i, it in enumerate(test_items):
-            pred_label_id = actual_id2label[y_pred_remapped[i]]
+            pred_label_id = id2label[y_pred[i]]
             entry = {
                 "id": it["id"],
-                "text": it["text"],
                 "label_id_true": it["label_id"],
                 "label_id_pred": pred_label_id,
                 "label_name_true": it.get("label_name"),
                 "label_name_pred": None,
                 "probs": probs[i].tolist(),
             }
+            if it.get("text_a") is not None and it.get("text_b") is not None:
+                entry["text_a"] = it.get("text_a")
+                entry["text_b"] = it.get("text_b")
+            else:
+                entry["text"] = it.get("text")
             f_all.write(json.dumps(entry, ensure_ascii=False) + "\n")
-            # 误分类样本：内部索引不相等
-            if y_true_remapped[i] != y_pred_remapped[i]:
+            if y_true[i] != y_pred[i]:
                 f_bad.write(json.dumps(entry, ensure_ascii=False) + "\n")
                 mis_count += 1
     print(f"Misclassified samples: {mis_count} / {len(test_items)}")

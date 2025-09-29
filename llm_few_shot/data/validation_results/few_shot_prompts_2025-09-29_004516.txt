@@ -1,0 +1,1907 @@
+================================================================================
+Few-shot Prompt 日志文件
+创建时间: 2025-09-29 00:45:21
+================================================================================
+
+
+============================================================
+时间: 2025-09-29 00:47:32
+样本ID: PR14328_docs_zh_docs_desktop_安装UKUI.md_unit_0
+任务类型: evaluation
+Few-shot示例数量: 5
+============================================================
+Prompt内容:
+你是一位专业的技术文档编辑评估专家。
+
+【学习示例】
+以下是5个高质量文档修改的参考示例。这些示例都是经过筛选的优秀修改案例，代表了良好的文档编辑实践。请仔细学习这些示例的特点和改进方式，作为评估标准的参考：
+
+
+【示例 1】
+文件: docs/zh/docs/desktop/kiran安装手册.md
+
+【原始文档】
+sudo dnf -y install kiran-desktop
+ ```
+4.设置以图形界面的方式启动，并重启（`reboot`）：
+```shell
+ systemctl set-default graphical.target
+
+
+【修改说明】
+- 修改位置: 将 "4.设置以图形界面的方式启动，并重启（`reboot`）：" 替换为 "4.设置以图形界面的方式启动，并重启："
+- 修改类型: 替换
+
+【修改后文档】
+sudo dnf -y install kiran-desktop
+ ```
+4.设置以图形界面的方式启动，并重启：
+```shell
+ systemctl set-default graphical.target
+
+
+
+【示例 2】
+文件: docs/zh/docs/Administration/使用DNF管理软件包.md
+
+【原始文档】
+Is this ok [y/N]:
+ ```
+类似的，如果您需要升级软件包组，在root权限下执行如下命令：
+```
+ dnf group update group_name
+
+
+【修改说明】
+- 修改位置: 将 "类似的，如果您需要升级软件包组，在root权限下执行如下命令：" 替换为 "如果您需要升级软件包组，在root权限下执行如下命令："
+- 修改类型: 替换
+
+【修改后文档】
+Is this ok [y/N]:
+ ```
+如果您需要升级软件包组，在root权限下执行如下命令：
+```
+ dnf group update group_name
+
+
+
+【示例 3】
+文件: docs/zh/docs/desktop/HA的安装与部署.md
+
+【原始文档】
+## 安装与部署
+- 环境准备：需要至少两台安装了openEuler 20.03 LTS SP2的物理机/虚拟机（现以两台为例），安装方法参考《[安装指南](../Installation/installation.md)》。
+### 修改主机名称及/etc/hosts文件
+
+
+【修改说明】
+- 修改位置: 将 "- 环境准备：需要至少两台安装了openEuler 20.03 LTS SP2的物理机/虚拟机（现以两台为例），安装方法参考《[安装指南](../Installation/installation.md)》。" 替换为 "- 环境准备：需要至少两台安装了 openEuler 的物理机/虚拟机（现以两台为例），安装方法参考《[安装指南](../Installation/installation.md)》。"
+- 修改类型: 替换
+
+【修改后文档】
+## 安装与部署
+- 环境准备：需要至少两台安装了 openEuler 的物理机/虚拟机（现以两台为例），安装方法参考《[安装指南](../Installation/installation.md)》。
+### 修改主机名称及/etc/hosts文件
+
+
+
+【示例 4】
+文件: docs/en/docs/desktop/installing-Xfce.md
+
+【原始文档】
+sudo dnf update
+    ```
+2. Run the following command to install the font library:
+   
+   ```
+sudo dnf install dejavu-fonts liberation-fonts gnu-*-fonts google-*-fonts
+    ```
+
+
+【修改说明】
+- 修改位置: 将 "2. Run the following command to install the font library:
+   
+   ```" 替换为 "2. Install the font library.
+
+   ```shell"
+- 修改类型: 替换
+
+【修改后文档】
+sudo dnf update
+    ```
+2. Install the font library.
+
+   ```shell
+sudo dnf install dejavu-fonts liberation-fonts gnu-*-fonts google-*-fonts
+    ```
+
+
+
+【示例 5】
+文件: docs/zh/docs/KubeOS/安装与部署.md
+
+【原始文档】
+### 软件要求
+* 操作系统：openEuler 21.09 x86
+### 环境准备
+
+
+【修改说明】
+- 修改位置: 将 "* 操作系统：openEuler 21.09 x86" 替换为 "* 操作系统：openEuler 21.09"
+- 修改类型: 替换
+
+【修改后文档】
+### 软件要求
+* 操作系统：openEuler 21.09
+### 环境准备
+
+
+
+
+【重要说明】
+- 请以这些示例的质量水平作为评估基准
+- 类似质量的修改应该给予高分（4-5分）和 is_valid: true
+
+【评分标准】
+请根据以下评分细则对文档修改进行评估：
+- 0分：修改完全无效，没有改进或反而变差
+- 1分：修改基本无效，改进微乎其微
+- 2分：修改有一定效果，但改进有限
+- 3分：修改有效，有明显改进
+- 4分：修改很有效，改进显著
+- 5分：修改非常有效，改进突出且具有普适性
+
+【当前任务】
+现在请评估以下变更:
+
+文件: docs/zh/docs/desktop/安装UKUI.md
+
+【原始文档】
+安装时，建议新建一个管理员用户。
+1. 下载 openEuler ISO 镜像并安装系统。
+```sh
+     # sudo dnf update
+
+
+【修改说明】
+- 修改位置: 将 "1. 下载 openEuler ISO 镜像并安装系统。" 替换为 "1. 更新dnf安装管理工具所有软件包。"
+- 修改类型: 替换
+
+【修改后文档】
+安装时，建议新建一个管理员用户。
+1. 更新dnf安装管理工具所有软件包。
+```sh
+     # sudo dnf update
+
+
+请按照以下JSON格式输出评估结果:
+{
+    "is_valid": true/false,
+    "valid_reason": "详细说明为什么这是一个有效/无效的修改",
+    "score": 0-5的评分,
+    "score_details": "详细说明为什么给出这个分数，结合评分标准解释评分理由"
+}
+
+请根据示例的评估标准和上述评分细则，判断这个修改是否有效，并给出相应的评分和详细理由。
+============================================================
+
+
+============================================================
+时间: 2025-09-29 00:49:59
+样本ID: PR15437_docs_en_docs_Installation_installation-guideline.md_unit_0
+任务类型: evaluation
+Few-shot示例数量: 5
+============================================================
+Prompt内容:
+你是一位专业的技术文档编辑评估专家。
+
+【学习示例】
+以下是5个高质量文档修改的参考示例。这些示例都是经过筛选的优秀修改案例，代表了良好的文档编辑实践。请仔细学习这些示例的特点和改进方式，作为评估标准的参考：
+
+
+【示例 1】
+文件: docs/zh/docs/Installation/安装指导.md
+
+【原始文档】
+![](figures/zh-cn_image_text_timeZone.png)
+选择城市时，因为城市数量多需要分页显示，出现“Press ENTER to continue”提示，请点击回车以显示全部的城市信息，如[图5](#zh-cn_topic_0186390268_zh-cn_topic_0122145909_fig9289965048109)所示。
+**图 5** 城市设置  <a name="zh-cn_topic_0186390268_zh-cn_topic_0122145909_fig9289965048109"></a>
+
+
+【修改说明】
+- 修改位置: 将 "选择城市时，因为城市数量多需要分页显示，出现“Press ENTER to continue”提示，请点击回车以显示全部的城市信息，如[图5](#zh-cn_topic_0186390268_zh-cn_topic_0122145909_fig9289965048109)所示。" 替换为 "选择城市时，因为城市数量多需要分页显示，出现“Press ENTER to continue”提示，请按回车键以显示全部的城市信息，如[图5](#zh-cn_topic_0186390268_zh-cn_topic_0122145909_fig9289965048109)所示。"
+- 修改类型: 替换
+
+【修改后文档】
+![](figures/zh-cn_image_text_timeZone.png)
+选择城市时，因为城市数量多需要分页显示，出现“Press ENTER to continue”提示，请按回车键以显示全部的城市信息，如[图5](#zh-cn_topic_0186390268_zh-cn_topic_0122145909_fig9289965048109)所示。
+**图 5** 城市设置  <a name="zh-cn_topic_0186390268_zh-cn_topic_0122145909_fig9289965048109"></a>
+
+
+
+【示例 2】
+文件: content/zh/docs/Installation/设置时区-NTP服务.md
+
+【原始文档】
+**图 1**  时区<a name="zh-cn_topic_0155778951_zh-cn_topic_0151920790_fc6f125c2c19540b0828071e05fe8b8db"></a>  
+ 
+ 
+ ![](figures/7.png)
+选择城市时，因为城市数量多需要分页显示，出现“Press ENTER to continue”提示，请按“Enter”以显示全部的城市信息。
+**图 2**  城市<a name="fig7667103717316"></a>  
+ ![](figures/城市.png "城市")
+
+
+【修改说明】
+- 修改位置: 将 "选择城市时，因为城市数量多需要分页显示，出现“Press ENTER to continue”提示，请按“Enter”以显示全部的城市信息。" 替换为 "选择城市时，由于城市数量较多将会分页显示。在出现“Press ENTER to continue”提示时，可以按“Enter”键以显示全部的城市信息。"
+- 修改类型: 替换
+
+【修改后文档】
+**图 1**  时区<a name="zh-cn_topic_0155778951_zh-cn_topic_0151920790_fc6f125c2c19540b0828071e05fe8b8db"></a>  
+ 
+ 
+ ![](figures/7.png)
+选择城市时，由于城市数量较多将会分页显示。在出现“Press ENTER to continue”提示时，可以按“Enter”键以显示全部的城市信息。
+**图 2**  城市<a name="fig7667103717316"></a>  
+ ![](figures/城市.png "城市")
+
+
+
+【示例 3】
+文件: docs/zh/docs/Installation/安装指导.md
+
+【原始文档】
+如果您所在城市没有出现在地图或下拉菜单中，请选择同一时区中离您最近的城市。
+>![](./public_sys-resources/icon-note.gif) **说明：**   
+ >-   手动设置时区时，请先关闭右上角“网络时间”同步开关。
+
+
+【修改说明】
+- 修改位置: 将 "如果您所在城市没有出现在地图或下拉菜单中，请选择同一时区中离您最近的城市。" 替换为 "如果您所在城市没有出现在下拉菜单中，请选择同一时区中离您最近的城市。"
+- 修改类型: 替换
+
+【修改后文档】
+如果您所在城市没有出现在下拉菜单中，请选择同一时区中离您最近的城市。
+>![](./public_sys-resources/icon-note.gif) **说明：**   
+ >-   手动设置时区时，请先关闭右上角“网络时间”同步开关。
+
+
+
+【示例 4】
+文件: docs/zh/docs/Installation/安装指导.md
+
+【原始文档】
+如果您所在城市没有出现在地图或下拉菜单中，请选择同一时区中离您最近的城市。
+>![](./public_sys-resources/icon-note.gif) **说明：**   
+ >-   手动设置时区时，请先关闭右上角“网络时间”同步开关。
+
+
+【修改说明】
+- 修改位置: 将 "如果您所在城市没有出现在地图或下拉菜单中，请选择同一时区中离您最近的城市。" 替换为 "如果您所在城市没有出现下拉菜单中，请选择同一时区中离您最近的城市。"
+- 修改类型: 替换
+
+【修改后文档】
+如果您所在城市没有出现下拉菜单中，请选择同一时区中离您最近的城市。
+>![](./public_sys-resources/icon-note.gif) **说明：**   
+ >-   手动设置时区时，请先关闭右上角“网络时间”同步开关。
+
+
+
+【示例 5】
+文件: docs/zh/docs/Installation/安装指导.md
+
+【原始文档】
+## 设置时间和日期
+在“安装概览”页面中选择“时间和日期”，设置系统的时区、日期、时间等。
+设置时区时，用户可通过鼠标在地图上单击指定的城市，也可以通过页面顶部的“地区”和“城市”下拉菜单中进行选择，如[图9](#zh-cn_topic_0186390096_zh-cn_topic_0122145900_fig1260162652312)所示。
+
+
+【修改说明】
+- 修改位置: 将 "在“安装概览”页面中选择“时间和日期”，设置系统的时区、日期、时间等。" 替换为 "在“安装信息摘要”页面中选择“时间和日期”，设置系统的时区、日期、时间等。"
+- 修改类型: 替换
+
+【修改后文档】
+## 设置时间和日期
+在“安装信息摘要”页面中选择“时间和日期”，设置系统的时区、日期、时间等。
+设置时区时，用户可通过鼠标在地图上单击指定的城市，也可以通过页面顶部的“地区”和“城市”下拉菜单中进行选择，如[图9](#zh-cn_topic_0186390096_zh-cn_topic_0122145900_fig1260162652312)所示。
+
+
+
+
+【重要说明】
+- 请以这些示例的质量水平作为评估基准
+- 类似质量的修改应该给予高分（4-5分）和 is_valid: true
+
+【评分标准】
+请根据以下评分细则对文档修改进行评估：
+- 0分：修改完全无效，没有改进或反而变差
+- 1分：修改基本无效，改进微乎其微
+- 2分：修改有一定效果，但改进有限
+- 3分：修改有效，有明显改进
+- 4分：修改很有效，改进显著
+- 5分：修改非常有效，改进突出且具有普适性
+
+【当前任务】
+现在请评估以下变更:
+
+文件: docs/en/docs/Installation/installation-guideline.md
+
+【原始文档】
+**Figure  4** Timezone settings  
+ ![](figures/zh-cn_image_text_timeZone.png)
+Cities are displayed in pages. Press **Enter** multiple times to view all cities. See **Figure 5**.
+**Figure 5** Selecting a city  
+ ![](figures/zh-cn_image_text_timeZoneCity.png)
+
+
+【修改说明】
+- 修改位置: 将 "Cities are displayed in pages. Press **Enter** multiple times to view all cities. See **Figure 5**." 替换为 "Cities are displayed in pages. When the prompt **Press Enter** to continue appears, please press the **Enter** key to display all the city information. See **Figure 5**."
+- 修改类型: 替换
+
+【修改后文档】
+**Figure  4** Timezone settings  
+ ![](figures/zh-cn_image_text_timeZone.png)
+Cities are displayed in pages. When the prompt **Press Enter** to continue appears, please press the **Enter** key to display all the city information. See **Figure 5**.
+**Figure 5** Selecting a city  
+ ![](figures/zh-cn_image_text_timeZoneCity.png)
+
+
+请按照以下JSON格式输出评估结果:
+{
+    "is_valid": true/false,
+    "valid_reason": "详细说明为什么这是一个有效/无效的修改",
+    "score": 0-5的评分,
+    "score_details": "详细说明为什么给出这个分数，结合评分标准解释评分理由"
+}
+
+请根据示例的评估标准和上述评分细则，判断这个修改是否有效，并给出相应的评分和详细理由。
+============================================================
+
+
+============================================================
+时间: 2025-09-29 00:51:31
+样本ID: PR15443_docs_zh_docs_KubeOS_容器OS镜像制作指导.md_unit_1
+任务类型: evaluation
+Few-shot示例数量: 5
+============================================================
+Prompt内容:
+你是一位专业的技术文档编辑评估专家。
+
+【学习示例】
+以下是5个高质量文档修改的参考示例。这些示例都是经过筛选的优秀修改案例，代表了良好的文档编辑实践。请仔细学习这些示例的特点和改进方式，作为评估标准的参考：
+
+
+【示例 1】
+文件: docs/zh/docs/KubeOS/容器OS镜像制作指导.md
+
+【原始文档】
+kbimg是KubeOS部署和升级所需的镜像制作工具，可以使用kbimg制作KubeOS docker，虚拟机和物理机镜像。
+## 命令介绍 ##
+
+
+【修改说明】
+- 修改位置: 将 "## 命令介绍 ##" 替换为 "## 命令介绍"
+- 修改类型: 替换
+
+【修改后文档】
+kbimg是KubeOS部署和升级所需的镜像制作工具，可以使用kbimg制作KubeOS docker，虚拟机和物理机镜像。
+## 命令介绍
+
+
+
+【示例 2】
+文件: docs/zh/docs/1newStruct/Cloud/KubeOS/KubeOS/容器OS镜像制作指导.md
+
+【原始文档】
+kbimg是KubeOS部署和升级所需的镜像制作工具，可以使用kbimg制作KubeOS docker，虚拟机和物理机镜像。
+## 命令介绍 ##
+
+
+【修改说明】
+- 修改位置: 将 "## 命令介绍 ##" 替换为 "## 命令介绍"
+- 修改类型: 替换
+
+【修改后文档】
+kbimg是KubeOS部署和升级所需的镜像制作工具，可以使用kbimg制作KubeOS docker，虚拟机和物理机镜像。
+## 命令介绍
+
+
+
+【示例 3】
+文件: docs/zh/docs/KubeOS/容器OS镜像制作指导.md
+
+【原始文档】
+# 容器OS镜像制作指导
+## 简介 ##
+kbimg是KubeOS部署和升级所需的镜像制作工具，可以使用kbimg制作KubeOS docker，虚拟机和物理机镜像。
+
+
+【修改说明】
+- 修改位置: 将 "## 简介 ##" 替换为 "## 简介"
+- 修改类型: 替换
+
+【修改后文档】
+# 容器OS镜像制作指导
+## 简介
+kbimg是KubeOS部署和升级所需的镜像制作工具，可以使用kbimg制作KubeOS docker，虚拟机和物理机镜像。
+
+
+
+【示例 4】
+文件: docs/zh/docs/1newStruct/Cloud/KubeOS/KubeOS/容器OS镜像制作指导.md
+
+【原始文档】
+# 容器OS镜像制作指导
+## 简介 ##
+kbimg是KubeOS部署和升级所需的镜像制作工具，可以使用kbimg制作KubeOS docker，虚拟机和物理机镜像。
+
+
+【修改说明】
+- 修改位置: 将 "## 简介 ##" 替换为 "## 简介"
+- 修改类型: 替换
+
+【修改后文档】
+# 容器OS镜像制作指导
+## 简介
+kbimg是KubeOS部署和升级所需的镜像制作工具，可以使用kbimg制作KubeOS docker，虚拟机和物理机镜像。
+
+
+
+【示例 5】
+文件: docs/en/docs/KubeOS/kubeos-image-creation.md
+
+【原始文档】
+## Introduction ##
+kbimg is an image creation tool required for KubeOS deployment and upgrade. You can use kbimg to create KubeOS Docker, VM, and physical machine images.
+
+
+【修改说明】
+- 修改位置: 将 "## Introduction ##" 替换为 "## Introduction"
+- 修改类型: 替换
+
+【修改后文档】
+## Introduction
+kbimg is an image creation tool required for KubeOS deployment and upgrade. You can use kbimg to create KubeOS Docker, VM, and physical machine images.
+
+
+
+
+【重要说明】
+- 请以这些示例的质量水平作为评估基准
+- 类似质量的修改应该给予高分（4-5分）和 is_valid: true
+
+【评分标准】
+请根据以下评分细则对文档修改进行评估：
+- 0分：修改完全无效，没有改进或反而变差
+- 1分：修改基本无效，改进微乎其微
+- 2分：修改有一定效果，但改进有限
+- 3分：修改有效，有明显改进
+- 4分：修改很有效，改进显著
+- 5分：修改非常有效，改进突出且具有普适性
+
+【当前任务】
+现在请评估以下变更:
+
+文件: docs/zh/docs/KubeOS/容器OS镜像制作指导.md
+
+【原始文档】
+## 简介 ##
+kbimg是KubeOS部署和升级所需的镜像制作工具，可以使用kbimg制作KubeOS docker，虚拟机和物理机镜像。
+
+
+【修改说明】
+- 修改位置: 将 "## 简介 ##" 替换为 "## 简介"
+- 修改类型: 替换
+
+【修改后文档】
+## 简介
+kbimg是KubeOS部署和升级所需的镜像制作工具，可以使用kbimg制作KubeOS docker，虚拟机和物理机镜像。
+
+
+请按照以下JSON格式输出评估结果:
+{
+    "is_valid": true/false,
+    "valid_reason": "详细说明为什么这是一个有效/无效的修改",
+    "score": 0-5的评分,
+    "score_details": "详细说明为什么给出这个分数，结合评分标准解释评分理由"
+}
+
+请根据示例的评估标准和上述评分细则，判断这个修改是否有效，并给出相应的评分和详细理由。
+============================================================
+
+
+============================================================
+时间: 2025-09-29 00:53:23
+样本ID: PR13410_docs_zh_docs_Virtualization_管理虚拟机可维护性.md_unit_0
+任务类型: evaluation
+Few-shot示例数量: 5
+============================================================
+Prompt内容:
+你是一位专业的技术文档编辑评估专家。
+
+【学习示例】
+以下是5个高质量文档修改的参考示例。这些示例都是经过筛选的优秀修改案例，代表了良好的文档编辑实践。请仔细学习这些示例的特点和改进方式，作为评估标准的参考：
+
+
+【示例 1】
+文件: docs/en/docs/Administration/basic-configuration.md
+
+【原始文档】
+Run the following command to display the current NMI watchdog configuration status:
+```
+
+
+【修改说明】
+- 修改位置: 将 "Run the following command to display the current NMI watchdog configuration status:" 替换为 "Note: The following NMI watchdog settings apply only to hardware servers whose compatibility has been verified by the openEuler community. For other types of servers and VMs, the NMI watchdog settings are for reference only.
+
+### Run the following command to display the current NMI watchdog configuration status:"
+- 修改类型: 替换
+
+【修改后文档】
+Note: The following NMI watchdog settings apply only to hardware servers whose compatibility has been verified by the openEuler community. For other types of servers and VMs, the NMI watchdog settings are for reference only.
+
+### Run the following command to display the current NMI watchdog configuration status:
+```
+
+
+
+【示例 2】
+文件: content/zh/docs/Virtualization/管理系统资源.md
+
+【原始文档】
+#### 约束限制
+-   创建虚拟机的时候，指定的主板类型(machine)需为virt-4.1版本及以上。
+-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则在热插CPU后可能导致虚拟机softlockup，进而可能导致panic。
+-   迁移、休眠唤醒、快照过程中均不支持虚拟机CPU热插。
+-   CPU热插同时受限于Hypervisor和GuestOS支持的最大CPU数目。
+ -   虚拟机启动、关闭、重启过程中可能出现热插CPU失效的情况，但再次重启会生效。
+
+
+【修改说明】
+- 修改位置: 将 "-   创建虚拟机的时候，指定的主板类型(machine)需为virt-4.1版本及以上。
+-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则在热插CPU后可能导致虚拟机softlockup，进而可能导致panic。
+-   迁移、休眠唤醒、快照过程中均不支持虚拟机CPU热插。" 替换为 "-   如果处理器为AArch64架构，创建虚拟机时指定的虚拟机芯片组类型\(machine\)需为virt-4.1或virt更高版本。如果处理器为x86\_64架构，创建虚拟机时指定的虚拟机芯片组类型\(machine\)需为pc-i440fx-1.5或pc更高版本。
+-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则热插CPU后可能导致虚拟机softlockup，进而可能导致虚拟机panic。
+-   虚拟机在迁移、休眠唤醒、快照过程中均不支持CPU热插。
+-   虚拟机CPU热插是否自动上线取决于虚拟机操作系统自身逻辑，虚拟化层不保证热插CPU自动上线。"
+- 修改类型: 替换
+
+【修改后文档】
+#### 约束限制
+-   如果处理器为AArch64架构，创建虚拟机时指定的虚拟机芯片组类型\(machine\)需为virt-4.1或virt更高版本。如果处理器为x86\_64架构，创建虚拟机时指定的虚拟机芯片组类型\(machine\)需为pc-i440fx-1.5或pc更高版本。
+-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则热插CPU后可能导致虚拟机softlockup，进而可能导致虚拟机panic。
+-   虚拟机在迁移、休眠唤醒、快照过程中均不支持CPU热插。
+-   虚拟机CPU热插是否自动上线取决于虚拟机操作系统自身逻辑，虚拟化层不保证热插CPU自动上线。
+-   CPU热插同时受限于Hypervisor和GuestOS支持的最大CPU数目。
+ -   虚拟机启动、关闭、重启过程中可能出现热插CPU失效的情况，但再次重启会生效。
+
+
+
+【示例 3】
+文件: docs/zh/docs/Virtualization/管理系统资源.md
+
+【原始文档】
+#### 约束限制
+-   创建虚拟机的时候，指定的主板类型(machine)需为virt-4.1版本及以上。
+-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则在热插CPU后可能导致虚拟机softlockup，进而可能导致panic。
+-   迁移、休眠唤醒、快照过程中均不支持虚拟机CPU热插。
+-   CPU热插同时受限于Hypervisor和GuestOS支持的最大CPU数目。
+ -   虚拟机启动、关闭、重启过程中可能出现热插CPU失效的情况，但再次重启会生效。
+
+
+【修改说明】
+- 修改位置: 将 "-   创建虚拟机的时候，指定的主板类型(machine)需为virt-4.1版本及以上。
+-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则在热插CPU后可能导致虚拟机softlockup，进而可能导致panic。
+-   迁移、休眠唤醒、快照过程中均不支持虚拟机CPU热插。" 替换为 "-   如果处理器为AArch64架构，创建虚拟机时指定的虚拟机芯片组类型\(machine\)需为virt-4.1或virt更高版本。如果处理器为x86\_64架构，创建虚拟机时指定的虚拟机芯片组类型\(machine\)需为pc-i440fx-1.5或pc更高版本。
+-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则热插CPU后可能导致虚拟机softlockup，进而可能导致虚拟机panic。
+-   虚拟机在迁移、休眠唤醒、快照过程中均不支持CPU热插。
+-   虚拟机CPU热插是否自动上线取决于虚拟机操作系统自身逻辑，虚拟化层不保证热插CPU自动上线。"
+- 修改类型: 替换
+
+【修改后文档】
+#### 约束限制
+-   如果处理器为AArch64架构，创建虚拟机时指定的虚拟机芯片组类型\(machine\)需为virt-4.1或virt更高版本。如果处理器为x86\_64架构，创建虚拟机时指定的虚拟机芯片组类型\(machine\)需为pc-i440fx-1.5或pc更高版本。
+-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则热插CPU后可能导致虚拟机softlockup，进而可能导致虚拟机panic。
+-   虚拟机在迁移、休眠唤醒、快照过程中均不支持CPU热插。
+-   虚拟机CPU热插是否自动上线取决于虚拟机操作系统自身逻辑，虚拟化层不保证热插CPU自动上线。
+-   CPU热插同时受限于Hypervisor和GuestOS支持的最大CPU数目。
+ -   虚拟机启动、关闭、重启过程中可能出现热插CPU失效的情况，但再次重启会生效。
+
+
+
+【示例 4】
+文件: docs/zh/docs/Virtualization/管理系统资源.md
+
+【原始文档】
+#### 约束限制
+-   如果处理器为AArch64架构，创建虚拟机时指定的虚拟机芯片组类型\(machine\)需为virt-4.1或virt更高版本。如果处理器为x86\_64架构，创建虚拟机时指定的虚拟机芯片组类型\(machine\)需为pc-i440fx-1.5或pc更高版本。
+-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则热插CPU后可能导致虚拟机softlockup，进而可能导致虚拟机panic。
+-   虚拟机在迁移、休眠唤醒、快照过程中均不支持CPU热插。
+-   虚拟机CPU热插是否自动上线取决于虚拟机操作系统自身逻辑，虚拟化层不保证热插CPU自动上线。
+ -   CPU热插同时受限于Hypervisor和GuestOS支持的最大CPU数目。
+ -   虚拟机启动、关闭、重启过程中可能出现热插CPU失效的情况，但再次重启会生效。
+
+
+【修改说明】
+- 修改位置: 将 "-   如果处理器为AArch64架构，创建虚拟机时指定的虚拟机芯片组类型\(machine\)需为virt-4.1或virt更高版本。如果处理器为x86\_64架构，创建虚拟机时指定的虚拟机芯片组类型\(machine\)需为pc-i440fx-1.5或pc更高版本。
+-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则热插CPU后可能导致虚拟机softlockup，进而可能导致虚拟机panic。
+-   虚拟机在迁移、休眠唤醒、快照过程中均不支持CPU热插。" 替换为 "-   如果处理器为AArch64架构，创建虚拟机时指定的虚拟机芯片组类型\(machine\)需为virt-4.2或virt更高版本。如果处理器为x86\_64架构，创建虚拟机时指定的虚拟机芯片组类型\(machine\)需为pc-i440fx-1.5或pc更高版本。
+-   对于AArch64架构虚拟机，初始启动时就存在的CPU不支持热插拔。
+-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则热插拔CPU后可能导致虚拟机softlockup，进而可能导致虚拟机panic。
+-   虚拟机在迁移、休眠唤醒、快照过程中均不支持CPU热插拔。"
+- 修改类型: 替换
+
+【修改后文档】
+#### 约束限制
+-   如果处理器为AArch64架构，创建虚拟机时指定的虚拟机芯片组类型\(machine\)需为virt-4.2或virt更高版本。如果处理器为x86\_64架构，创建虚拟机时指定的虚拟机芯片组类型\(machine\)需为pc-i440fx-1.5或pc更高版本。
+-   对于AArch64架构虚拟机，初始启动时就存在的CPU不支持热插拔。
+-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则热插拔CPU后可能导致虚拟机softlockup，进而可能导致虚拟机panic。
+-   虚拟机在迁移、休眠唤醒、快照过程中均不支持CPU热插拔。
+-   虚拟机CPU热插是否自动上线取决于虚拟机操作系统自身逻辑，虚拟化层不保证热插CPU自动上线。
+ -   CPU热插同时受限于Hypervisor和GuestOS支持的最大CPU数目。
+ -   虚拟机启动、关闭、重启过程中可能出现热插CPU失效的情况，但再次重启会生效。
+
+
+
+【示例 5】
+文件: content/zh/docs/Virtualization/管理系统资源.md
+
+【原始文档】
+#### 约束限制
+-   创建虚拟机的时候，指定的主板类型(machine)需为virt-4.1版本及以上。
+-   内存热插特性依赖于Guest NUMA，虚拟机必须配置Guest NUMA，否则无法完成内存热插流程。
+ -   热插内存时候必须指定新增内存所属的Gust NUMA node编号，否则内存热插失败。
+ -   虚拟机内核必须支持内存热插能力，否则虚拟机无法识别新增内存或者无法上线内存。
+
+
+【修改说明】
+- 修改位置: 将 "-   创建虚拟机的时候，指定的主板类型(machine)需为virt-4.1版本及以上。" 替换为 "-   创建虚拟机的时候，aarch64平台上指定的主板类型(machine)需为virt-4.1版本及以上，x86平台上指定的主板类型需要为pc-i440fx-1.5版本以上。"
+- 修改类型: 替换
+
+【修改后文档】
+#### 约束限制
+-   创建虚拟机的时候，aarch64平台上指定的主板类型(machine)需为virt-4.1版本及以上，x86平台上指定的主板类型需要为pc-i440fx-1.5版本以上。
+-   内存热插特性依赖于Guest NUMA，虚拟机必须配置Guest NUMA，否则无法完成内存热插流程。
+ -   热插内存时候必须指定新增内存所属的Gust NUMA node编号，否则内存热插失败。
+ -   虚拟机内核必须支持内存热插能力，否则虚拟机无法识别新增内存或者无法上线内存。
+
+
+
+
+【重要说明】
+- 请以这些示例的质量水平作为评估基准
+- 类似质量的修改应该给予高分（4-5分）和 is_valid: true
+
+【评分标准】
+请根据以下评分细则对文档修改进行评估：
+- 0分：修改完全无效，没有改进或反而变差
+- 1分：修改基本无效，改进微乎其微
+- 2分：修改有一定效果，但改进有限
+- 3分：修改有效，有明显改进
+- 4分：修改很有效，改进显著
+- 5分：修改非常有效，改进突出且具有普适性
+
+【当前任务】
+现在请评估以下变更:
+
+文件: docs/zh/docs/Virtualization/管理虚拟机可维护性.md
+
+【原始文档】
+### 操作步骤
+ 
+ 针对ARM架构虚拟机配置NMI Watchdog的操作步骤如下：
+1. 在虚拟机的引导配置文件grub.cfg中添加如下参数：nmi_watchdog=1 pmu_nmi_enable hardlockup_cpu_freq=auto irqchip.gicv3_pseudo_nmi=1 disable_sdei_nmi_watchdog
+2. 检查虚拟机内部PMU Watchdog是否加载成功，如果加载成功，内核dmesg日志打印类似如下内容：
+   
+   ```
+
+
+【修改说明】
+- 修改位置: 将 "1. 在虚拟机的引导配置文件grub.cfg中添加如下参数：nmi_watchdog=1 pmu_nmi_enable hardlockup_cpu_freq=auto irqchip.gicv3_pseudo_nmi=1 disable_sdei_nmi_watchdog" 替换为 "1. 在虚拟机的引导配置文件grub.cfg中添加如下参数：nmi_watchdog=1 pmu_nmi_enable hardlockup_cpu_freq=auto irqchip.gicv3_pseudo_nmi=1 disable_sdei_nmi_watchdog hardlockup_enable=1"
+- 修改类型: 替换
+
+【修改后文档】
+### 操作步骤
+ 
+ 针对ARM架构虚拟机配置NMI Watchdog的操作步骤如下：
+1. 在虚拟机的引导配置文件grub.cfg中添加如下参数：nmi_watchdog=1 pmu_nmi_enable hardlockup_cpu_freq=auto irqchip.gicv3_pseudo_nmi=1 disable_sdei_nmi_watchdog hardlockup_enable=1
+2. 检查虚拟机内部PMU Watchdog是否加载成功，如果加载成功，内核dmesg日志打印类似如下内容：
+   
+   ```
+
+
+请按照以下JSON格式输出评估结果:
+{
+    "is_valid": true/false,
+    "valid_reason": "详细说明为什么这是一个有效/无效的修改",
+    "score": 0-5的评分,
+    "score_details": "详细说明为什么给出这个分数，结合评分标准解释评分理由"
+}
+
+请根据示例的评估标准和上述评分细则，判断这个修改是否有效，并给出相应的评分和详细理由。
+============================================================
+
+
+============================================================
+时间: 2025-09-29 00:54:58
+样本ID: PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_9
+任务类型: evaluation
+Few-shot示例数量: 5
+============================================================
+Prompt内容:
+你是一位专业的技术文档编辑评估专家。
+
+【学习示例】
+以下是5个高质量文档修改的参考示例。这些示例都是经过筛选的优秀修改案例，代表了良好的文档编辑实践。请仔细学习这些示例的特点和改进方式，作为评估标准的参考：
+
+
+【示例 1】
+文件: docs/zh/docs/1newStruct/Server/InstallationUpgrade/Installation/使用kickstart自动化安装.md
+
+【原始文档】
+2. tftp的安装与配置。
+```
+# dnf install tftp-server -y
+     # vim /etc/xinetd.d/tftp
+     service tftp
+
+
+【修改说明】
+- 修改位置: 将 "```" 替换为 "```sh"
+- 修改类型: 替换
+
+【修改后文档】
+2. tftp的安装与配置。
+```sh
+# dnf install tftp-server -y
+     # vim /etc/xinetd.d/tftp
+     service tftp
+
+
+
+【示例 2】
+文件: docs/zh/docs/Installation/使用kickstart自动化安装.md
+
+【原始文档】
+```
+# dnf install tftp-server -y
+     # vim /etc/xinetd.d/tftp
+     service tftp
+
+
+【修改说明】
+- 修改位置: 将 "```" 替换为 "```sh"
+- 修改类型: 替换
+
+【修改后文档】
+```sh
+# dnf install tftp-server -y
+     # vim /etc/xinetd.d/tftp
+     service tftp
+
+
+
+【示例 3】
+文件: docs/zh/docs/Installation/使用kickstart自动化安装.md
+
+【原始文档】
+```
+# dnf install tftp-server xinetd -y
+     # vim /etc/xinetd.d/tftp
+     service tftp
+
+
+【修改说明】
+- 修改位置: 将 "```" 替换为 "```shell"
+- 修改类型: 替换
+
+【修改后文档】
+```shell
+# dnf install tftp-server xinetd -y
+     # vim /etc/xinetd.d/tftp
+     service tftp
+
+
+
+【示例 4】
+文件: docs/zh/docs/Installation/使用kickstart自动化安装.md
+
+【原始文档】
+```
+# dnf install dhcp -y
+     #
+     # vim /etc/dhcp/dhcpd.conf
+
+
+【修改说明】
+- 修改位置: 将 "```" 替换为 "```shell"
+- 修改类型: 替换
+
+【修改后文档】
+```shell
+# dnf install dhcp -y
+     #
+     # vim /etc/dhcp/dhcpd.conf
+
+
+
+【示例 5】
+文件: docs/zh/docs/Installation/安装方式介绍.md
+
+【原始文档】
+```
+# dnf install -y qemu-img
+     ```
+
+
+【修改说明】
+- 修改位置: 将 "```" 替换为 "```sh"
+- 修改类型: 替换
+
+【修改后文档】
+```sh
+# dnf install -y qemu-img
+     ```
+
+
+
+
+【重要说明】
+- 请以这些示例的质量水平作为评估基准
+- 类似质量的修改应该给予高分（4-5分）和 is_valid: true
+
+【评分标准】
+请根据以下评分细则对文档修改进行评估：
+- 0分：修改完全无效，没有改进或反而变差
+- 1分：修改基本无效，改进微乎其微
+- 2分：修改有一定效果，但改进有限
+- 3分：修改有效，有明显改进
+- 4分：修改很有效，改进显著
+- 5分：修改非常有效，改进突出且具有普适性
+
+【当前任务】
+现在请评估以下变更:
+
+文件: docs/zh/docs/Installation/使用kickstart自动化安装.md
+
+【原始文档】
+2. tftp的安装与配置。
+```
+# dnf install tftp-server -y
+     # vim /etc/xinetd.d/tftp
+     service tftp
+
+
+【修改说明】
+- 修改位置: 将 "```" 替换为 "```sh"
+- 修改类型: 替换
+
+【修改后文档】
+2. tftp的安装与配置。
+```sh
+# dnf install tftp-server -y
+     # vim /etc/xinetd.d/tftp
+     service tftp
+
+
+请按照以下JSON格式输出评估结果:
+{
+    "is_valid": true/false,
+    "valid_reason": "详细说明为什么这是一个有效/无效的修改",
+    "score": 0-5的评分,
+    "score_details": "详细说明为什么给出这个分数，结合评分标准解释评分理由"
+}
+
+请根据示例的评估标准和上述评分细则，判断这个修改是否有效，并给出相应的评分和详细理由。
+============================================================
+
+
+============================================================
+时间: 2025-09-29 01:10:40
+样本ID: PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_1
+任务类型: evaluation
+Few-shot示例数量: 5
+============================================================
+Prompt内容:
+你是一位专业的技术文档编辑评估专家。
+
+【学习示例】
+以下是5个高质量文档修改的参考示例。这些示例都是经过筛选的优秀修改案例，代表了良好的文档编辑实践。请仔细学习这些示例的特点和改进方式，作为评估标准的参考：
+
+
+【示例 1】
+文件: docs/zh/docs/Installation/使用kickstart自动化安装.md
+
+【原始文档】
+-   物理机/虚拟机（虚拟机创建可参考对应厂商的资料）。包括使用kickstart工具进行自动化安装的计算机和被安装的计算机。
+ -   httpd：存放kickstart文件。
+-   ISO： openEuler-21.09-aarch64-dvd.iso
+### 操作步骤
+
+
+【修改说明】
+- 修改位置: 将 "-   ISO： openEuler-21.09-aarch64-dvd.iso" 替换为 "-   ISO： openEuler-22.09-aarch64-dvd.iso"
+- 修改类型: 替换
+
+【修改后文档】
+-   物理机/虚拟机（虚拟机创建可参考对应厂商的资料）。包括使用kickstart工具进行自动化安装的计算机和被安装的计算机。
+ -   httpd：存放kickstart文件。
+-   ISO： openEuler-22.09-aarch64-dvd.iso
+### 操作步骤
+
+
+
+【示例 2】
+文件: docs/zh/docs/Installation/使用kickstart自动化安装.md
+
+【原始文档】
+-   物理机/虚拟机（虚拟机创建可参考对应厂商的资料）。包括使用kickstart工具进行自动化安装的计算机和被安装的计算机。
+ -   httpd：存放kickstart文件。
+-   ISO： openEuler-21.03-aarch64-dvd.iso
+### 操作步骤
+
+
+【修改说明】
+- 修改位置: 将 "-   ISO： openEuler-21.03-aarch64-dvd.iso" 替换为 "-   ISO： openEuler-21.09-aarch64-dvd.iso"
+- 修改类型: 替换
+
+【修改后文档】
+-   物理机/虚拟机（虚拟机创建可参考对应厂商的资料）。包括使用kickstart工具进行自动化安装的计算机和被安装的计算机。
+ -   httpd：存放kickstart文件。
+-   ISO： openEuler-21.09-aarch64-dvd.iso
+### 操作步骤
+
+
+
+【示例 3】
+文件: content/zh/docs/Installation/使用kickstart自动化安装.md
+
+【原始文档】
+-   物理机/虚拟机（虚拟机创建可参考对应厂商的资料）。包括使用kickstart工具进行自动化安装的计算机和被安装的计算机。
+ -   httpd：存放kickstart文件。
+-   ISO： openEuler-20.09-beta-aarch64-dvd.iso
+### 操作步骤
+
+
+【修改说明】
+- 修改位置: 将 "-   ISO： openEuler-20.09-beta-aarch64-dvd.iso" 替换为 "-   ISO： openEuler-20.09-aarch64-dvd.iso"
+- 修改类型: 替换
+
+【修改后文档】
+-   物理机/虚拟机（虚拟机创建可参考对应厂商的资料）。包括使用kickstart工具进行自动化安装的计算机和被安装的计算机。
+ -   httpd：存放kickstart文件。
+-   ISO： openEuler-20.09-aarch64-dvd.iso
+### 操作步骤
+
+
+
+【示例 4】
+文件: content/zh/docs/Installation/使用kickstart自动化安装.md
+
+【原始文档】
+-   物理机/虚拟机（虚拟机创建可参考对应厂商的资料）。包括使用kickstart工具进行自动化安装的计算机和被安装的计算机。
+ -   httpd：存放kickstart文件。
+-   ISO： openEuler-20.03-LTS-aarch64-dvd.iso
+### 操作步骤
+
+
+【修改说明】
+- 修改位置: 将 "-   ISO： openEuler-20.03-LTS-aarch64-dvd.iso" 替换为 "-   ISO： openEuler-20.09-beta-aarch64-dvd.iso"
+- 修改类型: 替换
+
+【修改后文档】
+-   物理机/虚拟机（虚拟机创建可参考对应厂商的资料）。包括使用kickstart工具进行自动化安装的计算机和被安装的计算机。
+ -   httpd：存放kickstart文件。
+-   ISO： openEuler-20.09-beta-aarch64-dvd.iso
+### 操作步骤
+
+
+
+【示例 5】
+文件: docs/zh/docs/Installation/使用kickstart自动化安装.md
+
+【原始文档】
+-   物理机/虚拟机（虚拟机创建可参考对应厂商的资料）。包括使用kickstart工具进行自动化安装的计算机和被安装的计算机。
+ -   httpd：存放kickstart文件。
+-   ISO： openEuler-20.03-LTS-aarch64-dvd.iso
+### 操作步骤
+
+
+【修改说明】
+- 修改位置: 将 "-   ISO： openEuler-20.03-LTS-aarch64-dvd.iso" 替换为 "-   ISO： openEuler-20.03-LTS-SP1-aarch64-dvd.iso"
+- 修改类型: 替换
+
+【修改后文档】
+-   物理机/虚拟机（虚拟机创建可参考对应厂商的资料）。包括使用kickstart工具进行自动化安装的计算机和被安装的计算机。
+ -   httpd：存放kickstart文件。
+-   ISO： openEuler-20.03-LTS-SP1-aarch64-dvd.iso
+### 操作步骤
+
+
+
+
+【重要说明】
+- 请以这些示例的质量水平作为评估基准
+- 类似质量的修改应该给予高分（4-5分）和 is_valid: true
+
+【评分标准】
+请根据以下评分细则对文档修改进行评估：
+- 0分：修改完全无效，没有改进或反而变差
+- 1分：修改基本无效，改进微乎其微
+- 2分：修改有一定效果，但改进有限
+- 3分：修改有效，有明显改进
+- 4分：修改很有效，改进显著
+- 5分：修改非常有效，改进突出且具有普适性
+
+【当前任务】
+现在请评估以下变更:
+
+文件: docs/zh/docs/Installation/使用kickstart自动化安装.md
+
+【原始文档】
+- 物理机/虚拟机（虚拟机创建可参考对应厂商的资料）。包括使用kickstart工具进行自动化安装的计算机和被安装的计算机。
+ - httpd：存放kickstart文件。
+- ISO： openEuler-21.09-aarch64-dvd.iso
+### 操作步骤
+
+
+【修改说明】
+- 修改位置: 将 "- ISO： openEuler-21.09-aarch64-dvd.iso" 替换为 "- ISO： openEuler-24.09-aarch64-dvd.iso"
+- 修改类型: 替换
+
+【修改后文档】
+- 物理机/虚拟机（虚拟机创建可参考对应厂商的资料）。包括使用kickstart工具进行自动化安装的计算机和被安装的计算机。
+ - httpd：存放kickstart文件。
+- ISO： openEuler-24.09-aarch64-dvd.iso
+### 操作步骤
+
+
+请按照以下JSON格式输出评估结果:
+{
+    "is_valid": true/false,
+    "valid_reason": "详细说明为什么这是一个有效/无效的修改",
+    "score": 0-5的评分,
+    "score_details": "详细说明为什么给出这个分数，结合评分标准解释评分理由"
+}
+
+请根据示例的评估标准和上述评分细则，判断这个修改是否有效，并给出相应的评分和详细理由。
+============================================================
+
+
+============================================================
+时间: 2025-09-29 01:12:37
+样本ID: PR15423_docs_zh_docs_KubeOS_安装与部署.md_unit_15
+任务类型: evaluation
+Few-shot示例数量: 5
+============================================================
+Prompt内容:
+你是一位专业的技术文档编辑评估专家。
+
+【学习示例】
+以下是5个高质量文档修改的参考示例。这些示例都是经过筛选的优秀修改案例，代表了良好的文档编辑实践。请仔细学习这些示例的特点和改进方式，作为评估标准的参考：
+
+
+【示例 1】
+文件: docs/en/docs/KubeOS/installation-and-deployment.md
+
+【原始文档】
+FROM your_baseimage
+    COPY ./bin/proxy /proxy
+    ENTRYPOINT ["/proxy"]
+    ```
+```
+FROM your_baseimage
+    COPY --chown=6552:6552 ./bin/operator /operator
+    ENTRYPOINT ["/operator"]
+
+
+【修改说明】
+- 修改位置: 将 "```" 替换为 "```text"
+- 修改类型: 替换
+
+【修改后文档】
+FROM your_baseimage
+    COPY ./bin/proxy /proxy
+    ENTRYPOINT ["/proxy"]
+    ```
+```text
+FROM your_baseimage
+    COPY --chown=6552:6552 ./bin/operator /operator
+    ENTRYPOINT ["/operator"]
+
+
+
+【示例 2】
+文件: docs/en/docs/KubeOS/installation-and-deployment.md
+
+【原始文档】
+FROM your_baseimage
+    COPY ./bin/proxy /proxy
+    ENTRYPOINT ["/proxy"]
+    ```
+```
+FROM your_baseimage
+    COPY --chown=6552:6552 ./bin/operator /operator
+    ENTRYPOINT ["/operator"]
+
+
+【修改说明】
+- 修改位置: 将 "```" 替换为 "```text"
+- 修改类型: 替换
+
+【修改后文档】
+FROM your_baseimage
+    COPY ./bin/proxy /proxy
+    ENTRYPOINT ["/proxy"]
+    ```
+```text
+FROM your_baseimage
+    COPY --chown=6552:6552 ./bin/operator /operator
+    ENTRYPOINT ["/operator"]
+
+
+
+【示例 3】
+文件: docs/en/docs/KubeOS/installation-and-deployment.md
+
+【原始文档】
+FROM your_baseimage
+    COPY ./bin/proxy /proxy
+    ENTRYPOINT ["/proxy"]
+    ```
+```
+FROM your_baseimage
+    COPY --chown=6552:6552 ./bin/operator /operator
+    ENTRYPOINT ["/operator"]
+
+
+【修改说明】
+- 修改位置: 将 "```" 替换为 "```text"
+- 修改类型: 替换
+
+【修改后文档】
+FROM your_baseimage
+    COPY ./bin/proxy /proxy
+    ENTRYPOINT ["/proxy"]
+    ```
+```text
+FROM your_baseimage
+    COPY --chown=6552:6552 ./bin/operator /operator
+    ENTRYPOINT ["/operator"]
+
+
+
+【示例 4】
+文件: docs/en/docs/KubeOS/installation-and-deployment.md
+
+【原始文档】
+FROM your_baseimage
+    COPY ./bin/proxy /proxy
+    ENTRYPOINT ["/proxy"]
+    ```
+```
+FROM your_baseimage
+    COPY --chown=6552:6552 ./bin/operator /operator
+    ENTRYPOINT ["/operator"]
+
+
+【修改说明】
+- 修改位置: 将 "```" 替换为 "```text"
+- 修改类型: 替换
+
+【修改后文档】
+FROM your_baseimage
+    COPY ./bin/proxy /proxy
+    ENTRYPOINT ["/proxy"]
+    ```
+```text
+FROM your_baseimage
+    COPY --chown=6552:6552 ./bin/operator /operator
+    ENTRYPOINT ["/operator"]
+
+
+
+【示例 5】
+文件: docs/zh/docs/KubeOS/安装与部署.md
+
+【原始文档】
+FROM your_baseimage
+    COPY ./bin/proxy /proxy
+    ENTRYPOINT ["/proxy"]
+    ```
+```
+FROM your_baseimage
+    COPY --chown=6552:6552 ./bin/operator /operator
+    ENTRYPOINT ["/operator"]
+
+
+【修改说明】
+- 修改位置: 将 "```" 替换为 "```conf"
+- 修改类型: 替换
+
+【修改后文档】
+FROM your_baseimage
+    COPY ./bin/proxy /proxy
+    ENTRYPOINT ["/proxy"]
+    ```
+```conf
+FROM your_baseimage
+    COPY --chown=6552:6552 ./bin/operator /operator
+    ENTRYPOINT ["/operator"]
+
+
+
+
+【重要说明】
+- 请以这些示例的质量水平作为评估基准
+- 类似质量的修改应该给予高分（4-5分）和 is_valid: true
+
+【评分标准】
+请根据以下评分细则对文档修改进行评估：
+- 0分：修改完全无效，没有改进或反而变差
+- 1分：修改基本无效，改进微乎其微
+- 2分：修改有一定效果，但改进有限
+- 3分：修改有效，有明显改进
+- 4分：修改很有效，改进显著
+- 5分：修改非常有效，改进突出且具有普适性
+
+【当前任务】
+现在请评估以下变更:
+
+文件: docs/zh/docs/KubeOS/安装与部署.md
+
+【原始文档】
+FROM your_baseimage
+    COPY ./bin/proxy /proxy
+    ENTRYPOINT ["/proxy"]
+    ```
+```
+FROM your_baseimage
+    COPY --chown=6552:6552 ./bin/operator /operator
+    ENTRYPOINT ["/operator"]
+
+
+【修改说明】
+- 修改位置: 将 "```" 替换为 "```text"
+- 修改类型: 替换
+
+【修改后文档】
+FROM your_baseimage
+    COPY ./bin/proxy /proxy
+    ENTRYPOINT ["/proxy"]
+    ```
+```text
+FROM your_baseimage
+    COPY --chown=6552:6552 ./bin/operator /operator
+    ENTRYPOINT ["/operator"]
+
+
+请按照以下JSON格式输出评估结果:
+{
+    "is_valid": true/false,
+    "valid_reason": "详细说明为什么这是一个有效/无效的修改",
+    "score": 0-5的评分,
+    "score_details": "详细说明为什么给出这个分数，结合评分标准解释评分理由"
+}
+
+请根据示例的评估标准和上述评分细则，判断这个修改是否有效，并给出相应的评分和详细理由。
+============================================================
+
+
+============================================================
+时间: 2025-09-29 01:16:08
+样本ID: PR15430_docs_en_docs_Installation_installation-guideline.md_unit_0
+任务类型: evaluation
+Few-shot示例数量: 5
+============================================================
+Prompt内容:
+你是一位专业的技术文档编辑评估专家。
+
+【学习示例】
+以下是5个高质量文档修改的参考示例。这些示例都是经过筛选的优秀修改案例，代表了良好的文档编辑实践。请仔细学习这些示例的特点和改进方式，作为评估标准的参考：
+
+
+【示例 1】
+文件: content/en/docs/Quickstart/quick-start.md
+
+【原始文档】
+openEuler has been installed, as shown in  [Figure 14](#en-us_topic_0186390267_en-us_topic_0122145917_fig1429512116338). Click  **Reboot**  to restart the system.
+ 
+     **Figure  14**  Completing the installation<a name="en-us_topic_0186390267_en-us_topic_0122145917_fig1429512116338"></a>
+<img src="figures/completing-the-installation.png" title="completing-the-installation"  />
+## Viewing System Information
+
+
+【修改说明】
+- 修改位置: 将 "<img src="figures/completing-the-installation.png" title="completing-the-installation"  />" 替换为 "![](./figures/completing-the-installation.png)"
+- 修改类型: 替换
+
+【修改后文档】
+openEuler has been installed, as shown in  [Figure 14](#en-us_topic_0186390267_en-us_topic_0122145917_fig1429512116338). Click  **Reboot**  to restart the system.
+ 
+     **Figure  14**  Completing the installation<a name="en-us_topic_0186390267_en-us_topic_0122145917_fig1429512116338"></a>
+![](./figures/completing-the-installation.png)
+## Viewing System Information
+
+
+
+【示例 2】
+文件: docs/en/docs/20.03_LTS/docs/Quickstart/quick-start.md
+
+【原始文档】
+openEuler has been installed, as shown in  [Figure 14](#en-us_topic_0186390267_en-us_topic_0122145917_fig1429512116338). Click  **Reboot**  to restart the system.
+ 
+     **Figure  14**  Completing the installation<a name="en-us_topic_0186390267_en-us_topic_0122145917_fig1429512116338"></a>
+<img src="figures/completing-the-installation.png" title="completing-the-installation"  />
+## Viewing System Information
+
+
+【修改说明】
+- 修改位置: 将 "<img src="figures/completing-the-installation.png" title="completing-the-installation"  />" 替换为 "![](./figures/completing-the-installation.png)"
+- 修改类型: 替换
+
+【修改后文档】
+openEuler has been installed, as shown in  [Figure 14](#en-us_topic_0186390267_en-us_topic_0122145917_fig1429512116338). Click  **Reboot**  to restart the system.
+ 
+     **Figure  14**  Completing the installation<a name="en-us_topic_0186390267_en-us_topic_0122145917_fig1429512116338"></a>
+![](./figures/completing-the-installation.png)
+## Viewing System Information
+
+
+
+【示例 3】
+文件: docs/zh/devstation/devstation/安装指导.md
+
+【原始文档】
+>
+ > - 如果60秒内未按任何键，系统将从默认选项“Start openEuler-25.03-DevStation-x86_64-dvd.iso 25.03”自动进入安装界面。
+**图 3**  安装引导界面 `<a name="fig1601161484619"></a>`
+![img](./figures/3-installation.png)
+
+
+【修改说明】
+- 修改位置: 将 "**图 3**  安装引导界面 `<a name="fig1601161484619"></a>`" 替换为 "**图 3**  安装引导界面"
+- 修改类型: 替换
+
+【修改后文档】
+>
+ > - 如果60秒内未按任何键，系统将从默认选项“Start openEuler-25.03-DevStation-x86_64-dvd.iso 25.03”自动进入安装界面。
+**图 3**  安装引导界面
+![img](./figures/3-installation.png)
+
+
+
+【示例 4】
+文件: docs/zh/docs/Installation/使用kickstart自动化安装.md
+
+【原始文档】
+1.  启动系统进入安装选择界面。
+     1.  在“[启动安装](./安装指导.html#启动安装)”中的“安装引导界面”中选择“Install openEuler 20.03 LTS SP3”，并按下“e”键。
+2.  启动参数中追加“inst.ks=http://server ip/ks/openEuler-ks.cfg”。
+![](./figures/startparam.png)
+
+
+【修改说明】
+- 修改位置: 将 "2.  启动参数中追加“inst.ks=http://server ip/ks/openEuler-ks.cfg”。" 替换为 "2.  启动参数中追加“inst.ks=http://{server_ip}/ks/openEuler-ks.cfg”。"
+- 修改类型: 替换
+
+【修改后文档】
+1.  启动系统进入安装选择界面。
+     1.  在“[启动安装](./安装指导.html#启动安装)”中的“安装引导界面”中选择“Install openEuler 20.03 LTS SP3”，并按下“e”键。
+2.  启动参数中追加“inst.ks=http://{server_ip}/ks/openEuler-ks.cfg”。
+![](./figures/startparam.png)
+
+
+
+【示例 5】
+文件: content/zh/docs/Quickstart/quick-start.md
+
+【原始文档】
+6.  安装完成后重启系统。
+ 
+     openEuler完成安装，如[图14](#zh-cn_topic_0186390267_zh-cn_topic_0122145917_fig1429512116338)所示。单击“重启”后，系统将重新启动。
+ 
+     **图 14**  完成安装<a name="zh-cn_topic_0186390267_zh-cn_topic_0122145917_fig1429512116338"></a>
+<img src="figures/完成安装.png" title="完成安装"  />
+## 查看系统信息
+
+
+【修改说明】
+- 修改位置: 将 "<img src="figures/完成安装.png" title="完成安装"  />" 替换为 "![](./figures/completeinstall.png)"
+- 修改类型: 替换
+
+【修改后文档】
+6.  安装完成后重启系统。
+ 
+     openEuler完成安装，如[图14](#zh-cn_topic_0186390267_zh-cn_topic_0122145917_fig1429512116338)所示。单击“重启”后，系统将重新启动。
+ 
+     **图 14**  完成安装<a name="zh-cn_topic_0186390267_zh-cn_topic_0122145917_fig1429512116338"></a>
+![](./figures/completeinstall.png)
+## 查看系统信息
+
+
+
+
+【重要说明】
+- 请以这些示例的质量水平作为评估基准
+- 类似质量的修改应该给予高分（4-5分）和 is_valid: true
+
+【评分标准】
+请根据以下评分细则对文档修改进行评估：
+- 0分：修改完全无效，没有改进或反而变差
+- 1分：修改基本无效，改进微乎其微
+- 2分：修改有一定效果，但改进有限
+- 3分：修改有效，有明显改进
+- 4分：修改很有效，改进显著
+- 5分：修改非常有效，改进突出且具有普适性
+
+【当前任务】
+现在请评估以下变更:
+
+文件: docs/en/docs/Installation/installation-guideline.md
+
+【原始文档】
+- **Install openEuler 22.03-LTS-SP3 in basic graphics mode**: Basic graphics installation mode. In this mode, the video driver is not started before the system starts and runs.
+     - **Rescue the openEuler system**: Rescue mode, which is used to restore the system. In rescue mode, the installation process is printed to the VNC or BMC, and the serial port is unavailable.
+On the installation boot menu screen, press **e** to go to the parameter editing screen of the selected option, and press **c** to go to the command line interface (CLI).
+### Installation in GUI Mode
+
+
+【修改说明】
+- 修改位置: 将 "On the installation boot menu screen, press **e** to go to the parameter editing screen of the selected option, and press **c** to go to the command line interface (CLI)." 替换为 "On the installation boot menu screen, press **e** to go to the parameter editing screen of the selected option, and press **c** to go to the command line interface (CLI). **Note**"
+- 修改类型: 替换
+
+【修改后文档】
+- **Install openEuler 22.03-LTS-SP3 in basic graphics mode**: Basic graphics installation mode. In this mode, the video driver is not started before the system starts and runs.
+     - **Rescue the openEuler system**: Rescue mode, which is used to restore the system. In rescue mode, the installation process is printed to the VNC or BMC, and the serial port is unavailable.
+On the installation boot menu screen, press **e** to go to the parameter editing screen of the selected option, and press **c** to go to the command line interface (CLI). **Note**
+### Installation in GUI Mode
+
+
+请按照以下JSON格式输出评估结果:
+{
+    "is_valid": true/false,
+    "valid_reason": "详细说明为什么这是一个有效/无效的修改",
+    "score": 0-5的评分,
+    "score_details": "详细说明为什么给出这个分数，结合评分标准解释评分理由"
+}
+
+请根据示例的评估标准和上述评分细则，判断这个修改是否有效，并给出相应的评分和详细理由。
+============================================================
+
+
+============================================================
+时间: 2025-09-29 01:18:28
+样本ID: PR13796_docs_zh_docs_StratoVirt_准备使用环境.md_unit_0
+任务类型: evaluation
+Few-shot示例数量: 5
+============================================================
+Prompt内容:
+你是一位专业的技术文档编辑评估专家。
+
+【学习示例】
+以下是5个高质量文档修改的参考示例。这些示例都是经过筛选的优秀修改案例，代表了良好的文档编辑实践。请仔细学习这些示例的特点和改进方式，作为评估标准的参考：
+
+
+【示例 1】
+文件: docs/en/docs/StratoVirt/Prepare_env.md
+
+【原始文档】
+$ git checkout openEuler-22.03-LTS
+    ```
+3. Configure and compile the Linux kernel. It is better to use the recommended configuration file ([Obtain configuration file](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)). Copy it to the kernel directory, and rename it as **.config**. And run the command 'make olddefconfig' to update to the latest default configuration (otherwise, there may be options for subsequent compilation that need to be manually selected). You can also run the following command to configure the kernel as prompted:
+```
+    $ make menuconfig
+
+
+【修改说明】
+- 修改位置: 将 "3. Configure and compile the Linux kernel. It is better to use the recommended configuration file ([Obtain configuration file](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)). Copy it to the kernel directory, and rename it as **.config**. And run the command 'make olddefconfig' to update to the latest default configuration (otherwise, there may be options for subsequent compilation that need to be manually selected). You can also run the following command to configure the kernel as prompted:" 替换为 "3. Configure and compile the Linux kernel. You are advised to use the [recommended configuration file](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)). Copy the file to the kernel directory, rename it to **.config**, and run the `make olddefconfig` command to update to the latest default configuration (otherwise, you may need to manually select options for subsequent compilation). Alternatively, you can run the following command to configure the kernel as prompted. The system may display a message indicating that specific dependencies are missing. Run the `yum install` command to install the dependencies as prompted."
+- 修改类型: 替换
+
+【修改后文档】
+$ git checkout openEuler-22.03-LTS
+    ```
+3. Configure and compile the Linux kernel. You are advised to use the [recommended configuration file](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)). Copy the file to the kernel directory, rename it to **.config**, and run the `make olddefconfig` command to update to the latest default configuration (otherwise, you may need to manually select options for subsequent compilation). Alternatively, you can run the following command to configure the kernel as prompted. The system may display a message indicating that specific dependencies are missing. Run the `yum install` command to install the dependencies as prompted.
+```
+    $ make menuconfig
+
+
+
+【示例 2】
+文件: docs/en/docs/StratoVirt/Prepare_env.md
+
+【原始文档】
+$ git checkout openEuler-22.03-LTS
+    ```
+3. Configure and compile the Linux kernel. It is better to use the recommended configuration file ([Obtain configuration file](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)). Copy it to the kernel directory, and rename it as **.config**. And run the command 'make olddefconfig' to update to the latest default configuration (otherwise, there may be options for subsequent compilation that need to be manually selected). You can also run the following command to configure the kernel as prompted:
+```
+    $ make menuconfig
+
+
+【修改说明】
+- 修改位置: 将 "3. Configure and compile the Linux kernel. It is better to use the recommended configuration file ([Obtain configuration file](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)). Copy it to the kernel directory, and rename it as **.config**. And run the command 'make olddefconfig' to update to the latest default configuration (otherwise, there may be options for subsequent compilation that need to be manually selected). You can also run the following command to configure the kernel as prompted:" 替换为 "3. Configure and compile the Linux kernel. You are advised to use the [recommended configuration file](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)). Copy the file to the kernel directory, rename it to **.config**, and run the `make olddefconfig` command to update to the latest default configuration (otherwise, you may need to manually select options for subsequent compilation). Alternatively, you can run the following command to configure the kernel as prompted. The system may display a message indicating that specific dependencies are missing. Run the `yum install` command to install the dependencies as prompted."
+- 修改类型: 替换
+
+【修改后文档】
+$ git checkout openEuler-22.03-LTS
+    ```
+3. Configure and compile the Linux kernel. You are advised to use the [recommended configuration file](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)). Copy the file to the kernel directory, rename it to **.config**, and run the `make olddefconfig` command to update to the latest default configuration (otherwise, you may need to manually select options for subsequent compilation). Alternatively, you can run the following command to configure the kernel as prompted. The system may display a message indicating that specific dependencies are missing. Run the `yum install` command to install the dependencies as prompted.
+```
+    $ make menuconfig
+
+
+
+【示例 3】
+文件: docs/zh/docs/StratoVirt/准备使用环境.md
+
+【原始文档】
+```
+3. 配置并编译Linux kernel。可使用推荐配置（[获取配置文件](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)），将其复制到kernel路径下并重命名为`.config`。也可通过以下命令进行交互，根据提示完成kernel配置。
+```
+    $ make menuconfig
+
+
+【修改说明】
+- 修改位置: 将 "3. 配置并编译Linux kernel。可使用推荐配置（[获取配置文件](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)），将其复制到kernel路径下并重命名为`.config`。也可通过以下命令进行交互，根据提示完成kernel配置。" 替换为 "3. 配置并编译Linux kernel。目前有两种方式可以生成配置文件：1. 使用推荐配置（[获取配置文件](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)），将指定版本的推荐文件复制到kernel路径下并重命名为`.config`， 并执行命令`make olddefconfig`更新到最新的默认配置（否则后续编译可能有选项需要手动选择）。2. 通过以下命令进行交互，根据提示完成kernel配置，可能会提示缺少指定依赖，按照提示使用`yum install`命令进行安装。"
+- 修改类型: 替换
+
+【修改后文档】
+```
+3. 配置并编译Linux kernel。目前有两种方式可以生成配置文件：1. 使用推荐配置（[获取配置文件](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)），将指定版本的推荐文件复制到kernel路径下并重命名为`.config`， 并执行命令`make olddefconfig`更新到最新的默认配置（否则后续编译可能有选项需要手动选择）。2. 通过以下命令进行交互，根据提示完成kernel配置，可能会提示缺少指定依赖，按照提示使用`yum install`命令进行安装。
+```
+    $ make menuconfig
+
+
+
+【示例 4】
+文件: docs/zh/docs/StratoVirt/准备使用环境.md
+
+【原始文档】
+```
+3. 配置并编译Linux kernel。可使用推荐配置（[获取配置文件](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)），将其复制到kernel路径下并重命名为`.config`。也可通过以下命令进行交互，根据提示完成kernel配置。
+```
+    $ make menuconfig
+
+
+【修改说明】
+- 修改位置: 将 "3. 配置并编译Linux kernel。可使用推荐配置（[获取配置文件](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)），将其复制到kernel路径下并重命名为`.config`。也可通过以下命令进行交互，根据提示完成kernel配置。" 替换为 "3. 配置并编译Linux kernel。目前有两种方式可以生成配置文件：1. 使用推荐配置（[获取配置文件](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)），将指定版本的推荐文件复制到kernel路径下并重命名为`.config`， 并执行命令`make olddefconfig`更新到最新的默认配置（否则后续编译可能有选项需要手动选择）。2. 通过以下命令进行交互，根据提示完成kernel配置，可能会提示缺少指定依赖，按照提示使用`yum install`命令进行安装。"
+- 修改类型: 替换
+
+【修改后文档】
+```
+3. 配置并编译Linux kernel。目前有两种方式可以生成配置文件：1. 使用推荐配置（[获取配置文件](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)），将指定版本的推荐文件复制到kernel路径下并重命名为`.config`， 并执行命令`make olddefconfig`更新到最新的默认配置（否则后续编译可能有选项需要手动选择）。2. 通过以下命令进行交互，根据提示完成kernel配置，可能会提示缺少指定依赖，按照提示使用`yum install`命令进行安装。
+```
+    $ make menuconfig
+
+
+
+【示例 5】
+文件: docs/zh/docs/Quickstart/quick-start.md
+
+【原始文档】
+2.  单击“下载”。
+ 3.  单击“ISO”，显示版本列表。
+ 4.  在版本列表的“openEuler 22.03 LTS SP1”版本处单击“立即下载”按钮，进入openEuler 22.03_LTS_SP1版本下载列表。
+5.  单击“ISO”，进入ISO下载列表。
+    -   aarch64：AArch64架构的ISO。
+    -   x86\_64：x86\_64架构的ISO。
+    -   source：openEuler源码ISO。
+
+6.  根据实际待安装环境的架构选择需要下载的openEuler的发布包和校验文件。
+    -   若为AArch64架构。
+        1.  单击“aarch64”。
+        2.  单击“openEuler-22.03-LTS-SP1-aarch64-dvd.iso”，将openEuler发布包下载到本地。
+        3.  单击“openEuler-22.03-LTS-SP1-aarch64-dvd.iso.sha256sum”，将openEuler校验文件下载到本地。
+
+    -   若为x86\_64架构。
+        1.  单击“x86\_64”。
+        2.  单击“openEuler-22.03-LTS-SP1-x86\_64-dvd.iso”，将openEuler发布包下载到本地。
+        3.  单击“openEuler-22.03-LTS-SP1-x86\_64-dvd.iso.sha256sum”，将openEuler校验文件下载到本地。
+## 发布包完整性校验
+
+
+【修改说明】
+- 修改位置: 将 "5.  单击“ISO”，进入ISO下载列表。
+    -   aarch64：AArch64架构的ISO。
+    -   x86\_64：x86\_64架构的ISO。
+    -   source：openEuler源码ISO。
+
+6.  根据实际待安装环境的架构选择需要下载的openEuler的发布包和校验文件。
+    -   若为AArch64架构。
+        1.  单击“aarch64”。
+        2.  单击“openEuler-22.03-LTS-SP1-aarch64-dvd.iso”，将openEuler发布包下载到本地。
+        3.  单击“openEuler-22.03-LTS-SP1-aarch64-dvd.iso.sha256sum”，将openEuler校验文件下载到本地。
+
+    -   若为x86\_64架构。
+        1.  单击“x86\_64”。
+        2.  单击“openEuler-22.03-LTS-SP1-x86\_64-dvd.iso”，将openEuler发布包下载到本地。
+        3.  单击“openEuler-22.03-LTS-SP1-x86\_64-dvd.iso.sha256sum”，将openEuler校验文件下载到本地。" 替换为 "5.  根据实际待安装环境的架构和场景选择需要下载的 openEuler 的发布包和校验文件。
+    1.若为AArch64架构。
+        1.单击“aarch64”。
+        2.若选择本地安装，分别将发布包 “openEuler-22.03-LTS-SP1-aarch64-dvd.iso”和校验文件“openEuler-22.03-LTS-SP1-aarch64-dvd.iso.sha256sum”下载到本地。
+        3.若选择网络安装，分别将发布包 “openEuler-22.03-LTS-SP1-netinst-aarch64-dvd.iso”和校验文件“openEuler-22.03-LTS-SP1-netinst-aarch64-dvd.iso.sha256sum”下载到本地。
+    2.若为x86_64架构。
+        1.单击“x86_64”。
+        2.若选择本地安装，分别将发布包 “openEuler-22.03-LTS-SP1-x86_64-dvd.iso”和校验文件“openEuler-22.03-LTS-SP1-x86_64-dvd.iso.sha256sum”下载到本地。
+        3.若选择网络安装，分别将发布包 “openEuler-22.03-LTS-SP1-netinst-x86_64-dvd.iso ”和校验文件“openEuler-22.03-LTS-SP1-netinst-x86_64-dvd.iso.sha256sum”下载到本地。"
+- 修改类型: 替换
+
+【修改后文档】
+2.  单击“下载”。
+ 3.  单击“ISO”，显示版本列表。
+ 4.  在版本列表的“openEuler 22.03 LTS SP1”版本处单击“立即下载”按钮，进入openEuler 22.03_LTS_SP1版本下载列表。
+5.  根据实际待安装环境的架构和场景选择需要下载的 openEuler 的发布包和校验文件。
+    1.若为AArch64架构。
+        1.单击“aarch64”。
+        2.若选择本地安装，分别将发布包 “openEuler-22.03-LTS-SP1-aarch64-dvd.iso”和校验文件“openEuler-22.03-LTS-SP1-aarch64-dvd.iso.sha256sum”下载到本地。
+        3.若选择网络安装，分别将发布包 “openEuler-22.03-LTS-SP1-netinst-aarch64-dvd.iso”和校验文件“openEuler-22.03-LTS-SP1-netinst-aarch64-dvd.iso.sha256sum”下载到本地。
+    2.若为x86_64架构。
+        1.单击“x86_64”。
+        2.若选择本地安装，分别将发布包 “openEuler-22.03-LTS-SP1-x86_64-dvd.iso”和校验文件“openEuler-22.03-LTS-SP1-x86_64-dvd.iso.sha256sum”下载到本地。
+        3.若选择网络安装，分别将发布包 “openEuler-22.03-LTS-SP1-netinst-x86_64-dvd.iso ”和校验文件“openEuler-22.03-LTS-SP1-netinst-x86_64-dvd.iso.sha256sum”下载到本地。
+## 发布包完整性校验
+
+
+
+
+【重要说明】
+- 请以这些示例的质量水平作为评估基准
+- 类似质量的修改应该给予高分（4-5分）和 is_valid: true
+
+【评分标准】
+请根据以下评分细则对文档修改进行评估：
+- 0分：修改完全无效，没有改进或反而变差
+- 1分：修改基本无效，改进微乎其微
+- 2分：修改有一定效果，但改进有限
+- 3分：修改有效，有明显改进
+- 4分：修改很有效，改进显著
+- 5分：修改非常有效，改进突出且具有普适性
+
+【当前任务】
+现在请评估以下变更:
+
+文件: docs/zh/docs/StratoVirt/准备使用环境.md
+
+【原始文档】
+2. 查看并切换kernel的版本到openEuler-22.03-LTS-SP3，参考命令如下：
+ 
+    ```
+$ git checkout openEuler-22.03-LTS-SP3
+```
+ 
+ 3. 配置并编译Linux kernel。目前有两种方式可以生成配置文件：1. 使用推荐配置（[获取配置文件](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)），将指定版本的推荐文件复制到kernel路径下并重命名为`.config`， 并执行命令`make olddefconfig`更新到最新的默认配置（否则后续编译可能有选项需要手动选择）。2. 通过以下命令进行交互，根据提示完成kernel配置，可能会提示缺少指定依赖，按照提示使用`yum install`命令进行安装。
+
+
+【修改说明】
+- 修改位置: 将 "$ git checkout openEuler-22.03-LTS-SP3" 替换为 "$ git checkout openEuler-22.03-LTS"
+- 修改类型: 替换
+
+【修改后文档】
+2. 查看并切换kernel的版本到openEuler-22.03-LTS-SP3，参考命令如下：
+ 
+    ```
+$ git checkout openEuler-22.03-LTS
+```
+ 
+ 3. 配置并编译Linux kernel。目前有两种方式可以生成配置文件：1. 使用推荐配置（[获取配置文件](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)），将指定版本的推荐文件复制到kernel路径下并重命名为`.config`， 并执行命令`make olddefconfig`更新到最新的默认配置（否则后续编译可能有选项需要手动选择）。2. 通过以下命令进行交互，根据提示完成kernel配置，可能会提示缺少指定依赖，按照提示使用`yum install`命令进行安装。
+
+
+请按照以下JSON格式输出评估结果:
+{
+    "is_valid": true/false,
+    "valid_reason": "详细说明为什么这是一个有效/无效的修改",
+    "score": 0-5的评分,
+    "score_details": "详细说明为什么给出这个分数，结合评分标准解释评分理由"
+}
+
+请根据示例的评估标准和上述评分细则，判断这个修改是否有效，并给出相应的评分和详细理由。
+============================================================
+
+
+============================================================
+时间: 2025-09-29 01:20:43
+样本ID: PR15439_docs_en_docs_Installation_installation-guideline.md_unit_0
+任务类型: evaluation
+Few-shot示例数量: 5
+============================================================
+Prompt内容:
+你是一位专业的技术文档编辑评估专家。
+
+【学习示例】
+以下是5个高质量文档修改的参考示例。这些示例都是经过筛选的优秀修改案例，代表了良好的文档编辑实践。请仔细学习这些示例的特点和改进方式，作为评估标准的参考：
+
+
+【示例 1】
+文件: docs/zh/docs/KubeOS/认识容器OS升级.md
+
+【原始文档】
+**图 2** 容器  OS 文件系统布局
+
+
+【修改说明】
+- 修改位置: 将 "**图 2** 容器  OS 文件系统布局" 替换为 "**图 2** 容器 OS 文件系统布局"
+- 修改类型: 替换
+
+【修改后文档】
+**图 2** 容器 OS 文件系统布局
+
+
+
+【示例 2】
+文件: docs/zh/docs/Installation/安装指导-1.md
+
+【原始文档】
+/dev/mmcblk0p3      1593344 31116287 29522944 14.1G 83 Linux
+     ```
+4.  在 root 权限下执行 `resize2fs /dev/mmcblk0p3`，增大未加载的文件系统大小。
+5.  执行 `df -lh` 命令查看磁盘空间信息，以确保根目录分区已扩展。
+    
+    >![](./public_sys-resources/icon-notice.gif) **须知：**
+>如果根目录分区未扩展，可执行 `reboot` 命令重启树莓派之后再在 root 权限下执行 `resize2fs /dev/mmcblk0p3`。
+ 
+ ### 连接 WIFI
+ 
+ 请按照以下步骤连接 WIFI：
+
+
+【修改说明】
+- 修改位置: 将 "4.  在 root 权限下执行 `resize2fs /dev/mmcblk0p3`，增大未加载的文件系统大小。
+5.  执行 `df -lh` 命令查看磁盘空间信息，以确保根目录分区已扩展。
+    
+    >![](./public_sys-resources/icon-notice.gif) **须知：**" 替换为 "4. 在 root 权限下执行 `resize2fs /dev/mmcblk0p3`，增大未加载的文件系统大小。
+5. 执行 `df -lh` 命令查看磁盘空间信息，以确保根目录分区已扩展。
+
+    >![](./public_sys-resources/icon-notice.gif) **须知：**"
+- 修改类型: 替换
+
+【修改后文档】
+/dev/mmcblk0p3      1593344 31116287 29522944 14.1G 83 Linux
+     ```
+4. 在 root 权限下执行 `resize2fs /dev/mmcblk0p3`，增大未加载的文件系统大小。
+5. 执行 `df -lh` 命令查看磁盘空间信息，以确保根目录分区已扩展。
+
+    >![](./public_sys-resources/icon-notice.gif) **须知：**
+>如果根目录分区未扩展，可执行 `reboot` 命令重启树莓派之后再在 root 权限下执行 `resize2fs /dev/mmcblk0p3`。
+ 
+ ### 连接 WIFI
+ 
+ 请按照以下步骤连接 WIFI：
+
+
+
+【示例 3】
+文件: docs/zh/docs/Installation/安装指导-1.md
+
+【原始文档】
+10. 输入 `w`，保存分区设置并退出交互式命令行界面。
+ 
+     **图 1**  分区扩容<a name="zh-cn_topic_0151920806_f6ff7658b349942ea87f4521c0256c315"></a>  
+     ![](./figures/Partition_expansion.png)
+3.  在 root 权限下执行 `fdisk -l` 命令查看磁盘分区信息，以确保磁盘分区正确。命令和回显如下：
+```
+     # fdisk -l
+     Disk /dev/mmcblk0: 14.86 GiB, 15931539456 bytes, 31116288 sectors
+
+
+【修改说明】
+- 修改位置: 将 "3.  在 root 权限下执行 `fdisk -l` 命令查看磁盘分区信息，以确保磁盘分区正确。命令和回显如下：" 替换为 "3. 在 root 权限下执行 `fdisk -l` 命令查看磁盘分区信息，以确保磁盘分区正确。命令和回显如下："
+- 修改类型: 替换
+
+【修改后文档】
+10. 输入 `w`，保存分区设置并退出交互式命令行界面。
+ 
+     **图 1**  分区扩容<a name="zh-cn_topic_0151920806_f6ff7658b349942ea87f4521c0256c315"></a>  
+     ![](./figures/Partition_expansion.png)
+3. 在 root 权限下执行 `fdisk -l` 命令查看磁盘分区信息，以确保磁盘分区正确。命令和回显如下：
+```
+     # fdisk -l
+     Disk /dev/mmcblk0: 14.86 GiB, 15931539456 bytes, 31116288 sectors
+
+
+
+【示例 4】
+文件: docs/zh/docs/1newStruct/Server/InstallationUpgrade/Installation/installation-guideline.md
+
+【原始文档】
+- 手动创建：单击“![](./figures/zh-cn_image_0229291243.png)”添加新挂载点，建议每个挂载点的期望容量不超过可用空间。
+>![](./public_sys-resources/icon-note.gif) **说明：**
+    >若设置的挂载点期望容量超过了可用空间，系统将剩余的可用空间全部分配给该挂载点。
+**图 13**  手动分区<a name="fig1277151815248"></a>  
+ ![](./figures/Manual_partitioning.png)
+
+
+【修改说明】
+- 修改位置: 将 ">![](./public_sys-resources/icon-note.gif) **说明：**
+    >若设置的挂载点期望容量超过了可用空间，系统将剩余的可用空间全部分配给该挂载点。" 替换为 "> ![](./public_sys-resources/icon-note.gif) **说明：**
+    > 若设置的挂载点期望容量超过了可用空间，系统将剩余的可用空间全部分配给该挂载点。"
+- 修改类型: 替换
+
+【修改后文档】
+- 手动创建：单击“![](./figures/zh-cn_image_0229291243.png)”添加新挂载点，建议每个挂载点的期望容量不超过可用空间。
+> ![](./public_sys-resources/icon-note.gif) **说明：**
+    > 若设置的挂载点期望容量超过了可用空间，系统将剩余的可用空间全部分配给该挂载点。
+**图 13**  手动分区<a name="fig1277151815248"></a>  
+ ![](./figures/Manual_partitioning.png)
+
+
+
+【示例 5】
+文件: docs/zh/docs/1newStruct/Server/InstallationUpgrade/Installation/Installation-Guide1.md
+
+【原始文档】
+4. 在 root 权限下执行 `resize2fs /dev/mmcblk0p3`，增大未加载的文件系统大小。
+ 5. 执行 `df -lh` 命令查看磁盘空间信息，以确保根目录分区已扩展。
+>![](./public_sys-resources/icon-notice.gif) **须知：**
+    >如果根目录分区未扩展，可执行 `reboot` 命令重启树莓派之后再在 root 权限下执行 `resize2fs /dev/mmcblk0p3`。
+### 连接 WIFI
+
+
+【修改说明】
+- 修改位置: 将 ">![](./public_sys-resources/icon-notice.gif) **须知：**
+    >如果根目录分区未扩展，可执行 `reboot` 命令重启树莓派之后再在 root 权限下执行 `resize2fs /dev/mmcblk0p3`。" 替换为 "> ![](./public_sys-resources/icon-notice.gif) **须知：**
+    > 如果根目录分区未扩展，可执行 `reboot` 命令重启树莓派之后再在 root 权限下执行 `resize2fs /dev/mmcblk0p3`。"
+- 修改类型: 替换
+
+【修改后文档】
+4. 在 root 权限下执行 `resize2fs /dev/mmcblk0p3`，增大未加载的文件系统大小。
+ 5. 执行 `df -lh` 命令查看磁盘空间信息，以确保根目录分区已扩展。
+> ![](./public_sys-resources/icon-notice.gif) **须知：**
+    > 如果根目录分区未扩展，可执行 `reboot` 命令重启树莓派之后再在 root 权限下执行 `resize2fs /dev/mmcblk0p3`。
+### 连接 WIFI
+
+
+
+
+【重要说明】
+- 请以这些示例的质量水平作为评估基准
+- 类似质量的修改应该给予高分（4-5分）和 is_valid: true
+
+【评分标准】
+请根据以下评分细则对文档修改进行评估：
+- 0分：修改完全无效，没有改进或反而变差
+- 1分：修改基本无效，改进微乎其微
+- 2分：修改有一定效果，但改进有限
+- 3分：修改有效，有明显改进
+- 4分：修改很有效，改进显著
+- 5分：修改非常有效，改进突出且具有普适性
+
+【当前任务】
+现在请评估以下变更:
+
+文件: docs/en/docs/Installation/installation-guideline.md
+
+【原始文档】
+![](figures/zh-cn_image_text_installdest.png)
+ 
+ - Partitioning options
+- Replace Existing Linux system (s): Use only the space occupied by the existing OS. Data of the existing OS will be overwritten.
+- Use All Space: Delete data of the OS partition and use all space on the drive.
+     - Use Free Space: Install openEuler to the free space on the drive without deleting data of the existing OS.
+     - Manually assign mount points: This option is experimental and may not take effect.
+
+
+【修改说明】
+- 修改位置: 将 "- Replace Existing Linux system (s): Use only the space occupied by the existing OS. Data of the existing OS will be overwritten." 替换为 "- Replace Existing Linux system (s): Replace the existing system.Use only the space occupied by the existing OS. Data of the existing OS will be overwritten."
+- 修改类型: 替换
+
+【修改后文档】
+![](figures/zh-cn_image_text_installdest.png)
+ 
+ - Partitioning options
+- Replace Existing Linux system (s): Replace the existing system.Use only the space occupied by the existing OS. Data of the existing OS will be overwritten.
+- Use All Space: Delete data of the OS partition and use all space on the drive.
+     - Use Free Space: Install openEuler to the free space on the drive without deleting data of the existing OS.
+     - Manually assign mount points: This option is experimental and may not take effect.
+
+
+请按照以下JSON格式输出评估结果:
+{
+    "is_valid": true/false,
+    "valid_reason": "详细说明为什么这是一个有效/无效的修改",
+    "score": 0-5的评分,
+    "score_details": "详细说明为什么给出这个分数，结合评分标准解释评分理由"
+}
+
+请根据示例的评估标准和上述评分细则，判断这个修改是否有效，并给出相应的评分和详细理由。
+============================================================
+

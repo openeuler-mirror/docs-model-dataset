@@ -67,6 +67,4 @@ wheels/
 *.swo
 *~
 
-data
-logs
 models

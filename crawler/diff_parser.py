@@ -29,11 +29,12 @@ def parse_diff(diff_text: str) -> List[Dict]:
 
     hunk_pattern = re.compile(r"^@@ -\d+(?:,\d+)? \+\d+(?:,\d+)? @@")
 
-    for line in diff_text.splitlines():
+    # 保留原始换行符，避免在后续处理时丢失回车信息
+    for line in diff_text.splitlines(keepends=True):
         if hunk_pattern.match(line):
             if current_hunk:
                 hunks.append(current_hunk)
-            current_hunk = {"hunk_header": line, "changes": []}
+            current_hunk = {"hunk_header": line.rstrip('\n\r'), "changes": []}
             continue
 
         if line.startswith("--- ") or line.startswith("+++ "):
@@ -46,19 +47,19 @@ def parse_diff(diff_text: str) -> List[Dict]:
         if line.startswith("+") and not line.startswith("+++"):
             if (current_hunk["changes"] and 
                 current_hunk["changes"][-1]["type"] == "add"):
-                current_hunk["changes"][-1]["content"] += "\n" + line[1:]
+                current_hunk["changes"][-1]["content"] += line[1:]
             else:
                 current_hunk["changes"].append({"type": "add", "content": line[1:]})
         elif line.startswith("-") and not line.startswith("---"):
             if (current_hunk["changes"] and 
                 current_hunk["changes"][-1]["type"] == "remove"):
-                current_hunk["changes"][-1]["content"] += "\n" + line[1:]
+                current_hunk["changes"][-1]["content"] += line[1:]
             else:
                 current_hunk["changes"].append({"type": "remove", "content": line[1:]})
         else:
             if (current_hunk["changes"] and 
                 current_hunk["changes"][-1]["type"] == "context"):
-                current_hunk["changes"][-1]["content"] += "\n" + line
+                current_hunk["changes"][-1]["content"] += line
             else:
                 current_hunk["changes"].append({"type": "context", "content": line})
 
@@ -80,16 +81,11 @@ def reconstruct_hunk_diff(hunk: Dict) -> str:
             "add": "+",
             "remove": "-"
         }[change['type']]
-        
+
         content = change['content']
-        if '\n' in content:
-            content_lines = content.split('\n')
-            for line in content_lines:
-                if line:
-                    lines.append(prefix + line + '\n')
-        else:
-            if not content.endswith('\n'):
-                content += '\n'
-            lines.append(prefix + content)
+        # 逐行加前缀，保留原始换行符
+        for seg in content.splitlines(keepends=True):
+            # 即使是空行也应当保留一行（seg 可能为 '\n'）
+            lines.append(prefix + seg)
 
     return ''.join(lines) 

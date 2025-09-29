@@ -1,0 +1,167 @@
+{
+  "timestamp": "20250929_011828",
+  "unit_id": "PR13796_docs_zh_docs_StratoVirt_准备使用环境.md_unit_0",
+  "label_id": 21,
+  "sample": {
+    "pr_number": 13796,
+    "file_path": "docs/zh/docs/StratoVirt/准备使用环境.md",
+    "add_content": "   $ git checkout openEuler-22.03-LTS\n",
+    "remove_content": "   $ git checkout openEuler-22.03-LTS-SP3\n",
+    "context_before": " 2. 查看并切换kernel的版本到openEuler-22.03-LTS-SP3，参考命令如下：\n \n    ```\n",
+    "context_after": "    ```\n \n 3. 配置并编译Linux kernel。目前有两种方式可以生成配置文件：1. 使用推荐配置（[获取配置文件](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)），将指定版本的推荐文件复制到kernel路径下并重命名为`.config`， 并执行命令`make olddefconfig`更新到最新的默认配置（否则后续编译可能有选项需要手动选择）。2. 通过以下命令进行交互，根据提示完成kernel配置，可能会提示缺少指定依赖，按照提示使用`yum install`命令进行安装。\n",
+    "pre_label": {
+      "label_id": 21,
+      "label_name": "信息-完整性补充",
+      "reason": "修改后的命令版本号（openEuler-22.03-LTS）与文档中提及的版本（openEuler-22.03-LTS-SP3）不一致，可能导致用户执行错误的版本切换，属于信息缺失关键内容的情况。"
+    }
+  },
+  "few_shot_examples": [
+    {
+      "pr_number": 1751,
+      "file_path": "docs/en/docs/StratoVirt/Prepare_env.md",
+      "hunk_header": "@@ -60,7 +60,7 @@ StratoVirt of the current version supports only the PE kernel image of the x86_6",
+      "add_content": "3. Configure and compile the Linux kernel. You are advised to use the [recommended configuration file](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)). Copy the file to the kernel directory, rename it to **.config**, and run the `make olddefconfig` command to update to the latest default configuration (otherwise, you may need to manually select options for subsequent compilation). Alternatively, you can run the following command to configure the kernel as prompted. The system may display a message indicating that specific dependencies are missing. Run the `yum install` command to install the dependencies as prompted.\n",
+      "remove_content": "3. Configure and compile the Linux kernel. It is better to use the recommended configuration file ([Obtain configuration file](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)). Copy it to the kernel directory, and rename it as **.config**. And run the command 'make olddefconfig' to update to the latest default configuration (otherwise, there may be options for subsequent compilation that need to be manually selected). You can also run the following command to configure the kernel as prompted:\n",
+      "unit_id": "PR1751_docs_en_docs_StratoVirt_Prepare_env.md_unit_39",
+      "context_before": "    $ git checkout openEuler-22.03-LTS\n    ```\n \n",
+      "context_after": " \n    ```\n    $ make menuconfig\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改包含表达优化（使用更准确的建议措辞）、代码格式规范化（命令使用反引号标记）、以及信息完整性补充（新增依赖安装说明），分别对应标签14、17、21的有效优化特征。",
+        "label_id": "21",
+        "label_name": "信息-完整性补充",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "21|||信息-完整性补充": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "21",
+      "label_name": "信息-完整性补充",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.8374567627906799
+    },
+    {
+      "pr_number": 1752,
+      "file_path": "docs/en/docs/StratoVirt/Prepare_env.md",
+      "hunk_header": "@@ -60,7 +60,7 @@ StratoVirt of the current version supports only the PE kernel image of the x86_6",
+      "add_content": "3. Configure and compile the Linux kernel. You are advised to use the [recommended configuration file](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)). Copy the file to the kernel directory, rename it to **.config**, and run the `make olddefconfig` command to update to the latest default configuration (otherwise, you may need to manually select options for subsequent compilation). Alternatively, you can run the following command to configure the kernel as prompted. The system may display a message indicating that specific dependencies are missing. Run the `yum install` command to install the dependencies as prompted.\n",
+      "remove_content": "3. Configure and compile the Linux kernel. It is better to use the recommended configuration file ([Obtain configuration file](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)). Copy it to the kernel directory, and rename it as **.config**. And run the command 'make olddefconfig' to update to the latest default configuration (otherwise, there may be options for subsequent compilation that need to be manually selected). You can also run the following command to configure the kernel as prompted:\n",
+      "unit_id": "PR1752_docs_en_docs_StratoVirt_Prepare_env.md_unit_16",
+      "context_before": "    $ git checkout openEuler-22.03-LTS\n    ```\n \n",
+      "context_after": " \n    ```\n    $ make menuconfig\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改补充了缺失的关键信息（依赖安装提示），规范了代码命令的标记格式（反引号包裹），并优化了语义表达的准确性和流程连贯性，符合标签14（代码块规范）、17（语义优化）和21（信息补充）。",
+        "label_id": "21",
+        "label_name": "信息-完整性补充",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "21|||信息-完整性补充": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "21",
+      "label_name": "信息-完整性补充",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.8374567627906799
+    },
+    {
+      "pr_number": 1717,
+      "file_path": "docs/zh/docs/StratoVirt/准备使用环境.md",
+      "hunk_header": "@@ -50,17 +50,17 @@",
+      "add_content": "3. 配置并编译Linux kernel。目前有两种方式可以生成配置文件：1. 使用推荐配置（[获取配置文件](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)），将指定版本的推荐文件复制到kernel路径下并重命名为`.config`， 并执行命令`make olddefconfig`更新到最新的默认配置（否则后续编译可能有选项需要手动选择）。2. 通过以下命令进行交互，根据提示完成kernel配置，可能会提示缺少指定依赖，按照提示使用`yum install`命令进行安装。\n",
+      "remove_content": "3. 配置并编译Linux kernel。可使用推荐配置（[获取配置文件](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)），将其复制到kernel路径下并重命名为`.config`。也可通过以下命令进行交互，根据提示完成kernel配置。\n",
+      "unit_id": "PR1717_docs_zh_docs_StratoVirt_准备使用环境.md_unit_3",
+      "context_before": "    ```\n \n",
+      "context_after": " \n    ```\n    $ make menuconfig\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改补充了关键操作步骤和注意事项（如执行make olddefconfig命令和依赖安装指导），属于信息完整性补充（标签21），同时通过结构化列表表达优化了语义清晰度（标签17），提升了文档的技术准确性和操作指引价值",
+        "label_id": "21",
+        "label_name": "信息-完整性补充",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "21|||信息-完整性补充": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "21",
+      "label_name": "信息-完整性补充",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.7754424810409546
+    },
+    {
+      "pr_number": 1722,
+      "file_path": "docs/zh/docs/StratoVirt/准备使用环境.md",
+      "hunk_header": "@@ -50,17 +50,17 @@",
+      "add_content": "3. 配置并编译Linux kernel。目前有两种方式可以生成配置文件：1. 使用推荐配置（[获取配置文件](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)），将指定版本的推荐文件复制到kernel路径下并重命名为`.config`， 并执行命令`make olddefconfig`更新到最新的默认配置（否则后续编译可能有选项需要手动选择）。2. 通过以下命令进行交互，根据提示完成kernel配置，可能会提示缺少指定依赖，按照提示使用`yum install`命令进行安装。\n",
+      "remove_content": "3. 配置并编译Linux kernel。可使用推荐配置（[获取配置文件](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)），将其复制到kernel路径下并重命名为`.config`。也可通过以下命令进行交互，根据提示完成kernel配置。\n",
+      "unit_id": "PR1722_docs_zh_docs_StratoVirt_准备使用环境.md_unit_4",
+      "context_before": "    ```\n \n",
+      "context_after": " \n    ```\n    $ make menuconfig\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改补充了关键信息（执行make olddefconfig的必要性、依赖安装指导），优化了步骤表达结构（明确分为两种方式），符合标签10（同级内容标点一致）和21（信息完整性补充），提升了准确性和可操作性。",
+        "label_id": "21",
+        "label_name": "信息-完整性补充",
+        "label_reason": "多数票=4/5",
+        "error": null,
+        "votes_for_winner": 4,
+        "total_votes": 5,
+        "vote_distribution": {
+          "21|||信息-完整性补充": 4,
+          "17|||表达-语义优化": 1
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "21",
+      "label_name": "信息-完整性补充",
+      "label_reason": "多数票=4/5",
+      "similarity": 0.7754424810409546
+    },
+    {
+      "pr_number": 4374,
+      "file_path": "docs/zh/docs/Quickstart/quick-start.md",
+      "hunk_header": "@@ -96,23 +96,15 @@",
+      "add_content": "5.  根据实际待安装环境的架构和场景选择需要下载的 openEuler 的发布包和校验文件。\n    1.若为AArch64架构。\n        1.单击“aarch64”。\n        2.若选择本地安装，分别将发布包 “openEuler-22.03-LTS-SP1-aarch64-dvd.iso”和校验文件“openEuler-22.03-LTS-SP1-aarch64-dvd.iso.sha256sum”下载到本地。\n        3.若选择网络安装，分别将发布包 “openEuler-22.03-LTS-SP1-netinst-aarch64-dvd.iso”和校验文件“openEuler-22.03-LTS-SP1-netinst-aarch64-dvd.iso.sha256sum”下载到本地。\n    2.若为x86_64架构。\n        1.单击“x86_64”。\n        2.若选择本地安装，分别将发布包 “openEuler-22.03-LTS-SP1-x86_64-dvd.iso”和校验文件“openEuler-22.03-LTS-SP1-x86_64-dvd.iso.sha256sum”下载到本地。\n        3.若选择网络安装，分别将发布包 “openEuler-22.03-LTS-SP1-netinst-x86_64-dvd.iso ”和校验文件“openEuler-22.03-LTS-SP1-netinst-x86_64-dvd.iso.sha256sum”下载到本地。\n",
+      "remove_content": "5.  单击“ISO”，进入ISO下载列表。\n    -   aarch64：AArch64架构的ISO。\n    -   x86\\_64：x86\\_64架构的ISO。\n    -   source：openEuler源码ISO。\n\n6.  根据实际待安装环境的架构选择需要下载的openEuler的发布包和校验文件。\n    -   若为AArch64架构。\n        1.  单击“aarch64”。\n        2.  单击“openEuler-22.03-LTS-SP1-aarch64-dvd.iso”，将openEuler发布包下载到本地。\n        3.  单击“openEuler-22.03-LTS-SP1-aarch64-dvd.iso.sha256sum”，将openEuler校验文件下载到本地。\n\n    -   若为x86\\_64架构。\n        1.  单击“x86\\_64”。\n        2.  单击“openEuler-22.03-LTS-SP1-x86\\_64-dvd.iso”，将openEuler发布包下载到本地。\n        3.  单击“openEuler-22.03-LTS-SP1-x86\\_64-dvd.iso.sha256sum”，将openEuler校验文件下载到本地。\n\n\n",
+      "unit_id": "PR4374_docs_zh_docs_Quickstart_quick-start.md_unit_0",
+      "context_before": " 2.  单击“下载”。\n 3.  单击“ISO”，显示版本列表。\n 4.  在版本列表的“openEuler 22.03 LTS SP1”版本处单击“立即下载”按钮，进入openEuler 22.03_LTS_SP1版本下载列表。\n",
+      "context_after": " \n ## 发布包完整性校验\n \n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改补充了网络安装场景下的下载步骤及对应文件名，属于'信息-完整性补充'标签。通过增加'网络安装'分支选择和对应的ISO文件说明，补全了关键操作场景信息，提升了文档的完整性和指导性。",
+        "label_id": "21",
+        "label_name": "信息-完整性补充",
+        "label_reason": "多数票=4/5",
+        "error": null,
+        "votes_for_winner": 4,
+        "total_votes": 5,
+        "vote_distribution": {
+          "21|||信息-完整性补充": 4,
+          "17|||表达-语义优化": 1
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "21",
+      "label_name": "信息-完整性补充",
+      "label_reason": "多数票=4/5",
+      "similarity": 0.7585821151733398
+    }
+  ]
+}

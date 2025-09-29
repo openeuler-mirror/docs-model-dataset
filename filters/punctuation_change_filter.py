@@ -9,25 +9,18 @@ class PunctuationChangeFilter(FilterRule):
     """标点符号变化过滤规则"""
     
     def __init__(self):
-        # 定义中英文标点对应关系
-        self.punctuation_pairs = {
-            '。': '.',    # 中文句号 -> 英文句号
-            '.': '。',    # 英文句号 -> 中文句号
-            '，': ',',    # 中文逗号 -> 英文逗号
-            ',': '，',    # 英文逗号 -> 中文逗号
-            '：': ':',    # 中文冒号 -> 英文冒号
-            ':': '：',    # 英文冒号 -> 中文冒号
-            '；': ';',    # 中文分号 -> 英文分号
-            ';': '；',    # 英文分号 -> 中文分号
-            '！': '!',    # 中文感叹号 -> 英文感叹号
-            '!': '！',    # 英文感叹号 -> 中文感叹号
-            '？': '?',    # 中文问号 -> 英文问号
-            '?': '？',    # 英文问号 -> 中文问号
-            '"': '"',     # 英文引号 -> 中文引号
-            '"': '"',     # 中文引号 -> 英文引号
-            "'": "'",     # 英文单引号 -> 中文单引号
-            "'": "'",     # 中文单引号 -> 英文单引号
-        }
+        # 构建对称的标点映射
+        pairs = [
+            ('。', '.'), ('，', ','), ('：', ':'), ('；', ';'), ('！', '!'), ('？', '?'),
+            ('“', '"'), ('”', '"'), ('‘', "'"), ('’', "'")
+        ]
+        self.punctuation_set = set()
+        self.punctuation_pairs = {}
+        for a, b in pairs:
+            self.punctuation_pairs[a] = b
+            self.punctuation_pairs[b] = a
+            self.punctuation_set.add(a)
+            self.punctuation_set.add(b)
     
     def should_filter(self, add_content: str, remove_content: str, hunk_changes: List[Dict]) -> bool:
         """判断是否为标点符号变化"""
@@ -38,10 +31,8 @@ class PunctuationChangeFilter(FilterRule):
             return False
         
         if len(add_clean) == 1 and len(remove_clean) == 1:
-            return (add_clean in self.punctuation_pairs and 
-                   remove_clean == self.punctuation_pairs[add_clean]) or \
-                   (remove_clean in self.punctuation_pairs and 
-                    add_clean == self.punctuation_pairs[remove_clean])
+            return (add_clean in self.punctuation_pairs and remove_clean == self.punctuation_pairs[add_clean]) or \
+                   (remove_clean in self.punctuation_pairs and add_clean == self.punctuation_pairs[remove_clean])
         
         if self._is_end_punctuation_change(add_clean, remove_clean):
             return True
@@ -73,10 +64,8 @@ class PunctuationChangeFilter(FilterRule):
         
         for i in range(min_len):
             if add_content[i] != remove_content[i]:
-                if (add_content[i] in self.punctuation_pairs and 
-                    remove_content[i] == self.punctuation_pairs[add_content[i]]) or \
-                   (remove_content[i] in self.punctuation_pairs and 
-                    add_content[i] == self.punctuation_pairs[remove_content[i]]):
+                if (add_content[i] in self.punctuation_pairs and remove_content[i] == self.punctuation_pairs[add_content[i]]) or \
+                   (remove_content[i] in self.punctuation_pairs and add_content[i] == self.punctuation_pairs[remove_content[i]]):
                     diff_count += 1
                 else:
                     return False

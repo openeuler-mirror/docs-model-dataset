@@ -1,0 +1,168 @@
+{
+  "timestamp": "20250929_005323",
+  "unit_id": "PR13410_docs_zh_docs_Virtualization_管理虚拟机可维护性.md_unit_0",
+  "label_id": 21,
+  "sample": {
+    "pr_number": 13410,
+    "file_path": "docs/zh/docs/Virtualization/管理虚拟机可维护性.md",
+    "add_content": "1. 在虚拟机的引导配置文件grub.cfg中添加如下参数：nmi_watchdog=1 pmu_nmi_enable hardlockup_cpu_freq=auto irqchip.gicv3_pseudo_nmi=1 disable_sdei_nmi_watchdog hardlockup_enable=1\n",
+    "remove_content": "1. 在虚拟机的引导配置文件grub.cfg中添加如下参数：nmi_watchdog=1 pmu_nmi_enable hardlockup_cpu_freq=auto irqchip.gicv3_pseudo_nmi=1 disable_sdei_nmi_watchdog\n",
+    "context_before": " ### 操作步骤\n \n 针对ARM架构虚拟机配置NMI Watchdog的操作步骤如下：\n",
+    "context_after": " 2. 检查虚拟机内部PMU Watchdog是否加载成功，如果加载成功，内核dmesg日志打印类似如下内容：\n   \n   ```\n",
+    "pre_label": {
+      "label_id": 21,
+      "label_name": "信息-完整性补充",
+      "reason": "修改内容在操作步骤中补充了缺失的关键参数'hardlockup_enable=1'，使配置参数列表更完整，符合信息完整性补充的定义。"
+    }
+  },
+  "few_shot_examples": [
+    {
+      "pr_number": 639,
+      "file_path": "docs/en/docs/Administration/basic-configuration.md",
+      "hunk_header": "@@ -428,19 +428,21 @@ linux   /vmlinuz-4.19.90-2003.4.0.0036.oe1.x86_64 root=/dev/mapper/openeuler-roo",
+      "add_content": "Note: The following NMI watchdog settings apply only to hardware servers whose compatibility has been verified by the openEuler community. For other types of servers and VMs, the NMI watchdog settings are for reference only.\n\n### Run the following command to display the current NMI watchdog configuration status:\n",
+      "remove_content": "Run the following command to display the current NMI watchdog configuration status:\n",
+      "unit_id": "PR639_docs_en_docs_Administration_basic-configuration.md_unit_1",
+      "context_before": " \n",
+      "context_after": " \n ```\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "属于标签21（信息-完整性补充），补充了关键适用条件说明，避免用户在不兼容环境误用配置，提升了文档信息的完整性和准确性",
+        "label_id": "21",
+        "label_name": "信息-完整性补充",
+        "label_reason": "多数票=4/5",
+        "error": null,
+        "votes_for_winner": 4,
+        "total_votes": 5,
+        "vote_distribution": {
+          "21|||信息-完整性补充": 4,
+          "17|||表达-语义优化": 1
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "21",
+      "label_name": "信息-完整性补充",
+      "label_reason": "多数票=4/5",
+      "similarity": 0.7662214040756226
+    },
+    {
+      "pr_number": 232,
+      "file_path": "content/zh/docs/Virtualization/管理系统资源.md",
+      "hunk_header": "@@ -213,57 +213,87 @@ QEMU主进程绑定特性是将QEMU主进程绑定到特定的物理CPU范围内",
+      "add_content": "-   如果处理器为AArch64架构，创建虚拟机时指定的虚拟机芯片组类型\\(machine\\)需为virt-4.1或virt更高版本。如果处理器为x86\\_64架构，创建虚拟机时指定的虚拟机芯片组类型\\(machine\\)需为pc-i440fx-1.5或pc更高版本。\n-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则热插CPU后可能导致虚拟机softlockup，进而可能导致虚拟机panic。\n-   虚拟机在迁移、休眠唤醒、快照过程中均不支持CPU热插。\n-   虚拟机CPU热插是否自动上线取决于虚拟机操作系统自身逻辑，虚拟化层不保证热插CPU自动上线。\n",
+      "remove_content": "-   创建虚拟机的时候，指定的主板类型(machine)需为virt-4.1版本及以上。\n-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则在热插CPU后可能导致虚拟机softlockup，进而可能导致panic。\n-   迁移、休眠唤醒、快照过程中均不支持虚拟机CPU热插。\n",
+      "unit_id": "PR232_content_zh_docs_Virtualization_管理系统资源.md_unit_1",
+      "context_before": " \n \n #### 约束限制\n \n",
+      "context_after": " -   CPU热插同时受限于Hypervisor和GuestOS支持的最大CPU数目。\n -   虚拟机启动、关闭、重启过程中可能出现热插CPU失效的情况，但再次重启会生效。\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改补充了不同处理器架构下虚拟机芯片组版本的具体要求（AArch64/x86_64），属于信息完整性补充(标签21)；同时对panic补充了'虚拟机'作为主语（语义优化标签17），并新增了热插CPU自动上线逻辑的补充说明，这些修改显著提升了文档的技术准确性和完整性",
+        "label_id": "21",
+        "label_name": "信息-完整性补充",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "21|||信息-完整性补充": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "21",
+      "label_name": "信息-完整性补充",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.729347288608551
+    },
+    {
+      "pr_number": 446,
+      "file_path": "docs/zh/docs/Virtualization/管理系统资源.md",
+      "hunk_header": "@@ -213,57 +213,87 @@ QEMU主进程绑定特性是将QEMU主进程绑定到特定的物理CPU范围内",
+      "add_content": "-   如果处理器为AArch64架构，创建虚拟机时指定的虚拟机芯片组类型\\(machine\\)需为virt-4.1或virt更高版本。如果处理器为x86\\_64架构，创建虚拟机时指定的虚拟机芯片组类型\\(machine\\)需为pc-i440fx-1.5或pc更高版本。\n-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则热插CPU后可能导致虚拟机softlockup，进而可能导致虚拟机panic。\n-   虚拟机在迁移、休眠唤醒、快照过程中均不支持CPU热插。\n-   虚拟机CPU热插是否自动上线取决于虚拟机操作系统自身逻辑，虚拟化层不保证热插CPU自动上线。\n",
+      "remove_content": "-   创建虚拟机的时候，指定的主板类型(machine)需为virt-4.1版本及以上。\n-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则在热插CPU后可能导致虚拟机softlockup，进而可能导致panic。\n-   迁移、休眠唤醒、快照过程中均不支持虚拟机CPU热插。\n",
+      "unit_id": "PR446_docs_zh_docs_Virtualization_管理系统资源.md_unit_1",
+      "context_before": " \n \n #### 约束限制\n \n",
+      "context_after": " -   CPU热插同时受限于Hypervisor和GuestOS支持的最大CPU数目。\n -   虚拟机启动、关闭、重启过程中可能出现热插CPU失效的情况，但再次重启会生效。\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改补充了关键架构差异信息（AArch64/x86_64芯片组版本要求）和热插CPU自动上线机制说明，属于信息完整性补充(21)；同时通过明确术语表述（如将'machine'改为'虚拟机芯片组类型'）和结构调整，实现了语义优化(17)。这些修改提升了文档准确性、完整性和技术规范性，具有明确的教学价值。",
+        "label_id": "21",
+        "label_name": "信息-完整性补充",
+        "label_reason": "多数票=4/5",
+        "error": null,
+        "votes_for_winner": 4,
+        "total_votes": 5,
+        "vote_distribution": {
+          "17|||表达-语义优化": 1,
+          "21|||信息-完整性补充": 4
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "21",
+      "label_name": "信息-完整性补充",
+      "label_reason": "多数票=4/5",
+      "similarity": 0.729347288608551
+    },
+    {
+      "pr_number": 13800,
+      "file_path": "docs/zh/docs/Virtualization/管理系统资源.md",
+      "hunk_header": "@@ -196,36 +196,40 @@ QEMU主进程绑定特性是将QEMU主进程绑定到特定的物理CPU范围内",
+      "add_content": "-   如果处理器为AArch64架构，创建虚拟机时指定的虚拟机芯片组类型\\(machine\\)需为virt-4.2或virt更高版本。如果处理器为x86\\_64架构，创建虚拟机时指定的虚拟机芯片组类型\\(machine\\)需为pc-i440fx-1.5或pc更高版本。\n-   对于AArch64架构虚拟机，初始启动时就存在的CPU不支持热插拔。\n-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则热插拔CPU后可能导致虚拟机softlockup，进而可能导致虚拟机panic。\n-   虚拟机在迁移、休眠唤醒、快照过程中均不支持CPU热插拔。\n",
+      "remove_content": "-   如果处理器为AArch64架构，创建虚拟机时指定的虚拟机芯片组类型\\(machine\\)需为virt-4.1或virt更高版本。如果处理器为x86\\_64架构，创建虚拟机时指定的虚拟机芯片组类型\\(machine\\)需为pc-i440fx-1.5或pc更高版本。\n-   在配置Guest NUMA的场景中，必须把属于同一个socket的vcpu配置在同一vNode中，否则热插CPU后可能导致虚拟机softlockup，进而可能导致虚拟机panic。\n-   虚拟机在迁移、休眠唤醒、快照过程中均不支持CPU热插。\n",
+      "unit_id": "PR13800_docs_zh_docs_Virtualization_管理系统资源.md_unit_2",
+      "context_before": " \n \n #### 约束限制\n \n",
+      "context_after": " -   虚拟机CPU热插是否自动上线取决于虚拟机操作系统自身逻辑，虚拟化层不保证热插CPU自动上线。\n -   CPU热插同时受限于Hypervisor和GuestOS支持的最大CPU数目。\n -   虚拟机启动、关闭、重启过程中可能出现热插CPU失效的情况，但再次重启会生效。\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改补充了关键信息（AArch64架构初始CPU热插拔限制）并修正了芯片组版本要求（virt-4.1→virt-4.2），属于信息完整性补充（标签21）。同时统一了“热插CPU”为标准术语“热插拔CPU”，符合表达语义优化（标签17）。",
+        "label_id": "21",
+        "label_name": "信息-完整性补充",
+        "label_reason": "多数票=4/5",
+        "error": null,
+        "votes_for_winner": 4,
+        "total_votes": 5,
+        "vote_distribution": {
+          "21|||信息-完整性补充": 4,
+          "17|||表达-语义优化": 1
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "21",
+      "label_name": "信息-完整性补充",
+      "label_reason": "多数票=4/5",
+      "similarity": 0.7118514776229858
+    },
+    {
+      "pr_number": 268,
+      "file_path": "content/zh/docs/Virtualization/管理系统资源.md",
+      "hunk_header": "@@ -365,7 +365,7 @@ NUMA（Non Uniform Memory Access Architecture） 模式是一种分布式存储",
+      "add_content": "-   创建虚拟机的时候，aarch64平台上指定的主板类型(machine)需为virt-4.1版本及以上，x86平台上指定的主板类型需要为pc-i440fx-1.5版本以上。\n",
+      "remove_content": "-   创建虚拟机的时候，指定的主板类型(machine)需为virt-4.1版本及以上。\n",
+      "unit_id": "PR268_content_zh_docs_Virtualization_管理系统资源.md_unit_0",
+      "context_before": " \n #### 约束限制\n \n",
+      "context_after": " -   内存热插特性依赖于Guest NUMA，虚拟机必须配置Guest NUMA，否则无法完成内存热插流程。\n -   热插内存时候必须指定新增内存所属的Gust NUMA node编号，否则内存热插失败。\n -   虚拟机内核必须支持内存热插能力，否则虚拟机无法识别新增内存或者无法上线内存。\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改补充了不同硬件平台(aarch64/x86)下主板类型的版本要求，属于'信息-完整性补充'标签范畴，补全了关键技术差异信息，提升了文档的准确性和适用性",
+        "label_id": "21",
+        "label_name": "信息-完整性补充",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "21|||信息-完整性补充": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "21",
+      "label_name": "信息-完整性补充",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.7089210152626038
+    }
+  ]
+}

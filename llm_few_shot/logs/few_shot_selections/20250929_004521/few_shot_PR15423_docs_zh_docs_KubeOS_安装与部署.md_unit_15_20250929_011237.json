@@ -1,0 +1,165 @@
+{
+  "timestamp": "20250929_011237",
+  "unit_id": "PR15423_docs_zh_docs_KubeOS_安装与部署.md_unit_15",
+  "label_id": 14,
+  "sample": {
+    "pr_number": 15423,
+    "file_path": "docs/zh/docs/KubeOS/安装与部署.md",
+    "add_content": "   ```text\n",
+    "remove_content": "   ```\n",
+    "context_before": "    FROM your_baseimage\n    COPY ./bin/proxy /proxy\n    ENTRYPOINT [\"/proxy\"]\n    ```\n \n",
+    "context_after": "    FROM your_baseimage\n    COPY --chown=6552:6552 ./bin/operator /operator\n    ENTRYPOINT [\"/operator\"]\n",
+    "pre_label": {
+      "label_id": 14,
+      "label_name": "标记-代码块规范",
+      "reason": "修改在代码块开始处添加了语言标识'text'，符合代码块规范要求。原始文档中的代码块缺少语言标识，属于代码块规范问题。"
+    }
+  },
+  "few_shot_examples": [
+    {
+      "pr_number": 3636,
+      "file_path": "docs/en/docs/KubeOS/installation-and-deployment.md",
+      "hunk_header": "@@ -108,21 +98,21 @@ Before using Docker to create a container image, ensure that Docker has been ins",
+      "add_content": "   ```text\n",
+      "remove_content": "   ```\n",
+      "unit_id": "PR3636_docs_en_docs_KubeOS_installation-and-deployment.md_unit_13",
+      "context_before": "    FROM your_baseimage\n    COPY ./bin/proxy /proxy\n    ENTRYPOINT [\"/proxy\"]\n    ```\n \n",
+      "context_after": "    FROM your_baseimage\n    COPY --chown=6552:6552 ./bin/operator /operator\n    ENTRYPOINT [\"/operator\"]\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "符合标记-代码块规范标签，补充了代码块语言标识```→```text，规范化了代码块格式",
+        "label_id": "14",
+        "label_name": "标记-代码块规范",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "14|||标记-代码块规范": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "14",
+      "label_name": "标记-代码块规范",
+      "label_reason": "多数票=5/5",
+      "similarity": 1.0
+    },
+    {
+      "pr_number": 3639,
+      "file_path": "docs/en/docs/KubeOS/installation-and-deployment.md",
+      "hunk_header": "@@ -108,21 +103,21 @@ Before using Docker to create a container image, ensure that Docker has been ins",
+      "add_content": "   ```text\n",
+      "remove_content": "   ```\n",
+      "unit_id": "PR3639_docs_en_docs_KubeOS_installation-and-deployment.md_unit_27",
+      "context_before": "    FROM your_baseimage\n    COPY ./bin/proxy /proxy\n    ENTRYPOINT [\"/proxy\"]\n    ```\n \n",
+      "context_after": "    FROM your_baseimage\n    COPY --chown=6552:6552 ./bin/operator /operator\n    ENTRYPOINT [\"/operator\"]\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改符合标签14（标记-代码块规范），补充了代码块语言标识```text，规范了代码块格式。",
+        "label_id": "14",
+        "label_name": "标记-代码块规范",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "14|||标记-代码块规范": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "14",
+      "label_name": "标记-代码块规范",
+      "label_reason": "多数票=5/5",
+      "similarity": 1.0
+    },
+    {
+      "pr_number": 3642,
+      "file_path": "docs/en/docs/KubeOS/installation-and-deployment.md",
+      "hunk_header": "@@ -95,21 +94,21 @@ Before using Docker to create a container image, ensure that Docker has been ins",
+      "add_content": "   ```text\n",
+      "remove_content": "   ```\n",
+      "unit_id": "PR3642_docs_en_docs_KubeOS_installation-and-deployment.md_unit_65",
+      "context_before": "    FROM your_baseimage\n    COPY ./bin/proxy /proxy\n    ENTRYPOINT [\"/proxy\"]\n    ```\n \n",
+      "context_after": "    FROM your_baseimage\n    COPY --chown=6552:6552 ./bin/operator /operator\n    ENTRYPOINT [\"/operator\"]\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改符合标签14（标记-代码块规范），补充了代码块语言标识```→```text，规范了代码块格式，提升代码可读性和语法高亮效果",
+        "label_id": "14",
+        "label_name": "标记-代码块规范",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "14|||标记-代码块规范": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "14",
+      "label_name": "标记-代码块规范",
+      "label_reason": "多数票=5/5",
+      "similarity": 1.0
+    },
+    {
+      "pr_number": 13650,
+      "file_path": "docs/en/docs/KubeOS/installation-and-deployment.md",
+      "hunk_header": "@@ -95,21 +94,21 @@ Before using Docker to create a container image, ensure that Docker has been ins",
+      "add_content": "   ```text\n",
+      "remove_content": "   ```\n",
+      "unit_id": "PR13650_docs_en_docs_KubeOS_installation-and-deployment.md_unit_122",
+      "context_before": "    FROM your_baseimage\n    COPY ./bin/proxy /proxy\n    ENTRYPOINT [\"/proxy\"]\n    ```\n \n",
+      "context_after": "    FROM your_baseimage\n    COPY --chown=6552:6552 ./bin/operator /operator\n    ENTRYPOINT [\"/operator\"]\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改符合标签14（标记-代码块规范），补充了代码块语言标识```text，规范了代码块标记语法。该修改属于修复代码块缺语言标识的规范性问题，具有普适性教学价值。",
+        "label_id": "14",
+        "label_name": "标记-代码块规范",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "14|||标记-代码块规范": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "14",
+      "label_name": "标记-代码块规范",
+      "label_reason": "多数票=5/5",
+      "similarity": 1.0
+    },
+    {
+      "pr_number": 8902,
+      "file_path": "docs/zh/docs/KubeOS/安装与部署.md",
+      "hunk_header": "@@ -108,21 +83,21 @@",
+      "add_content": "   ```conf\n",
+      "remove_content": "   ```\n",
+      "unit_id": "PR8902_docs_zh_docs_KubeOS_安装与部署.md_unit_104",
+      "context_before": "    FROM your_baseimage\n    COPY ./bin/proxy /proxy\n    ENTRYPOINT [\"/proxy\"]\n    ```\n \n",
+      "context_after": "    FROM your_baseimage\n    COPY --chown=6552:6552 ./bin/operator /operator\n    ENTRYPOINT [\"/operator\"]\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改符合标签14（标记-代码块规范）：补充了代码块语言标识符```conf，规范了代码块格式，提升语法高亮和可读性。此修改属于普适性规范要求，符合代码块标识最佳实践。",
+        "label_id": "14",
+        "label_name": "标记-代码块规范",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "14|||标记-代码块规范": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "14",
+      "label_name": "标记-代码块规范",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.985944390296936
+    }
+  ]
+}

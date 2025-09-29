@@ -58,12 +58,8 @@ class ChangeTypeDetector:
                 # 收集连续的add和remove
                 while i < len(hunk_changes) and hunk_changes[i]['type'] in ['add', 'remove']:
                     if hunk_changes[i]['type'] == 'add':
-                        if add_content:
-                            add_content += '\n'
                         add_content += hunk_changes[i]['content']
                     elif hunk_changes[i]['type'] == 'remove':
-                        if remove_content:
-                            remove_content += '\n'
                         remove_content += hunk_changes[i]['content']
                     i += 1
                 

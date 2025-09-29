@@ -9,15 +9,8 @@ class ListStyleChangeFilter(FilterRule):
     """列表样式变化过滤规则"""
     
     def __init__(self):
-        # 定义列表符号对应关系
-        self.list_symbols = {
-            '-': '*',      # 短横线 -> 星号
-            '*': '-',      # 星号 -> 短横线
-            '+': '-',      # 加号 -> 短横线
-            '-': '+',      # 短横线 -> 加号
-            '*': '+',      # 星号 -> 加号
-            '+': '*',      # 加号 -> 星号
-        }
+        # 无序列表符号集合
+        self.unordered_symbols = {'- ', '* ', '+ '}
         
         # 有序列表数字模式
         self.ordered_list_pattern = r'^\d+[.)]\s+'
@@ -40,18 +33,17 @@ class ListStyleChangeFilter(FilterRule):
     
     def _is_unordered_list_change(self, add_content: str, remove_content: str) -> bool:
         """检查是否为无序列表符号变化"""
-        add_starts_with_symbol = add_content.startswith(('- ', '* ', '+ '))
-        remove_starts_with_symbol = remove_content.startswith(('- ', '* ', '+ '))
+        add_starts_with_symbol = any(add_content.startswith(sym) for sym in self.unordered_symbols)
+        remove_starts_with_symbol = any(remove_content.startswith(sym) for sym in self.unordered_symbols)
         
         if not (add_starts_with_symbol and remove_starts_with_symbol):
             return False
         
-        add_symbol = add_content[:2].strip()
-        remove_symbol = remove_content[:2].strip()
+        add_symbol = add_content[:2]
+        remove_symbol = remove_content[:2]
         
-        if add_symbol in self.list_symbols and remove_symbol == self.list_symbols[add_symbol]:
-            return True
-        if remove_symbol in self.list_symbols and add_symbol == self.list_symbols[remove_symbol]:
+        # 内容相同且仅符号不同
+        if add_content[2:].strip() == remove_content[2:].strip() and add_symbol != remove_symbol:
             return True
         
         return False
@@ -70,7 +62,10 @@ class ListStyleChangeFilter(FilterRule):
         if add_number == remove_number:
             add_symbol = add_content[len(add_number)]
             remove_symbol = remove_content[len(remove_number)]
-            return add_symbol != remove_symbol and add_symbol in '.)' and remove_symbol in '.)'
+            # 文本一致，仅 . 与 ) 不同
+            add_rest = add_content[len(add_number)+1:].strip()
+            remove_rest = remove_content[len(remove_number)+1:].strip()
+            return add_rest == remove_rest and add_symbol in '.)' and remove_symbol in '.)' and add_symbol != remove_symbol
         
         return False
     

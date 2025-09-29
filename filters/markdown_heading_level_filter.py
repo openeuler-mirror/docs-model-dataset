@@ -13,7 +13,8 @@ class MarkdownHeadingLevelFilter(FilterRule):
         add_clean = add_content.strip()
         remove_clean = remove_content.strip()
         
-        heading_pattern = r'^#{1,6}\s+'
+        # 允许有无空格的 Markdown 标题
+        heading_pattern = r'^#{1,6}\s*'
         
         add_is_heading = re.match(heading_pattern, add_clean)
         remove_is_heading = re.match(heading_pattern, remove_clean)

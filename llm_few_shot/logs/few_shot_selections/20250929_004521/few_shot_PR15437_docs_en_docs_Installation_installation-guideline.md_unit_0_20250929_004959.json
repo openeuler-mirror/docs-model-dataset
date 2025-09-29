@@ -1,0 +1,167 @@
+{
+  "timestamp": "20250929_004959",
+  "unit_id": "PR15437_docs_en_docs_Installation_installation-guideline.md_unit_0",
+  "label_id": 17,
+  "sample": {
+    "pr_number": 15437,
+    "file_path": "docs/en/docs/Installation/installation-guideline.md",
+    "add_content": "Cities are displayed in pages. When the prompt **Press Enter** to continue appears, please press the **Enter** key to display all the city information. See **Figure 5**.\r\n",
+    "remove_content": "Cities are displayed in pages. Press **Enter** multiple times to view all cities. See **Figure 5**.\r\n",
+    "context_before": " **Figure  4** Timezone settings  \r\n ![](figures/zh-cn_image_text_timeZone.png)\r\n \r\n",
+    "context_after": " \r\n **Figure 5** Selecting a city  \r\n ![](figures/zh-cn_image_text_timeZoneCity.png)\r\n",
+    "pre_label": {
+      "label_id": 17,
+      "label_name": "表达-语义优化",
+      "reason": "原始句子中'Press Enter multiple times'的表达较为简略且不够准确，修改后增加了'When the prompt...appears'和'press the Enter key'等更具体的描述，使操作步骤的语义更清晰明确，属于对表达准确性和可读性的优化。"
+    }
+  },
+  "few_shot_examples": [
+    {
+      "pr_number": 10870,
+      "file_path": "docs/zh/docs/Installation/安装指导.md",
+      "hunk_header": "@@ -360,7 +360,7 @@",
+      "add_content": "选择城市时，因为城市数量多需要分页显示，出现“Press ENTER to continue”提示，请按回车键以显示全部的城市信息，如[图5](#zh-cn_topic_0186390268_zh-cn_topic_0122145909_fig9289965048109)所示。\n",
+      "remove_content": "选择城市时，因为城市数量多需要分页显示，出现“Press ENTER to continue”提示，请点击回车以显示全部的城市信息，如[图5](#zh-cn_topic_0186390268_zh-cn_topic_0122145909_fig9289965048109)所示。\n",
+      "unit_id": "PR10870_docs_zh_docs_Installation_安装指导.md_unit_0",
+      "context_before": " \n ![](figures/zh-cn_image_text_timeZone.png)\n \n",
+      "context_after": " \n **图 5** 城市设置  <a name=\"zh-cn_topic_0186390268_zh-cn_topic_0122145909_fig9289965048109\"></a>\n \n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "属于表达-语义优化：将'点击回车'改为'按回车键'，更准确描述操作方式（键盘按键而非鼠标点击），提升了指令的准确性和专业性。",
+        "label_id": "17",
+        "label_name": "表达-语义优化",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "17|||表达-语义优化": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "17",
+      "label_name": "表达-语义优化",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.8651761412620544
+    },
+    {
+      "pr_number": 3,
+      "file_path": "content/zh/docs/Installation/设置时区-NTP服务.md",
+      "hunk_header": "@@ -6,14 +6,14 @@",
+      "add_content": "选择城市时，由于城市数量较多将会分页显示。在出现“Press ENTER to continue”提示时，可以按“Enter”键以显示全部的城市信息。\r\n",
+      "remove_content": "选择城市时，因为城市数量多需要分页显示，出现“Press ENTER to continue”提示，请按“Enter”以显示全部的城市信息。\r\n",
+      "unit_id": "PR3_content_zh_docs_Installation_设置时区-NTP服务.md_unit_65",
+      "context_before": " \r\n **图 1**  时区<a name=\"zh-cn_topic_0155778951_zh-cn_topic_0151920790_fc6f125c2c19540b0828071e05fe8b8db\"></a>  \r\n \r\n \r\n ![](figures/7.png)\r\n \r\n",
+      "context_after": " \r\n **图 2**  城市<a name=\"fig7667103717316\"></a>  \r\n ![](figures/城市.png \"城市\")\r\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改优化了语义表达，将'因为'改为更正式的'由于'，补充'键'明确操作对象，拆分长句提升可读性，符合'表达-语义优化'标签。",
+        "label_id": "17",
+        "label_name": "表达-语义优化",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "17|||表达-语义优化": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "17",
+      "label_name": "表达-语义优化",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.7769494652748108
+    },
+    {
+      "pr_number": 3427,
+      "file_path": "docs/zh/docs/Installation/安装指导.md",
+      "hunk_header": "@@ -116,9 +116,9 @@",
+      "add_content": "如果您所在城市没有出现在下拉菜单中，请选择同一时区中离您最近的城市。\n",
+      "remove_content": "如果您所在城市没有出现在地图或下拉菜单中，请选择同一时区中离您最近的城市。\n",
+      "unit_id": "PR3427_docs_zh_docs_Installation_安装指导.md_unit_1",
+      "context_before": " \n",
+      "context_after": " \n >![](./public_sys-resources/icon-note.gif) **说明：**   \n >-   手动设置时区时，请先关闭右上角“网络时间”同步开关。  \n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "属于表达-语义优化：删除不准确的「地图」选项描述，使指导更精准，避免用户因不存在的界面元素产生困惑",
+        "label_id": "17",
+        "label_name": "表达-语义优化",
+        "label_reason": "多数票=4/5",
+        "error": null,
+        "votes_for_winner": 4,
+        "total_votes": 5,
+        "vote_distribution": {
+          "17|||表达-语义优化": 4,
+          "18|||表达-冗余精简": 1
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "17",
+      "label_name": "表达-语义优化",
+      "label_reason": "多数票=4/5",
+      "similarity": 0.6458964347839355
+    },
+    {
+      "pr_number": 7814,
+      "file_path": "docs/zh/docs/Installation/安装指导.md",
+      "hunk_header": "@@ -140,9 +140,9 @@",
+      "add_content": "如果您所在城市没有出现下拉菜单中，请选择同一时区中离您最近的城市。\n",
+      "remove_content": "如果您所在城市没有出现在地图或下拉菜单中，请选择同一时区中离您最近的城市。\n",
+      "unit_id": "PR7814_docs_zh_docs_Installation_安装指导.md_unit_1",
+      "context_before": " \n",
+      "context_after": " \n >![](./public_sys-resources/icon-note.gif) **说明：**   \n >-   手动设置时区时，请先关闭右上角“网络时间”同步开关。  \n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改删除了过时的'地图'选项，使文档描述更符合当前产品实际功能，属于表达-语义优化（标签17），提升了内容准确性",
+        "label_id": "17",
+        "label_name": "表达-语义优化",
+        "label_reason": "多数票=4/5",
+        "error": null,
+        "votes_for_winner": 4,
+        "total_votes": 5,
+        "vote_distribution": {
+          "17|||表达-语义优化": 4,
+          "18|||表达-冗余精简": 1
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "17",
+      "label_name": "表达-语义优化",
+      "label_reason": "多数票=4/5",
+      "similarity": 0.6452794671058655
+    },
+    {
+      "pr_number": 11268,
+      "file_path": "docs/zh/docs/Installation/安装指导.md",
+      "hunk_header": "@@ -141,7 +141,7 @@",
+      "add_content": "在“安装信息摘要”页面中选择“时间和日期”，设置系统的时区、日期、时间等。\n",
+      "remove_content": "在“安装概览”页面中选择“时间和日期”，设置系统的时区、日期、时间等。\n",
+      "unit_id": "PR11268_docs_zh_docs_Installation_安装指导.md_unit_2",
+      "context_before": " \n ## 设置时间和日期\n \n",
+      "context_after": " \n 设置时区时，用户可通过鼠标在地图上单击指定的城市，也可以通过页面顶部的“地区”和“城市”下拉菜单中进行选择，如[图9](#zh-cn_topic_0186390096_zh-cn_topic_0122145900_fig1260162652312)所示。\n \n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改将'安装概览'优化为更准确的'安装信息摘要'，属于表达-语义优化（标签17），改进了用词表达使语义更清晰准确",
+        "label_id": "17",
+        "label_name": "表达-语义优化",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "17|||表达-语义优化": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "17",
+      "label_name": "表达-语义优化",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.6031438112258911
+    }
+  ]
+}

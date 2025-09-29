@@ -1,0 +1,8 @@
+{
+  "label_id": "16",
+  "label_name": "文件-路径规范",
+  "sample_count": 972,
+  "embedding_dimension": 768,
+  "model_name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+  "created_time": "2025-09-28 21:14:29"
+}

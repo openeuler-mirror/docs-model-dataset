@@ -1,0 +1,165 @@
+{
+  "timestamp": "20250929_005131",
+  "unit_id": "PR15443_docs_zh_docs_KubeOS_容器OS镜像制作指导.md_unit_1",
+  "label_id": 13,
+  "sample": {
+    "pr_number": 15443,
+    "file_path": "docs/zh/docs/KubeOS/容器OS镜像制作指导.md",
+    "add_content": "## 简介\r\n",
+    "remove_content": "## 简介 ##\r\n",
+    "context_before": " \r\n",
+    "context_after": " \r\n kbimg是KubeOS部署和升级所需的镜像制作工具，可以使用kbimg制作KubeOS docker，虚拟机和物理机镜像。\r\n \r\n",
+    "pre_label": {
+      "label_id": 13,
+      "label_name": "标记-文档标记规范化",
+      "reason": "原始文档中标题部分存在多余的空格（'## 简介 ##'），修改后去除两侧空格符合Markdown标题标记的标准格式要求，属于文档标记语法的规范化调整。"
+    }
+  },
+  "few_shot_examples": [
+    {
+      "pr_number": 14124,
+      "file_path": "docs/zh/docs/KubeOS/容器OS镜像制作指导.md",
+      "hunk_header": "@@ -1,16 +1,18 @@",
+      "add_content": "## 命令介绍\r\n",
+      "remove_content": "## 命令介绍 ##\r\n",
+      "unit_id": "PR14124_docs_zh_docs_KubeOS_容器OS镜像制作指导.md_unit_71",
+      "context_before": " \r\n kbimg是KubeOS部署和升级所需的镜像制作工具，可以使用kbimg制作KubeOS docker，虚拟机和物理机镜像。\r\n \r\n",
+      "context_after": " \r\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改符合标签13（标记-文档标记规范化），修正了Markdown标题语法错误。原内容在标题两侧使用了##标记，不符合标准Markdown语法（标题标记应仅出现在开头），修改后统一为正确格式，属于规范化文档标记的必要修正。",
+        "label_id": "13",
+        "label_name": "标记-文档标记规范化",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "13|||标记-文档标记规范化": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "13",
+      "label_name": "标记-文档标记规范化",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.9800539016723633
+    },
+    {
+      "pr_number": 14424,
+      "file_path": "docs/zh/docs/1newStruct/Cloud/KubeOS/KubeOS/容器OS镜像制作指导.md",
+      "hunk_header": "@@ -1,16 +1,16 @@",
+      "add_content": "## 命令介绍\r\n",
+      "remove_content": "## 命令介绍 ##\r\n",
+      "unit_id": "PR14424_docs_zh_docs_1newStruct_Cloud_KubeOS_KubeOS_容器OS镜像制作指导.md_unit_20",
+      "context_before": " \r\n kbimg是KubeOS部署和升级所需的镜像制作工具，可以使用kbimg制作KubeOS docker，虚拟机和物理机镜像。\r\n \r\n",
+      "context_after": " \r\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改符合'结构-章节顺序优化'标签，删除了标题末尾多余的'##'，使Markdown标题格式规范化，优化了文档层级结构的一致性。标题格式规范化属于具备普适性的结构优化，有助于提升文档的专业性和可读性。",
+        "label_id": "13",
+        "label_name": "标记-文档标记规范化",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "13|||标记-文档标记规范化": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "13",
+      "label_name": "标记-文档标记规范化",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.9800539016723633
+    },
+    {
+      "pr_number": 14124,
+      "file_path": "docs/zh/docs/KubeOS/容器OS镜像制作指导.md",
+      "hunk_header": "@@ -1,16 +1,18 @@",
+      "add_content": "## 简介\r\n",
+      "remove_content": "## 简介 ##\r\n",
+      "unit_id": "PR14124_docs_zh_docs_KubeOS_容器OS镜像制作指导.md_unit_70",
+      "context_before": " # 容器OS镜像制作指导\r\n \r\n",
+      "context_after": " \r\n kbimg是KubeOS部署和升级所需的镜像制作工具，可以使用kbimg制作KubeOS docker，虚拟机和物理机镜像。\r\n \r\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改属于「标记-文档标记规范化」标签，修正了Markdown标题语法错误（标题两侧多余的##符号），使文档标记符合规范语法",
+        "label_id": "13",
+        "label_name": "标记-文档标记规范化",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "13|||标记-文档标记规范化": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "13",
+      "label_name": "标记-文档标记规范化",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.9709017276763916
+    },
+    {
+      "pr_number": 14424,
+      "file_path": "docs/zh/docs/1newStruct/Cloud/KubeOS/KubeOS/容器OS镜像制作指导.md",
+      "hunk_header": "@@ -1,16 +1,16 @@",
+      "add_content": "## 简介\r\n",
+      "remove_content": "## 简介 ##\r\n",
+      "unit_id": "PR14424_docs_zh_docs_1newStruct_Cloud_KubeOS_KubeOS_容器OS镜像制作指导.md_unit_19",
+      "context_before": " # 容器OS镜像制作指导\r\n \r\n",
+      "context_after": " \r\n kbimg是KubeOS部署和升级所需的镜像制作工具，可以使用kbimg制作KubeOS docker，虚拟机和物理机镜像。\r\n \r\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改属于标签13（标记-文档标记规范化），修正了Markdown标题语法错误。原文中标题'## 简介 ##'使用了多余的末尾##，不符合Markdown标题规范（正确格式应为'## 标题'而非'## 标题 ##'），此次修改统一了文档标记语法格式。",
+        "label_id": "13",
+        "label_name": "标记-文档标记规范化",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "13|||标记-文档标记规范化": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "13",
+      "label_name": "标记-文档标记规范化",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.9709017276763916
+    },
+    {
+      "pr_number": 3642,
+      "file_path": "docs/en/docs/KubeOS/kubeos-image-creation.md",
+      "hunk_header": "@@ -1,18 +1,18 @@",
+      "add_content": "## Introduction\n",
+      "remove_content": "## Introduction ##\n",
+      "unit_id": "PR3642_docs_en_docs_KubeOS_kubeos-image-creation.md_unit_73",
+      "context_before": " \n",
+      "context_after": " \n kbimg is an image creation tool required for KubeOS deployment and upgrade. You can use kbimg to create KubeOS Docker, VM, and physical machine images.\n \n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "标题格式规范化，移除多余##符合Markdown标题语法规范，属于标题-语义优化类别（标签20）",
+        "label_id": "13",
+        "label_name": "标记-文档标记规范化",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "13|||标记-文档标记规范化": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "13",
+      "label_name": "标记-文档标记规范化",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.9120476841926575
+    }
+  ]
+}

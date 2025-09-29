@@ -13,7 +13,6 @@ except ImportError:
 
 __all__ = [
     'UnitSplitter',
-    'UnitContextProcessor',
     'UnitFormatter',
     'ChangeTypeDetector'
 ] 

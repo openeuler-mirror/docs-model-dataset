@@ -1,0 +1,165 @@
+{
+  "timestamp": "20250929_005458",
+  "unit_id": "PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_9",
+  "label_id": 14,
+  "sample": {
+    "pr_number": 15411,
+    "file_path": "docs/zh/docs/Installation/使用kickstart自动化安装.md",
+    "add_content": "    ```sh\n",
+    "remove_content": "    ```\n",
+    "context_before": " \n 2. tftp的安装与配置。\n \n",
+    "context_after": "     # dnf install tftp-server -y\n     # vim /etc/xinetd.d/tftp\n     service tftp\n",
+    "pre_label": {
+      "label_id": 14,
+      "label_name": "标记-代码块规范",
+      "reason": "修改补充了代码块的语言标识符'sh'，符合标签14中'代码块缺语言标识'的描述，属于代码块规范问题"
+    }
+  },
+  "few_shot_examples": [
+    {
+      "pr_number": 14482,
+      "file_path": "docs/zh/docs/1newStruct/Server/InstallationUpgrade/Installation/使用kickstart自动化安装.md",
+      "hunk_header": "@@ -226,7 +226,7 @@ TFTP（Trivial File Transfer Protocol，简单文件传输协议），该协议",
+      "add_content": "    ```sh\n",
+      "remove_content": "    ```\n",
+      "unit_id": "PR14482_docs_zh_docs_1newStruct_Server_InstallationUpgrade_Installation_使用kickstart自动化安装.md_unit_29",
+      "context_before": " \n 2. tftp的安装与配置。\n \n",
+      "context_after": "     # dnf install tftp-server -y\n     # vim /etc/xinetd.d/tftp\n     service tftp\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改属于标签14（标记-代码块规范），补充了代码块语言标识```sh，符合代码块需标注语言标识的规范要求，提升了代码块的可读性和语法高亮功能的正确性。",
+        "label_id": "14",
+        "label_name": "标记-代码块规范",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "14|||标记-代码块规范": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "14",
+      "label_name": "标记-代码块规范",
+      "label_reason": "多数票=5/5",
+      "similarity": 1.0
+    },
+    {
+      "pr_number": 8773,
+      "file_path": "docs/zh/docs/Installation/使用kickstart自动化安装.md",
+      "hunk_header": "@@ -209,23 +194,24 @@ TFTP（Trivial File Transfer Protocol，简单文件传输协议），该协议",
+      "add_content": "    ```sh\n",
+      "remove_content": "    ```\n",
+      "unit_id": "PR8773_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_61",
+      "context_before": " \n",
+      "context_after": "     # dnf install tftp-server -y\n     # vim /etc/xinetd.d/tftp\n     service tftp\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改符合标签14（标记-代码块规范），补充了代码块语言标识```sh，规范了代码块格式，提升可读性和语法高亮效果",
+        "label_id": "14",
+        "label_name": "标记-代码块规范",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "14|||标记-代码块规范": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "14",
+      "label_name": "标记-代码块规范",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.9633618593215942
+    },
+    {
+      "pr_number": 12283,
+      "file_path": "docs/zh/docs/Installation/使用kickstart自动化安装.md",
+      "hunk_header": "@@ -212,23 +212,24 @@ TFTP（Trivial File Transfer Protocol，简单文件传输协议），该协议",
+      "add_content": "    ```shell\n",
+      "remove_content": "    ```\n",
+      "unit_id": "PR12283_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_73",
+      "context_before": " \n",
+      "context_after": "     # dnf install tftp-server xinetd -y\n     # vim /etc/xinetd.d/tftp\n     service tftp\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改符合标签14「标记-代码块规范」，补充了代码块语言标识```shell，规范了代码块格式，提升代码可读性和语法高亮支持。",
+        "label_id": "14",
+        "label_name": "标记-代码块规范",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "14|||标记-代码块规范": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "14",
+      "label_name": "标记-代码块规范",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.9317682385444641
+    },
+    {
+      "pr_number": 12283,
+      "file_path": "docs/zh/docs/Installation/使用kickstart自动化安装.md",
+      "hunk_header": "@@ -319,16 +320,16 @@ TFTP（Trivial File Transfer Protocol，简单文件传输协议），该协议",
+      "add_content": "    ```shell\n",
+      "remove_content": "    ```\n",
+      "unit_id": "PR12283_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_82",
+      "context_before": " \n",
+      "context_after": "     # dnf install dhcp -y\n     #\n     # vim /etc/dhcp/dhcpd.conf\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改符合标签14（标记-代码块规范），补充了代码块语言标识```shell，规范了代码块格式，符合技术文档中代码块需标注语言类型的通用要求。",
+        "label_id": "14",
+        "label_name": "标记-代码块规范",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "14|||标记-代码块规范": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "14",
+      "label_name": "标记-代码块规范",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.7304145693778992
+    },
+    {
+      "pr_number": 15400,
+      "file_path": "docs/zh/docs/Installation/安装方式介绍.md",
+      "hunk_header": "@@ -147,43 +146,42 @@",
+      "add_content": "    ```sh\n",
+      "remove_content": "    ```\n",
+      "unit_id": "PR15400_docs_zh_docs_Installation_安装方式介绍.md_unit_33",
+      "context_before": " \n",
+      "context_after": "     # dnf install -y qemu-img\n     ```\n \n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改符合标签14（标记-代码块规范），补充了代码块语言标识```sh，规范了代码块格式",
+        "label_id": "14",
+        "label_name": "标记-代码块规范",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "14|||标记-代码块规范": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "14",
+      "label_name": "标记-代码块规范",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.6829540729522705
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "total_samples": 30004,
+  "total_labels": 22,
+  "model_name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+  "embedding_dimension": 768,
+  "label_distribution": {
+    "14": 4341,
+    "16": 972,
+    "17": 5836,
+    "1": 1340,
+    "6": 2055,
+    "11": 246,
+    "5": 2182,
+    "19": 570,
+    "21": 1268,
+    "15": 2054,
+    "13": 2911,
+    "22": 123,
+    "20": 1119,
+    "7": 1652,
+    "10": 668,
+    "9": 134,
+    "8": 117,
+    "18": 737,
+    "3": 1485,
+    "12": 21,
+    "4": 156,
+    "2": 17
+  },
+  "created_time": "2025-09-28 21:14:29",
+  "data_source": "../data/label_data/auto_pass.jsonl"
+}

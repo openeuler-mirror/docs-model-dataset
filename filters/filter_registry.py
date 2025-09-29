@@ -29,12 +29,11 @@ class FilterRegistry:
         return filter_class(**kwargs)
     
     @classmethod
-    def create_filters_from_config(cls, config: List[Dict]) -> List[FilterRule]:
-        """从配置创建过滤器列表"""
+    def create_filters_from_mapping(cls, config_mapping: Dict[str, Dict]) -> List[FilterRule]:
+        """从 映射{规则名: 参数} 创建过滤器列表（按注册顺序不保证稳定）"""
         filters = []
-        for filter_config in config:
-            name = filter_config.get('type')
-            params = filter_config.get('params', {})
+        for name, params in config_mapping.items():
+            params = params or {}
             filter_instance = cls.create(name, **params)
             filters.append(filter_instance)
         return filters
@@ -55,17 +54,14 @@ def register_all_filters():
     try:
         from .type_base_filter import TypeBaseFilter
         from .trivial_whitespace_filter import TrivialWhitespaceFilter
-        from .bash_tag_change_filter import CodeBlockLanguageTagFilter
+        from .code_block_language_tag_filter import CodeBlockLanguageTagFilter
         from .url_change_filter import UrlChangeFilter
         from .file_extension_filter import FileExtensionFilter
         from .markdown_heading_level_filter import MarkdownHeadingLevelFilter
         from .punctuation_change_filter import PunctuationChangeFilter
         from .list_style_change_filter import ListStyleChangeFilter
         from .content_length_filter import ContentLengthFilter
-        from .trivial_edge_change_filter import TrivialEdgeChangeFilter
-        from .code_only_change_filter import CodeOnlyChangeFilter
         from .trailing_symbol_change_filter import TrailingSymbolChangeFilter
-        from .config_value_only_filter import ConfigValueOnlyFilter
         
         FilterRegistry.register('type_base', TypeBaseFilter)
         FilterRegistry.register('trivial_whitespace', TrivialWhitespaceFilter)
@@ -76,15 +72,10 @@ def register_all_filters():
         FilterRegistry.register('punctuation_change', PunctuationChangeFilter)
         FilterRegistry.register('list_style_change', ListStyleChangeFilter)
         FilterRegistry.register('content_length', ContentLengthFilter)
-        FilterRegistry.register('trivial_edge_change', TrivialEdgeChangeFilter)
-        FilterRegistry.register('code_only_change', CodeOnlyChangeFilter)
         FilterRegistry.register('trailing_symbol_change', TrailingSymbolChangeFilter)
-        FilterRegistry.register('config_value_only', ConfigValueOnlyFilter)
         
     except ImportError as e:
-        # 如果相对导入失败，记录错误但不中断程序
-        print(f"警告: 过滤器注册失败 - {e}")
-        pass
+        raise e
 
 # 初始化时自动注册所有过滤器
 register_all_filters() 

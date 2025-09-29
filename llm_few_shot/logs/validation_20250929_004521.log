@@ -1,0 +1,117 @@
+2025-09-29 00:45:21,107 - __init__ - INFO - 日志系统初始化完成
+2025-09-29 00:45:21,107 - __init__ - INFO - 日志文件路径: /Users/mapleleaf/Downloads/project/docs-model-dataset/llm_few_shot/logs/validation_20250929_004521.log
+2025-09-29 00:45:21,107 - __main__ - INFO - 数据集验证流程开始
+2025-09-29 00:45:21,107 - __main__ - INFO - 初始化数据加载器
+2025-09-29 00:45:21,107 - __main__ - INFO - 加载数据文件: /Users/mapleleaf/Downloads/project/docs-model-dataset/data/processed/units_prs_open.jsonl
+2025-09-29 00:45:21,109 - __main__ - INFO - 成功加载 190 条数据
+2025-09-29 00:45:21,109 - __main__ - INFO - 随机选择 10 条样本用于验证
+2025-09-29 00:45:21,148 - pre_labeler - INFO - 初始化预标签器，模型: Qwen/Qwen3-8B
+2025-09-29 00:45:21,148 - __main__ - INFO - 启用流式预标签：每条数据先预标签再验证
+2025-09-29 00:45:21,148 - result_analyzer - INFO - 初始化结果分析器，输出目录: /Users/mapleleaf/Downloads/project/docs-model-dataset/llm_few_shot/data/validation_results
+2025-09-29 00:45:21,159 - validator - INFO - 初始化数据集验证器，模型: Qwen/Qwen3-8B
+2025-09-29 00:45:21,160 - validator - INFO - Few-shot prompt日志文件: /Users/mapleleaf/Downloads/project/docs-model-dataset/llm_few_shot/data/validation_results/few_shot_prompts_2025-09-29_004516.txt
+2025-09-29 00:45:21,160 - __main__ - INFO - 验证样本 1/10: PR14328_docs_zh_docs_desktop_安装UKUI.md_unit_0
+2025-09-29 00:45:21,160 - __main__ - INFO - 为样本 PR14328_docs_zh_docs_desktop_安装UKUI.md_unit_0 进行预标签...
+2025-09-29 00:47:24,349 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 00:47:24,356 - pre_labeler - INFO - 预标签成功: unit_id=PR14328_docs_zh_docs_desktop_安装UKUI.md_unit_0, pr=14328, file=docs/zh/docs/desktop/安装UKUI.md -> label_id=18, label_name=表达-冗余精简, reason=修改后的句子'更新dnf安装管理工具所有软件包'中存在冗余表达，'安装管理工具'与'dnf'的语义重复（dnf本身即为安装管理工具），应删除冗余部分以提升表述简洁性。
+2025-09-29 00:47:24,356 - __main__ - INFO - 样本 PR14328_docs_zh_docs_desktop_安装UKUI.md_unit_0 预标签完成: 表达-冗余精简
+2025-09-29 00:47:24,356 - validator - INFO - 评估样本 PR14328_docs_zh_docs_desktop_安装UKUI.md_unit_0 (few-shot)
+2025-09-29 00:47:24,393 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: mps
+2025-09-29 00:47:24,393 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+2025-09-29 00:47:32,755 - validator - INFO - few-shot 选择结果已保存: logs/few_shot_selections/20250929_004521/few_shot_PR14328_docs_zh_docs_desktop_安装UKUI.md_unit_0_20250929_004732.json
+2025-09-29 00:47:57,704 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 00:47:57,711 - validator - INFO - 评估样本 PR14328_docs_zh_docs_desktop_安装UKUI.md_unit_0 (zero-shot)
+2025-09-29 00:48:37,843 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 00:48:37,844 - __main__ - INFO - 验证样本 2/10: PR15437_docs_en_docs_Installation_installation-guideline.md_unit_0
+2025-09-29 00:48:37,844 - __main__ - INFO - 为样本 PR15437_docs_en_docs_Installation_installation-guideline.md_unit_0 进行预标签...
+2025-09-29 00:49:59,151 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 00:49:59,154 - pre_labeler - INFO - 预标签成功: unit_id=PR15437_docs_en_docs_Installation_installation-guideline.md_unit_0, pr=15437, file=docs/en/docs/Installation/installation-guideline.md -> label_id=17, label_name=表达-语义优化, reason=原始句子中'Press Enter multiple times'的表达较为简略且不够准确，修改后增加了'When the prompt...appears'和'press the Enter key'等更具体的描述，使操作步骤的语义更清晰明确，属于对表达准确性和可读性的优化。
+2025-09-29 00:49:59,154 - __main__ - INFO - 样本 PR15437_docs_en_docs_Installation_installation-guideline.md_unit_0 预标签完成: 表达-语义优化
+2025-09-29 00:49:59,155 - validator - INFO - 评估样本 PR15437_docs_en_docs_Installation_installation-guideline.md_unit_0 (few-shot)
+2025-09-29 00:49:59,605 - validator - INFO - few-shot 选择结果已保存: logs/few_shot_selections/20250929_004521/few_shot_PR15437_docs_en_docs_Installation_installation-guideline.md_unit_0_20250929_004959.json
+2025-09-29 00:50:36,729 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 00:50:36,731 - validator - INFO - 评估样本 PR15437_docs_en_docs_Installation_installation-guideline.md_unit_0 (zero-shot)
+2025-09-29 00:50:53,966 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 00:50:53,971 - __main__ - INFO - 验证样本 3/10: PR15443_docs_zh_docs_KubeOS_容器OS镜像制作指导.md_unit_1
+2025-09-29 00:50:53,971 - __main__ - INFO - 为样本 PR15443_docs_zh_docs_KubeOS_容器OS镜像制作指导.md_unit_1 进行预标签...
+2025-09-29 00:51:31,471 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 00:51:31,473 - pre_labeler - INFO - 预标签成功: unit_id=PR15443_docs_zh_docs_KubeOS_容器OS镜像制作指导.md_unit_1, pr=15443, file=docs/zh/docs/KubeOS/容器OS镜像制作指导.md -> label_id=13, label_name=标记-文档标记规范化, reason=原始文档中标题部分存在多余的空格（'## 简介 ##'），修改后去除两侧空格符合Markdown标题标记的标准格式要求，属于文档标记语法的规范化调整。
+2025-09-29 00:51:31,473 - __main__ - INFO - 样本 PR15443_docs_zh_docs_KubeOS_容器OS镜像制作指导.md_unit_1 预标签完成: 标记-文档标记规范化
+2025-09-29 00:51:31,473 - validator - INFO - 评估样本 PR15443_docs_zh_docs_KubeOS_容器OS镜像制作指导.md_unit_1 (few-shot)
+2025-09-29 00:51:31,651 - validator - INFO - few-shot 选择结果已保存: logs/few_shot_selections/20250929_004521/few_shot_PR15443_docs_zh_docs_KubeOS_容器OS镜像制作指导.md_unit_1_20250929_005131.json
+2025-09-29 00:51:58,740 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 00:51:58,743 - validator - INFO - 评估样本 PR15443_docs_zh_docs_KubeOS_容器OS镜像制作指导.md_unit_1 (zero-shot)
+2025-09-29 00:52:48,706 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 00:52:48,710 - __main__ - INFO - 验证样本 4/10: PR13410_docs_zh_docs_Virtualization_管理虚拟机可维护性.md_unit_0
+2025-09-29 00:52:48,710 - __main__ - INFO - 为样本 PR13410_docs_zh_docs_Virtualization_管理虚拟机可维护性.md_unit_0 进行预标签...
+2025-09-29 00:53:23,332 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 00:53:23,334 - pre_labeler - INFO - 预标签成功: unit_id=PR13410_docs_zh_docs_Virtualization_管理虚拟机可维护性.md_unit_0, pr=13410, file=docs/zh/docs/Virtualization/管理虚拟机可维护性.md -> label_id=21, label_name=信息-完整性补充, reason=修改内容在操作步骤中补充了缺失的关键参数'hardlockup_enable=1'，使配置参数列表更完整，符合信息完整性补充的定义。
+2025-09-29 00:53:23,334 - __main__ - INFO - 样本 PR13410_docs_zh_docs_Virtualization_管理虚拟机可维护性.md_unit_0 预标签完成: 信息-完整性补充
+2025-09-29 00:53:23,334 - validator - INFO - 评估样本 PR13410_docs_zh_docs_Virtualization_管理虚拟机可维护性.md_unit_0 (few-shot)
+2025-09-29 00:53:23,476 - validator - INFO - few-shot 选择结果已保存: logs/few_shot_selections/20250929_004521/few_shot_PR13410_docs_zh_docs_Virtualization_管理虚拟机可维护性.md_unit_0_20250929_005323.json
+2025-09-29 00:54:12,107 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 00:54:12,109 - validator - INFO - 评估样本 PR13410_docs_zh_docs_Virtualization_管理虚拟机可维护性.md_unit_0 (zero-shot)
+2025-09-29 00:54:39,005 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 00:54:39,010 - __main__ - INFO - 验证样本 5/10: PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_9
+2025-09-29 00:54:39,010 - __main__ - INFO - 为样本 PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_9 进行预标签...
+2025-09-29 00:54:58,358 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 00:54:58,360 - pre_labeler - INFO - 预标签成功: unit_id=PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_9, pr=15411, file=docs/zh/docs/Installation/使用kickstart自动化安装.md -> label_id=14, label_name=标记-代码块规范, reason=修改补充了代码块的语言标识符'sh'，符合标签14中'代码块缺语言标识'的描述，属于代码块规范问题
+2025-09-29 00:54:58,360 - __main__ - INFO - 样本 PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_9 预标签完成: 标记-代码块规范
+2025-09-29 00:54:58,360 - validator - INFO - 评估样本 PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_9 (few-shot)
+2025-09-29 00:54:58,573 - validator - INFO - few-shot 选择结果已保存: logs/few_shot_selections/20250929_004521/few_shot_PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_9_20250929_005458.json
+2025-09-29 00:55:29,161 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 00:55:29,163 - validator - INFO - 评估样本 PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_9 (zero-shot)
+2025-09-29 00:59:04,025 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 00:59:04,033 - __main__ - INFO - 验证样本 6/10: PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_1
+2025-09-29 00:59:04,033 - __main__ - INFO - 为样本 PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_1 进行预标签...
+2025-09-29 01:10:39,510 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 01:10:39,512 - pre_labeler - INFO - 预标签成功: unit_id=PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_1, pr=15411, file=docs/zh/docs/Installation/使用kickstart自动化安装.md -> label_id=15, label_name=文件-命名规范, reason=修改后文档中的ISO文件名版本号从21.09更正为24.09，属于文件名语义内容的准确性调整，需确保文件名反映正确的版本信息
+2025-09-29 01:10:39,512 - __main__ - INFO - 样本 PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_1 预标签完成: 文件-命名规范
+2025-09-29 01:10:39,512 - validator - INFO - 评估样本 PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_1 (few-shot)
+2025-09-29 01:10:40,082 - validator - INFO - few-shot 选择结果已保存: logs/few_shot_selections/20250929_004521/few_shot_PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_1_20250929_011040.json
+2025-09-29 01:11:15,817 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 01:11:15,820 - validator - INFO - 评估样本 PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_1 (zero-shot)
+2025-09-29 01:12:17,383 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 01:12:17,388 - __main__ - INFO - 验证样本 7/10: PR15423_docs_zh_docs_KubeOS_安装与部署.md_unit_15
+2025-09-29 01:12:17,388 - __main__ - INFO - 为样本 PR15423_docs_zh_docs_KubeOS_安装与部署.md_unit_15 进行预标签...
+2025-09-29 01:12:36,984 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 01:12:36,986 - pre_labeler - INFO - 预标签成功: unit_id=PR15423_docs_zh_docs_KubeOS_安装与部署.md_unit_15, pr=15423, file=docs/zh/docs/KubeOS/安装与部署.md -> label_id=14, label_name=标记-代码块规范, reason=修改在代码块开始处添加了语言标识'text'，符合代码块规范要求。原始文档中的代码块缺少语言标识，属于代码块规范问题。
+2025-09-29 01:12:36,987 - __main__ - INFO - 样本 PR15423_docs_zh_docs_KubeOS_安装与部署.md_unit_15 预标签完成: 标记-代码块规范
+2025-09-29 01:12:36,987 - validator - INFO - 评估样本 PR15423_docs_zh_docs_KubeOS_安装与部署.md_unit_15 (few-shot)
+2025-09-29 01:12:37,145 - validator - INFO - few-shot 选择结果已保存: logs/few_shot_selections/20250929_004521/few_shot_PR15423_docs_zh_docs_KubeOS_安装与部署.md_unit_15_20250929_011237.json
+2025-09-29 01:13:53,127 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 01:13:53,130 - validator - INFO - 评估样本 PR15423_docs_zh_docs_KubeOS_安装与部署.md_unit_15 (zero-shot)
+2025-09-29 01:14:47,912 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 01:14:47,916 - __main__ - INFO - 验证样本 8/10: PR15430_docs_en_docs_Installation_installation-guideline.md_unit_0
+2025-09-29 01:14:47,916 - __main__ - INFO - 为样本 PR15430_docs_en_docs_Installation_installation-guideline.md_unit_0 进行预标签...
+2025-09-29 01:16:08,605 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 01:16:08,608 - pre_labeler - INFO - 预标签成功: unit_id=PR15430_docs_en_docs_Installation_installation-guideline.md_unit_0, pr=15430, file=docs/en/docs/Installation/installation-guideline.md -> label_id=13, label_name=标记-文档标记规范化, reason=修改在句末添加了 '**Note**' 标记，但未遵循文档标记的规范格式（如应使用 'Note:' 后接说明内容，或确保标记与上下文逻辑匹配）。该操作属于文档标记语法的不规范使用。
+2025-09-29 01:16:08,608 - __main__ - INFO - 样本 PR15430_docs_en_docs_Installation_installation-guideline.md_unit_0 预标签完成: 标记-文档标记规范化
+2025-09-29 01:16:08,608 - validator - INFO - 评估样本 PR15430_docs_en_docs_Installation_installation-guideline.md_unit_0 (few-shot)
+2025-09-29 01:16:08,712 - validator - INFO - few-shot 选择结果已保存: logs/few_shot_selections/20250929_004521/few_shot_PR15430_docs_en_docs_Installation_installation-guideline.md_unit_0_20250929_011608.json
+2025-09-29 01:16:54,947 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 01:16:54,949 - validator - INFO - 评估样本 PR15430_docs_en_docs_Installation_installation-guideline.md_unit_0 (zero-shot)
+2025-09-29 01:17:30,091 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 01:17:30,093 - __main__ - INFO - 验证样本 9/10: PR13796_docs_zh_docs_StratoVirt_准备使用环境.md_unit_0
+2025-09-29 01:17:30,093 - __main__ - INFO - 为样本 PR13796_docs_zh_docs_StratoVirt_准备使用环境.md_unit_0 进行预标签...
+2025-09-29 01:18:28,837 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 01:18:28,844 - pre_labeler - INFO - 预标签成功: unit_id=PR13796_docs_zh_docs_StratoVirt_准备使用环境.md_unit_0, pr=13796, file=docs/zh/docs/StratoVirt/准备使用环境.md -> label_id=21, label_name=信息-完整性补充, reason=修改后的命令版本号（openEuler-22.03-LTS）与文档中提及的版本（openEuler-22.03-LTS-SP3）不一致，可能导致用户执行错误的版本切换，属于信息缺失关键内容的情况。
+2025-09-29 01:18:28,845 - __main__ - INFO - 样本 PR13796_docs_zh_docs_StratoVirt_准备使用环境.md_unit_0 预标签完成: 信息-完整性补充
+2025-09-29 01:18:28,845 - validator - INFO - 评估样本 PR13796_docs_zh_docs_StratoVirt_准备使用环境.md_unit_0 (few-shot)
+2025-09-29 01:18:28,918 - validator - INFO - few-shot 选择结果已保存: logs/few_shot_selections/20250929_004521/few_shot_PR13796_docs_zh_docs_StratoVirt_准备使用环境.md_unit_0_20250929_011828.json
+2025-09-29 01:19:10,587 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 01:19:10,590 - validator - INFO - 评估样本 PR13796_docs_zh_docs_StratoVirt_准备使用环境.md_unit_0 (zero-shot)
+2025-09-29 01:19:47,150 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 01:19:47,154 - __main__ - INFO - 验证样本 10/10: PR15439_docs_en_docs_Installation_installation-guideline.md_unit_0
+2025-09-29 01:19:47,154 - __main__ - INFO - 为样本 PR15439_docs_en_docs_Installation_installation-guideline.md_unit_0 进行预标签...
+2025-09-29 01:20:43,084 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 01:20:43,086 - pre_labeler - INFO - 预标签成功: unit_id=PR15439_docs_en_docs_Installation_installation-guideline.md_unit_0, pr=15439, file=docs/en/docs/Installation/installation-guideline.md -> label_id=6, label_name=空格-中英文与标点空格错误, reason=修改后的文本中，'Replace the existing system.' 后面缺少英文标点（句号）后的空格，导致格式不规范。原始文档中冒号后有空格，而修改后可能删除了该空格，属于中英文标点与空格使用错误。
+2025-09-29 01:20:43,086 - __main__ - INFO - 样本 PR15439_docs_en_docs_Installation_installation-guideline.md_unit_0 预标签完成: 空格-中英文与标点空格错误
+2025-09-29 01:20:43,086 - validator - INFO - 评估样本 PR15439_docs_en_docs_Installation_installation-guideline.md_unit_0 (few-shot)
+2025-09-29 01:20:43,201 - validator - INFO - few-shot 选择结果已保存: logs/few_shot_selections/20250929_004521/few_shot_PR15439_docs_en_docs_Installation_installation-guideline.md_unit_0_20250929_012043.json
+2025-09-29 01:20:58,710 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 01:20:58,713 - validator - INFO - 评估样本 PR15439_docs_en_docs_Installation_installation-guideline.md_unit_0 (zero-shot)
+2025-09-29 01:21:36,894 - httpx - INFO - HTTP Request: POST https://api.siliconflow.cn/v1/chat/completions "HTTP/1.1 200 OK"
+2025-09-29 01:21:36,901 - result_analyzer - INFO - 分析报告已生成: /Users/mapleleaf/Downloads/project/docs-model-dataset/llm_few_shot/data/validation_results/analysis_report_20250929_004521.txt
+2025-09-29 01:21:36,905 - result_analyzer - INFO - 对比数据已保存到: /Users/mapleleaf/Downloads/project/docs-model-dataset/llm_few_shot/data/validation_results/comparison_data_20250929_004521.json
+2025-09-29 01:21:36,905 - __main__ - INFO - 管道执行完成

@@ -1,0 +1,334 @@
+{
+  "summary": {
+    "total_samples": 10,
+    "evaluation_tasks": 20
+  },
+  "sample_comparisons": [
+    {
+      "sample_id": "PR14328_docs_zh_docs_desktop_安装UKUI.md_unit_0",
+      "sample_content": {
+        "file_path": "docs/zh/docs/desktop/安装UKUI.md",
+        "remove_content": "1. 下载 openEuler ISO 镜像并安装系统。\n",
+        "add_content": "1. 更新dnf安装管理工具所有软件包。\n",
+        "context_before": " \n 安装时，建议新建一个管理员用户。\n \n",
+        "context_after": " \n     ```sh\n     # sudo dnf update\n",
+        "change_type": "modify"
+      },
+      "evaluation_comparison": {
+        "few_shot": {
+          "success": true,
+          "execution_time": 33.354921,
+          "error": null,
+          "is_valid": false,
+          "valid_reason": "该修改严重偏离了原始文档内容，将'下载 openEuler ISO 镜像并安装系统'错误地改为'更新dnf安装管理工具所有软件包'。这属于内容性错误，完全改变了步骤的实际含义，可能导致用户执行错误操作。",
+          "score": 0,
+          "score_details": "根据评分标准，0分对应'修改完全无效，没有改进或反而变差'。该修改不仅没有优化文档质量，反而导致关键安装步骤的错误表述，使文档失去指导意义。修改后的文本与原文本在技术内容上存在本质差异，且未进行任何格式或语言层面的优化，属于典型的无效修改。"
+        },
+        "zero_shot": {
+          "success": true,
+          "execution_time": 40.132173,
+          "error": null,
+          "is_valid": false,
+          "valid_reason": "修改后的步骤与安装流程严重不符，将下载ISO镜像和安装系统的必要步骤错误替换为系统更新操作，导致文档失去指导安装的核心功能",
+          "score": 0,
+          "score_details": "该修改完全破坏了安装指南的逻辑流程，原步骤1是安装前的基础准备，修改后变成安装后的系统维护操作。这会导致用户无法完成系统安装，且与文档标题'安装UKUI'的核心目标相悖。修改内容既没有提升文档质量，反而造成关键信息缺失，属于严重错误。"
+        }
+      }
+    },
+    {
+      "sample_id": "PR15437_docs_en_docs_Installation_installation-guideline.md_unit_0",
+      "sample_content": {
+        "file_path": "docs/en/docs/Installation/installation-guideline.md",
+        "remove_content": "Cities are displayed in pages. Press **Enter** multiple times to view all cities. See **Figure 5**.\r\n",
+        "add_content": "Cities are displayed in pages. When the prompt **Press Enter** to continue appears, please press the **Enter** key to display all the city information. See **Figure 5**.\r\n",
+        "context_before": " **Figure  4** Timezone settings  \r\n ![](figures/zh-cn_image_text_timeZone.png)\r\n \r\n",
+        "context_after": " \r\n **Figure 5** Selecting a city  \r\n ![](figures/zh-cn_image_text_timeZoneCity.png)\r\n",
+        "change_type": "modify"
+      },
+      "evaluation_comparison": {
+        "few_shot": {
+          "success": true,
+          "execution_time": 37.576408,
+          "error": null,
+          "is_valid": true,
+          "valid_reason": "修改有效改进了用户操作说明的准确性。原始文本使用模糊的'Press Enter multiple times'可能让用户误解需要重复按Enter键，而修改后明确说明'当提示Press Enter to continue出现时'需要按Enter键，这更符合技术文档中对操作条件的规范描述。同时将'view all cities'改为' display all the city information'使表述更完整，符合示例1-5中对操作说明的优化模式。",
+          "score": 4,
+          "score_details": "修改在准确性和清晰度上有显著提升（4分）。具体改进包括：1. 增加了操作条件说明，使步骤更明确；2. 使用更规范的动词'press'替代'Press'，符合技术文档的统一表述；3. 优化了信息完整性，将'view'改为'display'更准确描述界面行为。这些改进符合评分标准中'改进显著'和'具有普适性'的要求，但未进行更深层的结构优化或术语统一，因此未达到5分。"
+        },
+        "zero_shot": {
+          "success": true,
+          "execution_time": 17.237313,
+          "error": null,
+          "is_valid": true,
+          "valid_reason": "修改有效，通过增加'when the prompt... appears'明确操作条件，用'Enter key'替代'Enter'提升专业性，解决了原始指令可能引发的用户困惑。",
+          "score": 3,
+          "score_details": "修改在清晰度和准确性上有明显改进，通过补充提示条件避免了'Press Enter multiple times'可能引起的歧义。但未完全解决潜在问题，例如未说明'Press Enter to continue'提示的具体出现场景，且未优化图片引用的格式问题。"
+        }
+      }
+    },
+    {
+      "sample_id": "PR15443_docs_zh_docs_KubeOS_容器OS镜像制作指导.md_unit_1",
+      "sample_content": {
+        "file_path": "docs/zh/docs/KubeOS/容器OS镜像制作指导.md",
+        "remove_content": "## 简介 ##\r\n",
+        "add_content": "## 简介\r\n",
+        "context_before": " \r\n",
+        "context_after": " \r\n kbimg是KubeOS部署和升级所需的镜像制作工具，可以使用kbimg制作KubeOS docker，虚拟机和物理机镜像。\r\n \r\n",
+        "change_type": "modify"
+      },
+      "evaluation_comparison": {
+        "few_shot": {
+          "success": true,
+          "execution_time": 27.269169,
+          "error": null,
+          "is_valid": true,
+          "valid_reason": "修改有效，符合Markdown格式规范。原始文档中标题'## 简介 ##'存在多余的空格，修改后去除空格使标题更简洁规范，保持了与示例中相同质量的格式修正。",
+          "score": 3,
+          "score_details": "修改符合评分标准中'有效，有明显改进'的定义。去除标题末尾多余的空格是常见的文档格式优化操作，提升了文档的专业性。虽然修改幅度较小，但属于文档编辑中的基础规范改进，与示例中的修改方式一致。"
+        },
+        "zero_shot": {
+          "success": true,
+          "execution_time": 49.9649,
+          "error": null,
+          "is_valid": true,
+          "valid_reason": "修改有效，去除了标题中重复的井号符号，使Markdown格式更规范。技术文档中标题的井号数量通常表示层级，双井号（##）表示二级标题，而原始文档中存在两个井号的重复，容易造成格式混乱或视觉干扰。",
+          "score": 3,
+          "score_details": "该修改属于格式优化，解决了标题符号冗余的问题。虽然只是微小调整，但符合技术文档的规范要求，提升了文档的可读性和专业性。根据评分标准，'修改有效，有明显改进'对应3分，属于基础但必要的格式修正。"
+        }
+      }
+    },
+    {
+      "sample_id": "PR13410_docs_zh_docs_Virtualization_管理虚拟机可维护性.md_unit_0",
+      "sample_content": {
+        "file_path": "docs/zh/docs/Virtualization/管理虚拟机可维护性.md",
+        "remove_content": "1. 在虚拟机的引导配置文件grub.cfg中添加如下参数：nmi_watchdog=1 pmu_nmi_enable hardlockup_cpu_freq=auto irqchip.gicv3_pseudo_nmi=1 disable_sdei_nmi_watchdog\n",
+        "add_content": "1. 在虚拟机的引导配置文件grub.cfg中添加如下参数：nmi_watchdog=1 pmu_nmi_enable hardlockup_cpu_freq=auto irqchip.gicv3_pseudo_nmi=1 disable_sdei_nmi_watchdog hardlockup_enable=1\n",
+        "context_before": " ### 操作步骤\n \n 针对ARM架构虚拟机配置NMI Watchdog的操作步骤如下：\n",
+        "context_after": " 2. 检查虚拟机内部PMU Watchdog是否加载成功，如果加载成功，内核dmesg日志打印类似如下内容：\n   \n   ```\n",
+        "change_type": "modify"
+      },
+      "evaluation_comparison": {
+        "few_shot": {
+          "success": true,
+          "execution_time": 48.775164,
+          "error": null,
+          "is_valid": true,
+          "valid_reason": "该修改有效补充了必要的参数配置信息，使操作步骤更完整。但未提供参数作用说明或适用条件，与高质量文档示例相比改进空间较大。",
+          "score": 2,
+          "score_details": "修改有一定效果（补充了hardlockup_enable=1参数），但改进有限（未解释参数含义或使用场景）。相比示例中对架构差异的详细说明、技术细节的补充以及逻辑结构的优化，该修改仅停留在参数添加层面，缺乏深度改进。文档仍存在参数说明缺失的问题，可能影响用户理解。"
+        },
+        "zero_shot": {
+          "success": true,
+          "execution_time": 26.897519,
+          "error": null,
+          "is_valid": true,
+          "valid_reason": "修改有效，补充了关键参数'hardlockup_enable=1'，这可能是配置NMI Watchdog过程中必要的设置项，使操作步骤更完整准确。",
+          "score": 3,
+          "score_details": "修改在操作步骤中补充了重要参数，提高了文档的完整性。根据评分标准，这属于'修改有效，有明显改进'的范畴。但仅通过参数添加的修改幅度有限，未对其他部分进行优化，因此未达到更高的评分。"
+        }
+      }
+    },
+    {
+      "sample_id": "PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_9",
+      "sample_content": {
+        "file_path": "docs/zh/docs/Installation/使用kickstart自动化安装.md",
+        "remove_content": "    ```\n",
+        "add_content": "    ```sh\n",
+        "context_before": " \n 2. tftp的安装与配置。\n \n",
+        "context_after": "     # dnf install tftp-server -y\n     # vim /etc/xinetd.d/tftp\n     service tftp\n",
+        "change_type": "modify"
+      },
+      "evaluation_comparison": {
+        "few_shot": {
+          "success": true,
+          "execution_time": 30.80234,
+          "error": null,
+          "is_valid": true,
+          "valid_reason": "修改正确地将通用代码块标记````替换为特定的shell语言标记```sh`，符合Markdown代码块语法规范。这种修改能显著提升文档的专业性和可读性，使读者明确知道这些命令属于shell环境。",
+          "score": 5,
+          "score_details": "该修改属于具有普适性的显著改进（5分）。通过指定正确的代码块语言类型，不仅符合技术文档的标准格式要求，还能帮助读者更准确地理解内容。这种规范化的修改在所有涉及命令行操作的文档中都适用，且没有引入任何错误，反而提升了文档的质量和专业性。"
+        },
+        "zero_shot": {
+          "success": true,
+          "execution_time": 214.866751,
+          "error": null,
+          "is_valid": true,
+          "valid_reason": "修改将代码块标记从通用的```替换为```sh，这在Markdown中是正确的做法。指定语言标记后，渲染器可以正确识别shell脚本语法，实现代码高亮和格式化，显著提升文档可读性和专业性。",
+          "score": 3,
+          "score_details": "该修改有效且有明显改进（3分）。语法高亮的增强属于文档格式优化的重要范畴，符合评分标准中'改进显著'的要求。但修改仅限于语法标记调整，未对内容本身进行完善（如补充tftp配置的具体参数或说明），因此改进幅度有限，未达到更高评分标准。"
+        }
+      }
+    },
+    {
+      "sample_id": "PR15411_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_1",
+      "sample_content": {
+        "file_path": "docs/zh/docs/Installation/使用kickstart自动化安装.md",
+        "remove_content": "- ISO： openEuler-21.09-aarch64-dvd.iso\n",
+        "add_content": "- ISO： openEuler-24.09-aarch64-dvd.iso\n",
+        "context_before": " \n - 物理机/虚拟机（虚拟机创建可参考对应厂商的资料）。包括使用kickstart工具进行自动化安装的计算机和被安装的计算机。\n - httpd：存放kickstart文件。\n",
+        "context_after": " \n ### 操作步骤\n \n",
+        "change_type": "modify"
+      },
+      "evaluation_comparison": {
+        "few_shot": {
+          "success": true,
+          "execution_time": 36.307094,
+          "error": null,
+          "is_valid": true,
+          "valid_reason": "修改正确更新了ISO文件的版本号，确保文档内容与最新发布的openEuler版本保持一致。版本号的替换是文档维护中的常见必要操作，符合技术文档的时效性要求。",
+          "score": 5,
+          "score_details": "此修改属于非常有效的版本更新，具有突出的普适性。它直接修正了文档中明确存在的版本信息错误，确保用户能够获取到正确的安装介质。相较于示例中简单的版本号替换，该修改更符合实际版本演进规律（从21.09到24.09代表更近期的版本），且保持了文档结构的完整性，完全符合5分标准中'改进突出且具有普适性'的要求。"
+        },
+        "zero_shot": {
+          "success": true,
+          "execution_time": 61.565239,
+          "error": null,
+          "is_valid": true,
+          "valid_reason": "修改有效且正确，将ISO文件版本从21.09更新为24.09，符合openEuler版本迭代规律。这一修改保持了文档结构完整性，仅更新了具体版本信息，属于合理的文档维护行为。",
+          "score": 4,
+          "score_details": "修改显著改进了文档的时效性，使用户能够获取最新版本的安装镜像。这种版本更新具有普适性，适用于所有需要使用openEuler安装文档的场景。虽然修改仅涉及单一信息变更，但对保持文档准确性有重要价值，符合评分标准中'改进显著'的4分要求。"
+        }
+      }
+    },
+    {
+      "sample_id": "PR15423_docs_zh_docs_KubeOS_安装与部署.md_unit_15",
+      "sample_content": {
+        "file_path": "docs/zh/docs/KubeOS/安装与部署.md",
+        "remove_content": "   ```\n",
+        "add_content": "   ```text\n",
+        "context_before": "    FROM your_baseimage\n    COPY ./bin/proxy /proxy\n    ENTRYPOINT [\"/proxy\"]\n    ```\n \n",
+        "context_after": "    FROM your_baseimage\n    COPY --chown=6552:6552 ./bin/operator /operator\n    ENTRYPOINT [\"/operator\"]\n",
+        "change_type": "modify"
+      },
+      "evaluation_comparison": {
+        "few_shot": {
+          "success": true,
+          "execution_time": 76.143276,
+          "error": null,
+          "is_valid": true,
+          "valid_reason": "修改将原始文档中的代码块标记从通用的'```'更改为明确的'text'类型，符合Markdown语法规范中对代码块类型标注的要求。这种修改有助于文档渲染工具正确识别代码块类型，提升可读性和格式一致性，特别是在需要区分不同内容类型的文档场景中具有实际意义。",
+          "score": 4,
+          "score_details": "修改显著提升了文档的格式规范性（4分），因为明确标注代码块类型是良好的技术文档实践。虽然内容本身未发生变化，但这种修改具有普适性，可应用于所有代码块类型标注场景，符合评分标准中对'改进突出且具有普适性'的要求。相比示例5中使用'conf'类型的修改，虽然应用场景不同，但本质上都是通过类型标注提升文档质量。"
+        },
+        "zero_shot": {
+          "success": true,
+          "execution_time": 54.783354,
+          "error": null,
+          "is_valid": true,
+          "valid_reason": "修改有效，因为添加了'```text'语法标识符明确指定了代码块类型，这符合Markdown的语法规范。原始文档中未指定代码块类型可能导致解析器无法正确识别内容格式，而修改后能确保代码块被正确渲染为文本内容。",
+          "score": 3,
+          "score_details": "修改有明显改进，但仅限于格式规范层面。虽然'```text'语法正确，但Dockerfile应使用'```dockerfile'作为更准确的语言标识。此修改解决了代码块类型不明确的问题，但未触及文档内容的技术准确性，因此改进有限。"
+        }
+      }
+    },
+    {
+      "sample_id": "PR15430_docs_en_docs_Installation_installation-guideline.md_unit_0",
+      "sample_content": {
+        "file_path": "docs/en/docs/Installation/installation-guideline.md",
+        "remove_content": "On the installation boot menu screen, press **e** to go to the parameter editing screen of the selected option, and press **c** to go to the command line interface (CLI).\r\n",
+        "add_content": "On the installation boot menu screen, press **e** to go to the parameter editing screen of the selected option, and press **c** to go to the command line interface (CLI). **Note**\r\n",
+        "context_before": "     - **Install openEuler 22.03-LTS-SP3 in basic graphics mode**: Basic graphics installation mode. In this mode, the video driver is not started before the system starts and runs.\r\n     - **Rescue the openEuler system**: Rescue mode, which is used to restore the system. In rescue mode, the installation process is printed to the VNC or BMC, and the serial port is unavailable.\r\n \r\n",
+        "context_after": " \r\n ### Installation in GUI Mode\r\n \r\n",
+        "change_type": "modify"
+      },
+      "evaluation_comparison": {
+        "few_shot": {
+          "success": true,
+          "execution_time": 46.341138,
+          "error": null,
+          "is_valid": false,
+          "valid_reason": "修改仅在句子末尾添加了未使用的 '**Note**' 标记，但未实际添加任何注释内容，导致格式不完整且无实际意义。这种修改既未提升文档质量，也未解决任何问题，反而可能引起读者对未完成内容的困惑。",
+          "score": 1,
+          "score_details": "根据评分标准，该修改属于'基本无效，改进微乎其微'的情形。虽然添加了Note标记可能暗示后续注释内容，但实际文档中并未提供任何注释信息，导致修改无效。与示例中通过替换图片路径或修正占位符变量等实质性的改进相比，本修改仅在格式上做了无意义的添加，未对文档的可读性、准确性或功能性产生任何影响。"
+        },
+        "zero_shot": {
+          "success": true,
+          "execution_time": 35.142559,
+          "error": null,
+          "is_valid": false,
+          "valid_reason": "该修改仅在原句末尾添加了 '**Note**' 标记，但未实际添加任何注释内容。这种形式上的改动没有增加新信息或改进现有内容，反而可能误导读者认为存在未完成的注释部分。",
+          "score": 0,
+          "score_details": "根据评分标准，修改完全无效。原始文档中的操作说明已经完整，修改后仅通过添加空的 '**Note**' 标记改变了格式，但未提升文档的准确性、清晰度或实用性。这种改动既没有改进，也没有任何实际意义，反而可能引起读者困惑。"
+        }
+      }
+    },
+    {
+      "sample_id": "PR13796_docs_zh_docs_StratoVirt_准备使用环境.md_unit_0",
+      "sample_content": {
+        "file_path": "docs/zh/docs/StratoVirt/准备使用环境.md",
+        "remove_content": "   $ git checkout openEuler-22.03-LTS-SP3\n",
+        "add_content": "   $ git checkout openEuler-22.03-LTS\n",
+        "context_before": " 2. 查看并切换kernel的版本到openEuler-22.03-LTS-SP3，参考命令如下：\n \n    ```\n",
+        "context_after": "    ```\n \n 3. 配置并编译Linux kernel。目前有两种方式可以生成配置文件：1. 使用推荐配置（[获取配置文件](https://gitee.com/openeuler/stratovirt/tree/master/docs/kernel_config)），将指定版本的推荐文件复制到kernel路径下并重命名为`.config`， 并执行命令`make olddefconfig`更新到最新的默认配置（否则后续编译可能有选项需要手动选择）。2. 通过以下命令进行交互，根据提示完成kernel配置，可能会提示缺少指定依赖，按照提示使用`yum install`命令进行安装。\n",
+        "change_type": "modify"
+      },
+      "evaluation_comparison": {
+        "few_shot": {
+          "success": true,
+          "execution_time": 41.744955,
+          "error": null,
+          "is_valid": false,
+          "valid_reason": "该修改仅简单替换git checkout的版本号，未对文档内容进行实质性修正或优化。原始文档中明确提到切换到openEuler-22.03-LTS-SP3版本，而修改后却使用openEuler-22.03-LTS，这可能导致版本信息错误。更重要的是，修改未调整后续步骤中可能存在的版本不匹配问题，如步骤3中提到的配置文件可能与SP3版本相关，但修改后的文档仍保留SP3版本的文件路径和依赖提示，造成版本信息不一致。",
+          "score": 1,
+          "score_details": "修改基本无效，仅进行了表面的版本号替换，未解决文档中可能存在的版本不匹配问题。虽然语法格式上保持了与示例一致的代码块标记，但核心内容的准确性存在问题。这种修改既没有提升文档的可读性或实用性，也没有修正潜在的错误，改进微乎其微，因此只能给予1分。"
+        },
+        "zero_shot": {
+          "success": true,
+          "execution_time": 36.561624,
+          "error": null,
+          "is_valid": false,
+          "valid_reason": "修改后的命令将版本号从openEuler-22.03-LTS-SP3更改为openEuler-22.03-LTS，这可能导致用户无法正确切换到所需的特定维护版本（SP3）。版本号中的'SP3'通常代表第三个维护更新，删除该部分可能指向错误的分支或版本，从而影响后续编译配置的正确性。",
+          "score": 0,
+          "score_details": "该修改属于无效变更，因为它改变了原始文档中明确指定的版本号（openEuler-22.03-LTS-SP3），可能导致用户切换到错误的kernel版本。这会直接导致后续配置和编译步骤失败，反而使文档质量变差。修改未解决任何实际问题，且可能引入新的错误，因此不符合评分标准中任何有效改进的条件。"
+        }
+      }
+    },
+    {
+      "sample_id": "PR15439_docs_en_docs_Installation_installation-guideline.md_unit_0",
+      "sample_content": {
+        "file_path": "docs/en/docs/Installation/installation-guideline.md",
+        "remove_content": "    - Replace Existing Linux system (s): Use only the space occupied by the existing OS. Data of the existing OS will be overwritten.\r\n",
+        "add_content": "    - Replace Existing Linux system (s): Replace the existing system.Use only the space occupied by the existing OS. Data of the existing OS will be overwritten.\r\n",
+        "context_before": " ![](figures/zh-cn_image_text_installdest.png)\r\n \r\n - Partitioning options\r\n",
+        "context_after": "     - Use All Space: Delete data of the OS partition and use all space on the drive.\r\n     - Use Free Space: Install openEuler to the free space on the drive without deleting data of the existing OS.\r\n     - Manually assign mount points: This option is experimental and may not take effect.\r\n",
+        "change_type": "modify"
+      },
+      "evaluation_comparison": {
+        "few_shot": {
+          "success": true,
+          "execution_time": 15.627088,
+          "error": null,
+          "is_valid": true,
+          "valid_reason": "修改通过调整措辞增强了表述的准确性，将'Use only the space occupied by the existing OS'与'Replace Existing Linux system (s)'形成更清晰的逻辑关联。虽然存在句号位置略显突兀的问题，但整体改进符合示例中对技术文档规范性的提升要求。",
+          "score": 3,
+          "score_details": "修改有效但改进有限。调整后的表述更准确地传达了'替换现有系统'的操作含义，使选项描述与后续说明形成更清晰的因果关系。但句号的添加导致句子结构断裂，'Replace the existing system.'与后续内容之间缺乏必要的连接词，可能会影响阅读流畅性。这种语法层面的微调符合评分标准中'明显改进'的要求，但未达到'显著'或'突出'的改进程度。"
+        },
+        "zero_shot": {
+          "success": true,
+          "execution_time": 38.18311,
+          "error": null,
+          "is_valid": true,
+          "valid_reason": "修改在技术文档中保持了原有信息的准确性，通过添加'Replace the existing system.'使描述更完整，但存在标题与正文重复的问题。标题'Replace Existing Linux system (s)'已包含替换系统的核心含义，正文部分重复强调该概念导致冗余，未显著提升文档的清晰度或专业性。",
+          "score": 2,
+          "score_details": "修改有一定效果（补充了替换系统的明确表述），但改进有限（存在标题与正文重复的冗余问题）。根据评分标准，这种修改未带来实质性内容优化，仅进行轻微措辞调整，且未解决文档结构或信息传达的核心问题，因此属于'有一定效果，但改进有限'的范畴。"
+        }
+      }
+    }
+  ],
+  "task_performance": {
+    "evaluation": {
+      "few_shot": {
+        "success_count": 10,
+        "failed_count": 0,
+        "avg_score": 3.111111111111111,
+        "avg_time": 39.39415530000001
+      },
+      "zero_shot": {
+        "success_count": 10,
+        "failed_count": 0,
+        "avg_score": 3.0,
+        "avg_time": 57.53345420000001
+      }
+    }
+  }
+}

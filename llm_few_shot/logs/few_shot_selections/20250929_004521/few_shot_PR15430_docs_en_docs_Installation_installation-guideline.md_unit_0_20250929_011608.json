@@ -1,0 +1,165 @@
+{
+  "timestamp": "20250929_011608",
+  "unit_id": "PR15430_docs_en_docs_Installation_installation-guideline.md_unit_0",
+  "label_id": 13,
+  "sample": {
+    "pr_number": 15430,
+    "file_path": "docs/en/docs/Installation/installation-guideline.md",
+    "add_content": "On the installation boot menu screen, press **e** to go to the parameter editing screen of the selected option, and press **c** to go to the command line interface (CLI). **Note**\r\n",
+    "remove_content": "On the installation boot menu screen, press **e** to go to the parameter editing screen of the selected option, and press **c** to go to the command line interface (CLI).\r\n",
+    "context_before": "     - **Install openEuler 22.03-LTS-SP3 in basic graphics mode**: Basic graphics installation mode. In this mode, the video driver is not started before the system starts and runs.\r\n     - **Rescue the openEuler system**: Rescue mode, which is used to restore the system. In rescue mode, the installation process is printed to the VNC or BMC, and the serial port is unavailable.\r\n \r\n",
+    "context_after": " \r\n ### Installation in GUI Mode\r\n \r\n",
+    "pre_label": {
+      "label_id": 13,
+      "label_name": "标记-文档标记规范化",
+      "reason": "修改在句末添加了 '**Note**' 标记，但未遵循文档标记的规范格式（如应使用 'Note:' 后接说明内容，或确保标记与上下文逻辑匹配）。该操作属于文档标记语法的不规范使用。"
+    }
+  },
+  "few_shot_examples": [
+    {
+      "pr_number": 248,
+      "file_path": "content/en/docs/Quickstart/quick-start.md",
+      "hunk_header": "@@ -284,7 +284,7 @@ After entering the GUI installation page, perform the following operations to in",
+      "add_content": "    ![](./figures/completing-the-installation.png)\n",
+      "remove_content": "    <img src=\"figures/completing-the-installation.png\" title=\"completing-the-installation\"  />\n",
+      "unit_id": "PR248_content_en_docs_Quickstart_quick-start.md_unit_15",
+      "context_before": "     openEuler has been installed, as shown in  [Figure 14](#en-us_topic_0186390267_en-us_topic_0122145917_fig1429512116338). Click  **Reboot**  to restart the system.\n \n     **Figure  14**  Completing the installation<a name=\"en-us_topic_0186390267_en-us_topic_0122145917_fig1429512116338\"></a>  \n",
+      "context_after": " \n \n ## Viewing System Information\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改符合标签13（标记-文档标记规范化），将HTML的<img>标签规范为Markdown语法的图片标记，并补充了相对路径的./前缀，统一了文档标记格式。",
+        "label_id": "13",
+        "label_name": "标记-文档标记规范化",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "13|||标记-文档标记规范化": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "13",
+      "label_name": "标记-文档标记规范化",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.659034013748169
+    },
+    {
+      "pr_number": 249,
+      "file_path": "docs/en/docs/20.03_LTS/docs/Quickstart/quick-start.md",
+      "hunk_header": "@@ -299,7 +299,7 @@ After entering the GUI installation page, perform the following operations to in",
+      "add_content": "    ![](./figures/completing-the-installation.png)\n",
+      "remove_content": "    <img src=\"figures/completing-the-installation.png\" title=\"completing-the-installation\"  />\n",
+      "unit_id": "PR249_docs_en_docs_20.03_LTS_docs_Quickstart_quick-start.md_unit_14",
+      "context_before": "     openEuler has been installed, as shown in  [Figure 14](#en-us_topic_0186390267_en-us_topic_0122145917_fig1429512116338). Click  **Reboot**  to restart the system.\n \n     **Figure  14**  Completing the installation<a name=\"en-us_topic_0186390267_en-us_topic_0122145917_fig1429512116338\"></a>  \n",
+      "context_after": " \n \n ## Viewing System Information\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改符合标签13（标记-文档标记规范化），修正了Markdown图片语法格式不规范问题，将HTML式的<img>标签统一为标准Markdown语法![](路径)，并补充了相对路径的./前缀，提升了文档标记规范性。",
+        "label_id": "13",
+        "label_name": "标记-文档标记规范化",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "13|||标记-文档标记规范化": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "13",
+      "label_name": "标记-文档标记规范化",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.659034013748169
+    },
+    {
+      "pr_number": 15070,
+      "file_path": "docs/zh/devstation/devstation/安装指导.md",
+      "hunk_header": "@@ -29,7 +33,7 @@",
+      "add_content": "**图 3**  安装引导界面\n",
+      "remove_content": "**图 3**  安装引导界面 `<a name=\"fig1601161484619\"></a>`\n",
+      "unit_id": "PR15070_docs_zh_devstation_devstation_安装指导.md_unit_7",
+      "context_before": " >\n > - 如果60秒内未按任何键，系统将从默认选项“Start openEuler-25.03-DevStation-x86_64-dvd.iso 25.03”自动进入安装界面。\n \n",
+      "context_after": " \n ![img](./figures/3-installation.png)\n \n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改属于标签13（标记-文档标记规范化），移除了不必要的HTML锚点标签，规范化了文档标记格式，提升文档结构规范性。",
+        "label_id": "13",
+        "label_name": "标记-文档标记规范化",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "13|||标记-文档标记规范化": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "13",
+      "label_name": "标记-文档标记规范化",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.6490138173103333
+    },
+    {
+      "pr_number": 3796,
+      "file_path": "docs/zh/docs/Installation/使用kickstart自动化安装.md",
+      "hunk_header": "@@ -178,7 +180,7 @@ TFTP（Trivial File Transfer Protocol，简单文件传输协议），该协议",
+      "add_content": "    2.  启动参数中追加“inst.ks=http://{server_ip}/ks/openEuler-ks.cfg”。\n",
+      "remove_content": "    2.  启动参数中追加“inst.ks=http://server ip/ks/openEuler-ks.cfg”。\n",
+      "unit_id": "PR3796_docs_zh_docs_Installation_使用kickstart自动化安装.md_unit_2",
+      "context_before": " \n 1.  启动系统进入安装选择界面。\n     1.  在“[启动安装](./安装指导.html#启动安装)”中的“安装引导界面”中选择“Install openEuler 20.03 LTS SP3”，并按下“e”键。\n",
+      "context_after": " \n         ![](./figures/startparam.png)\n \n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "符合文件-路径规范标签，修正了路径中的占位符格式，将原始文本'server ip'替换为标准占位符形式'{server_ip}'，使路径描述更规范明确，避免用户直接使用示例文本导致配置错误",
+        "label_id": "13",
+        "label_name": "标记-文档标记规范化",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "13|||标记-文档标记规范化": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "13",
+      "label_name": "标记-文档标记规范化",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.6426219940185547
+    },
+    {
+      "pr_number": 248,
+      "file_path": "content/zh/docs/Quickstart/quick-start.md",
+      "hunk_header": "@@ -289,14 +289,14 @@",
+      "add_content": "    ![](./figures/completeinstall.png)\n",
+      "remove_content": "    <img src=\"figures/完成安装.png\" title=\"完成安装\"  />\n",
+      "unit_id": "PR248_content_zh_docs_Quickstart_quick-start.md_unit_56",
+      "context_before": " \n 6.  安装完成后重启系统。\n \n     openEuler完成安装，如[图14](#zh-cn_topic_0186390267_zh-cn_topic_0122145917_fig1429512116338)所示。单击“重启”后，系统将重新启动。\n \n     **图 14**  完成安装<a name=\"zh-cn_topic_0186390267_zh-cn_topic_0122145917_fig1429512116338\"></a>  \n",
+      "context_after": " \n \n ## 查看系统信息\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "文件名从中文'完成安装.png'改为英文'completeinstall.png'，符合标签15'文件-命名规范'中'文件名语义不当或扩展名错误需要更正'的要求，提升了文件名的国际化兼容性和技术规范性。",
+        "label_id": "13",
+        "label_name": "标记-文档标记规范化",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "13|||标记-文档标记规范化": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "13",
+      "label_name": "标记-文档标记规范化",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.6355675458908081
+    }
+  ]
+}

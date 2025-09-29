@@ -3,17 +3,9 @@
 
 from typing import List, Dict, Optional, Tuple
 
-try:
-    from filters import FilterRule
-    from filters.filter_stats import FilterStats
-except ImportError:
-    from ..filters import FilterRule
-    from ..filters.filter_stats import FilterStats
-
-try:
-    from change_type_detector import ChangeTypeDetector
-except ImportError:
-    from .change_type_detector import ChangeTypeDetector
+from filters import FilterRule
+from filters.filter_stats import FilterStats
+from .change_type_detector import ChangeTypeDetector
 
 class UnitSplitter:
     """单元分割器，负责将复杂diff拆分成多个单位"""

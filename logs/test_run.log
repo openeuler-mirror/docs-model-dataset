@@ -1,0 +1,60 @@
+[2025-09-27 19:10:25] 启动测试运行器...
+[2025-09-27 19:10:25] 运行模块: test_processors
+[2025-09-27 19:10:25] [PASS] test_processors :: splitter:types
+[2025-09-27 19:10:25] [PASS] test_processors :: splitter:stability
+[2025-09-27 19:10:25] [PASS] test_processors :: splitter:stats_dict
+[2025-09-27 19:10:25] [PASS] test_processors :: splitter:change_type
+[2025-09-27 19:10:25] [PASS] test_processors :: splitter:extract_pairs
+[2025-09-27 19:10:25] 运行模块: test_filters
+[2025-09-27 19:10:25] [PASS] test_filters :: type_base:modify_allowed
+[2025-09-27 19:10:25] [PASS] test_filters :: type_base:add_filtered
+[2025-09-27 19:10:25] [PASS] test_filters :: type_base:delete_filtered
+[2025-09-27 19:10:25] [PASS] test_filters :: type_base:unknown_filtered
+[2025-09-27 19:10:25] [PASS] test_filters :: type_base:long_modify_allowed
+[2025-09-27 19:10:25] [PASS] test_filters :: trivial_whitespace:spaces_only
+[2025-09-27 19:10:25] [PASS] test_filters :: trivial_whitespace:leading_trailing_blanks
+[2025-09-27 19:10:25] [PASS] test_filters :: trivial_whitespace:tabs_vs_spaces
+[2025-09-27 19:10:25] [PASS] test_filters :: trivial_whitespace:content_diff
+[2025-09-27 19:10:25] [PASS] test_filters :: trivial_whitespace:line_count_diff_but_equal_ignoring_ws
+[2025-09-27 19:10:25] [PASS] test_filters :: code_block_language_tag:lang_change
+[2025-09-27 19:10:25] [PASS] test_filters :: code_block_language_tag:switch_lang
+[2025-09-27 19:10:25] [PASS] test_filters :: code_block_language_tag:not_code_fence
+[2025-09-27 19:10:25] [PASS] test_filters :: code_block_language_tag:same_tag
+[2025-09-27 19:10:25] [PASS] test_filters :: code_block_language_tag:invalid_marker
+[2025-09-27 19:10:25] [PASS] test_filters :: url_change:query_order
+[2025-09-27 19:10:25] [PASS] test_filters :: url_change:host_diff
+[2025-09-27 19:10:25] [PASS] test_filters :: url_change:path_diff
+[2025-09-27 19:10:25] [PASS] test_filters :: url_change:query_value_diff
+[2025-09-27 19:10:25] [PASS] test_filters :: url_change:non_http
+[2025-09-27 19:10:25] [PASS] test_filters :: file_extension:md_allowed
+[2025-09-27 19:10:25] [PASS] test_filters :: file_extension:py_filtered
+[2025-09-27 19:10:25] [PASS] test_filters :: file_extension:mixed_any_allowed
+[2025-09-27 19:10:25] [PASS] test_filters :: file_extension:no_file_info
+[2025-09-27 19:10:25] [PASS] test_filters :: file_extension:uppercase_md_allowed
+[2025-09-27 19:10:25] [PASS] test_filters :: markdown_heading_level:level_change
+[2025-09-27 19:10:25] [PASS] test_filters :: markdown_heading_level:same_text_diff_level_no_space
+[2025-09-27 19:10:25] [PASS] test_filters :: markdown_heading_level:same_level
+[2025-09-27 19:10:25] [PASS] test_filters :: markdown_heading_level:text_diff
+[2025-09-27 19:10:25] [PASS] test_filters :: markdown_heading_level:non_heading
+[2025-09-27 19:10:25] [PASS] test_filters :: punctuation_change:end_punct_added
+[2025-09-27 19:10:25] [PASS] test_filters :: punctuation_change:cn_en_replacement
+[2025-09-27 19:10:25] [PASS] test_filters :: punctuation_change:multi_non_punct_diff
+[2025-09-27 19:10:25] [PASS] test_filters :: punctuation_change:single_pair
+[2025-09-27 19:10:25] [PASS] test_filters :: punctuation_change:pathological_many_changes
+[2025-09-27 19:10:25] [PASS] test_filters :: list_style_change:unordered_symbol_change
+[2025-09-27 19:10:25] [PASS] test_filters :: list_style_change:ordered_symbol_change
+[2025-09-27 19:10:25] [PASS] test_filters :: list_style_change:ordered_number_change
+[2025-09-27 19:10:25] [PASS] test_filters :: list_style_change:text_change
+[2025-09-27 19:10:25] [PASS] test_filters :: list_style_change:non_list
+[2025-09-27 19:10:25] [PASS] test_filters :: content_length:add_short
+[2025-09-27 19:10:25] [PASS] test_filters :: content_length:delete_short
+[2025-09-27 19:10:25] [PASS] test_filters :: content_length:modify_total_short
+[2025-09-27 19:10:25] [PASS] test_filters :: content_length:both_empty
+[2025-09-27 19:10:25] [PASS] test_filters :: content_length:enough_length
+[2025-09-27 19:10:25] [PASS] test_filters :: trailing_symbol_change:different_trailing
+[2025-09-27 19:10:25] [PASS] test_filters :: trailing_symbol_change:no_trailing_diff
+[2025-09-27 19:10:25] [PASS] test_filters :: trailing_symbol_change:whitespace_trailing
+[2025-09-27 19:10:25] [PASS] test_filters :: trailing_symbol_change:core_diff
+[2025-09-27 19:10:25] [PASS] test_filters :: trailing_symbol_change:empty_vs_space
+[2025-09-27 19:10:25] 总用例: 55  通过: 55  失败: 0  通过率: 100.00%
+[2025-09-27 19:10:25] 已写入测试摘要: /Users/mapleleaf/Downloads/project/docs-model-dataset/logs/test_summary.json

@@ -36,9 +36,10 @@ def ensure_dir(path: str) -> None:
 @dataclass
 class TextLabelItem:
     id: str
-    text: str
+    text: Optional[str]
     label_id: str
     label_name: Optional[str]
+    text_b: Optional[str] = None
 
 
 def load_folds(data_dir: str) -> Dict[str, List[TextLabelItem]]:
@@ -49,12 +50,14 @@ def load_folds(data_dir: str) -> Dict[str, List[TextLabelItem]]:
         items: List[TextLabelItem] = []
         for r in rows:
             tid = r.get("id")
-            text = r.get("text")
-            lid = r.get("label_id") or r.get("label")
+            lid = r.get("label_id")
             lname = r.get("label_name")
-            if tid is None or text is None or lid is None:
+            if tid is None or lid is None:
                 continue
-            items.append(TextLabelItem(id=str(tid), text=str(text), label_id=str(lid), label_name=lname))
+            if r.get("text_a") is not None and r.get("text_b") is not None:
+                items.append(TextLabelItem(id=str(tid), text=str(r.get("text_a")), text_b=str(r.get("text_b")), label_id=str(lid), label_name=lname))
+            elif r.get("text") is not None:
+                items.append(TextLabelItem(id=str(tid), text=str(r.get("text")), label_id=str(lid), label_name=lname))
         folds[f"fold_{i}"] = items
     return folds
 
@@ -77,13 +80,23 @@ class ClassificationDataset(Dataset):
 
     def __getitem__(self, idx: int) -> Dict[str, Any]:
         it = self.items[idx]
-        enc = self.tokenizer(
-            it.text,
-            max_length=self.max_length,
-            padding="max_length",
-            truncation=True,
-            return_tensors="pt",
-        )
+        if it.text_b is not None:
+            enc = self.tokenizer(
+                it.text,
+                it.text_b,
+                max_length=self.max_length,
+                padding="max_length",
+                truncation=True,
+                return_tensors="pt",
+            )
+        else:
+            enc = self.tokenizer(
+                it.text,
+                max_length=self.max_length,
+                padding="max_length",
+                truncation=True,
+                return_tensors="pt",
+            )
         item = {k: v.squeeze(0) for k, v in enc.items()}
         item["labels"] = torch.tensor(self.label2id[it.label_id], dtype=torch.long)
         item["id"] = it.id
@@ -138,10 +151,9 @@ def save_eval_artifacts(output_dir: str, y_true: List[int], y_pred: List[int], i
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Train a Chinese TinyBERT classifier with 4-fold train and 1-fold test")
-    parser.add_argument("--data_dir", type=str, default=os.path.join(os.path.dirname(__file__), "data"))
-    parser.add_argument("--output_dir", type=str, default=os.path.join(os.path.dirname(__file__), "models"))
-    parser.add_argument("--final_model_dir", type=str, default=os.path.join(os.path.dirname(__file__), "models", "final_model"))
+    parser = argparse.ArgumentParser(description="训练分类器：4折训练 + 1折测试")
+    parser.add_argument("--data_dir", type=str, default="data")
+    parser.add_argument("--output_dir", type=str, default="models")
     parser.add_argument("--model_name", type=str, default="bert-base-chinese", help="HF model id (pass your TinyBERT id if available)")
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--batch_size", type=int, default=16)
@@ -157,18 +169,15 @@ def main():
     set_seed(args.seed)
     ensure_dir(args.output_dir)
 
-    # Load folds
     folds = load_folds(args.data_dir)
     train_items = folds["fold_1"] + folds["fold_2"] + folds["fold_3"] + folds["fold_4"]
     test_items = folds["fold_5"]
     if not train_items or not test_items:
         raise SystemExit("训练或测试数据为空，请先生成 fold_*.jsonl")
 
-    # Build labels mapping
     label2id = build_label_mapping(train_items)
-    id2label_strid = {v: k for k, v in label2id.items()}  # maps index -> label_id string
+    id2label_strid = {v: k for k, v in label2id.items()}
 
-    # Load model
     from transformers import AutoTokenizer, AutoConfig, AutoModelForSequenceClassification, Trainer, TrainingArguments
 
     tokenizer = AutoTokenizer.from_pretrained(args.model_name)
@@ -182,55 +191,30 @@ def main():
     )
     model = AutoModelForSequenceClassification.from_pretrained(args.model_name, config=config)
 
-    # Datasets
     train_ds = ClassificationDataset(train_items, tokenizer, label2id, max_length=args.max_length)
     test_ds = ClassificationDataset(test_items, tokenizer, label2id, max_length=args.max_length)
-
-    # Trainer
     warmup_steps = int(len(train_ds) * args.epochs * args.warmup_ratio / args.batch_size)
-    # 尝试使用较新API；若本地transformers版本较旧，降级为兼容参数
-    try:
-        training_args = TrainingArguments(
-            output_dir=args.output_dir,
-            per_device_train_batch_size=args.batch_size,
-            per_device_eval_batch_size=args.batch_size,
-            num_train_epochs=args.epochs,
-            learning_rate=args.lr,
-            weight_decay=args.weight_decay,
-            evaluation_strategy="epoch",
-            save_strategy="epoch",
-            load_best_model_at_end=True,
-            metric_for_best_model="f1_macro",
-            greater_is_better=True,
-            warmup_steps=warmup_steps,
-            fp16=args.fp16,
-            logging_steps=50,
-            save_total_limit=2,
-        )
-    except TypeError:
-        # 回退（不使用 evaluation_strategy/save_strategy 等新参）
-        training_args = TrainingArguments(
-            output_dir=args.output_dir,
-            per_device_train_batch_size=args.batch_size,
-            per_device_eval_batch_size=args.batch_size,
-            num_train_epochs=args.epochs,
-            learning_rate=args.lr,
-            weight_decay=args.weight_decay,
-            warmup_steps=warmup_steps,
-            fp16=args.fp16,
-            logging_steps=50,
-        )
+    training_args = TrainingArguments(
+        output_dir=args.output_dir,
+        per_device_train_batch_size=args.batch_size,
+        per_device_eval_batch_size=args.batch_size,
+        num_train_epochs=args.epochs,
+        learning_rate=args.lr,
+        weight_decay=args.weight_decay,
+        save_strategy="epoch",
+        warmup_steps=warmup_steps,
+        fp16=args.fp16,
+        logging_steps=50,
+        save_total_limit=2,
+    )
 
     trainer = Trainer(
         model=model,
         args=training_args,
         train_dataset=train_ds,
-        eval_dataset=test_ds if args.do_eval else None,
         tokenizer=tokenizer,
-        compute_metrics=compute_metrics_builder(id2label) if args.do_eval else None,
     )
 
-    # Train
     trainer.train()
 
     if args.do_eval:
@@ -246,24 +230,10 @@ def main():
 
         save_eval_artifacts(args.output_dir, y_true, y_pred, id2label, test_items, probs)
 
-    # Save final model & tokenizer to separate directory
-    ensure_dir(args.final_model_dir)
-    
-    # 确保保存的是最佳模型（由于设置了load_best_model_at_end=True，trainer.model应该是最佳模型）
-    trainer.save_model(args.final_model_dir)
-    tokenizer.save_pretrained(args.final_model_dir)
-    with open(os.path.join(args.final_model_dir, "label_mapping.json"), "w", encoding="utf-8") as f:
+    # 保存label映射到输出目录
+    with open(os.path.join(args.output_dir, "label_mapping.json"), "w", encoding="utf-8") as f:
         json.dump({"label2id": label2id, "id2label": id2label}, f, ensure_ascii=False, indent=2)
-    
-    # 额外保存最佳模型的checkpoint信息
-    if hasattr(trainer.state, 'best_model_checkpoint') and trainer.state.best_model_checkpoint:
-        print(f"最佳模型来自checkpoint: {trainer.state.best_model_checkpoint}")
-        with open(os.path.join(args.final_model_dir, "best_checkpoint.txt"), "w", encoding="utf-8") as f:
-            f.write(f"Best checkpoint: {trainer.state.best_model_checkpoint}\n")
-            f.write(f"Best metric: {trainer.state.best_metric}\n")
-
-    print("Training completed. Final model saved to:", args.final_model_dir)
-    print("Training checkpoints saved to:", args.output_dir)
+    print("Training completed. Models saved to:", args.output_dir)
 
 
 if __name__ == "__main__":

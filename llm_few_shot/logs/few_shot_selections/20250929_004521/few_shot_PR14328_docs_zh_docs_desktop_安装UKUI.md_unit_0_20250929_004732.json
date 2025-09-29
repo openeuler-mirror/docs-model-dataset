@@ -1,0 +1,167 @@
+{
+  "timestamp": "20250929_004732",
+  "unit_id": "PR14328_docs_zh_docs_desktop_安装UKUI.md_unit_0",
+  "label_id": 18,
+  "sample": {
+    "pr_number": 14328,
+    "file_path": "docs/zh/docs/desktop/安装UKUI.md",
+    "add_content": "1. 更新dnf安装管理工具所有软件包。\n",
+    "remove_content": "1. 下载 openEuler ISO 镜像并安装系统。\n",
+    "context_before": " \n 安装时，建议新建一个管理员用户。\n \n",
+    "context_after": " \n     ```sh\n     # sudo dnf update\n",
+    "pre_label": {
+      "label_id": 18,
+      "label_name": "表达-冗余精简",
+      "reason": "修改后的句子'更新dnf安装管理工具所有软件包'中存在冗余表达，'安装管理工具'与'dnf'的语义重复（dnf本身即为安装管理工具），应删除冗余部分以提升表述简洁性。"
+    }
+  },
+  "few_shot_examples": [
+    {
+      "pr_number": 11751,
+      "file_path": "docs/zh/docs/desktop/kiran安装手册.md",
+      "hunk_header": "@@ -22,10 +22,11 @@ sudo dnf update",
+      "add_content": "4.设置以图形界面的方式启动，并重启：\n",
+      "remove_content": "4.设置以图形界面的方式启动，并重启（`reboot`）：\n",
+      "unit_id": "PR11751_docs_zh_docs_desktop_kiran安装手册.md_unit_0",
+      "context_before": " sudo dnf -y install kiran-desktop\n ```\n \n",
+      "context_after": " \n ```shell\n systemctl set-default graphical.target\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "符合标签18-表达-冗余精简：删除了括号中的`reboot`命令描述，避免与后文代码块中的systemctl命令产生语义重复，使步骤描述更简洁精炼",
+        "label_id": "18",
+        "label_name": "表达-冗余精简",
+        "label_reason": "多数票=4/5",
+        "error": null,
+        "votes_for_winner": 4,
+        "total_votes": 5,
+        "vote_distribution": {
+          "18|||表达-冗余精简": 4,
+          "7|||标点-中英文标点使用错误": 1
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "18",
+      "label_name": "表达-冗余精简",
+      "label_reason": "多数票=4/5",
+      "similarity": 0.7472233772277832
+    },
+    {
+      "pr_number": 3819,
+      "file_path": "docs/zh/docs/Administration/使用DNF管理软件包.md",
+      "hunk_header": "@@ -585,7 +585,7 @@ Total download size: 3.1 M",
+      "add_content": "如果您需要升级软件包组，在root权限下执行如下命令：\n",
+      "remove_content": "类似的，如果您需要升级软件包组，在root权限下执行如下命令：\n",
+      "unit_id": "PR3819_docs_zh_docs_Administration_使用DNF管理软件包.md_unit_0",
+      "context_before": " Is this ok [y/N]:\n ```\n \n",
+      "context_after": " \n ```\n dnf group update group_name\n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "符合标签18 '表达-冗余精简'，删除了冗余的引导词'类似的'，使表达更简洁直接，符合技术文档精简表述的要求",
+        "label_id": "18",
+        "label_name": "表达-冗余精简",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "18|||表达-冗余精简": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "18",
+      "label_name": "表达-冗余精简",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.7109715342521667
+    },
+    {
+      "pr_number": 13758,
+      "file_path": "docs/zh/docs/desktop/HA的安装与部署.md",
+      "hunk_header": "@@ -21,7 +21,7 @@",
+      "add_content": "- 环境准备：需要至少两台安装了 openEuler 的物理机/虚拟机（现以两台为例），安装方法参考《[安装指南](../Installation/installation.md)》。\n",
+      "remove_content": "- 环境准备：需要至少两台安装了openEuler 20.03 LTS SP2的物理机/虚拟机（现以两台为例），安装方法参考《[安装指南](../Installation/installation.md)》。\n",
+      "unit_id": "PR13758_docs_zh_docs_desktop_HA的安装与部署.md_unit_214",
+      "context_before": " \n ## 安装与部署\n \n",
+      "context_after": " \n ### 修改主机名称及/etc/hosts文件\n \n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改前内容包含具体的openEuler版本号'20.03 LTS SP2'，而修改后删除冗余版本信息，符合标签18（表达-冗余精简）中'删除重复内容并精简表述'的要求。该修改优化了表达冗余，使语句更简洁通用，同时不造成信息缺失，具有普适优化价值。",
+        "label_id": "18",
+        "label_name": "表达-冗余精简",
+        "label_reason": "多数票=4/5",
+        "error": null,
+        "votes_for_winner": 4,
+        "total_votes": 5,
+        "vote_distribution": {
+          "18|||表达-冗余精简": 4,
+          "17|||表达-语义优化": 1
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "18",
+      "label_name": "表达-冗余精简",
+      "label_reason": "多数票=4/5",
+      "similarity": 0.6753107309341431
+    },
+    {
+      "pr_number": 4014,
+      "file_path": "docs/en/docs/desktop/installing-Xfce.md",
+      "hunk_header": "@@ -6,64 +6,72 @@ Xfce supports the x86\\_64 and AArch64 architectures.",
+      "add_content": "2. Install the font library.\n\n   ```shell\n",
+      "remove_content": "2. Run the following command to install the font library:\n   \n   ```\n",
+      "unit_id": "PR4014_docs_en_docs_desktop_installing-Xfce.md_unit_72",
+      "context_before": "    sudo dnf update\n    ```\n \n",
+      "context_after": "    sudo dnf install dejavu-fonts liberation-fonts gnu-*-fonts google-*-fonts\n    ```\n \n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改符合标签14（标记-代码块规范）和标签18（表达-冗余精简）。1. 补充代码块语言标识```shell符合代码块规范要求；2. 将'Run the following command to install...'简化为'Install...'去除了冗余表达，提升语句简洁性，属于具有普适价值的表达优化。",
+        "label_id": "18",
+        "label_name": "表达-冗余精简",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "18|||表达-冗余精简": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "18",
+      "label_name": "表达-冗余精简",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.671913743019104
+    },
+    {
+      "pr_number": 1219,
+      "file_path": "docs/zh/docs/KubeOS/安装与部署.md",
+      "hunk_header": "@@ -12,7 +34,7 @@",
+      "add_content": "* 操作系统：openEuler 21.09 \n",
+      "remove_content": "* 操作系统：openEuler 21.09 x86\n",
+      "unit_id": "PR1219_docs_zh_docs_KubeOS_安装与部署.md_unit_9",
+      "context_before": " \n ### 软件要求\n \n",
+      "context_after": " \n ### 环境准备\n \n",
+      "change_type": "modify",
+      "evaluation": {
+        "is_valid": true,
+        "valid_reason": "修改符合标签18（表达-冗余精简），删除了不必要的'x86'冗余信息，使系统要求描述更简洁准确，避免了因架构信息冗余导致的歧义或维护成本",
+        "label_id": "18",
+        "label_name": "表达-冗余精简",
+        "label_reason": "多数票=5/5",
+        "error": null,
+        "votes_for_winner": 5,
+        "total_votes": 5,
+        "vote_distribution": {
+          "18|||表达-冗余精简": 5
+        },
+        "category": "auto_pass"
+      },
+      "label_id": "18",
+      "label_name": "表达-冗余精简",
+      "label_reason": "多数票=5/5",
+      "similarity": 0.660054087638855
+    }
+  ]
+}

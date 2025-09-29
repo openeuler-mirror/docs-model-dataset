@@ -25,31 +25,22 @@ class FileExtensionFilter(FilterRule):
         if not hunk_changes:
             return False  # 如果没有hunk_changes信息，不过滤
         
-        # 查找包含文件路径的hunk信息
-        file_path = None
-        
-        # 方法1: 从hunk_changes中查找file_path
+        # 扫描所有 hunk 的 file_path；若任一允许，则不过滤
+        allowed_exts = [ext.lower() for ext in self.allowed_extensions]
+        file_paths = []
         for hunk in hunk_changes:
-            if 'file_path' in hunk:
-                file_path = hunk['file_path']
-                break
+            if isinstance(hunk, dict) and 'file_path' in hunk:
+                file_paths.append(hunk['file_path'])
         
-        # 方法2: 如果hunk_changes是unit数据，直接查找file_path
-        if not file_path and len(hunk_changes) > 0:
-            # 检查第一个元素是否包含file_path（可能是unit数据）
-            first_item = hunk_changes[0]
-            if isinstance(first_item, dict) and 'file_path' in first_item:
-                file_path = first_item['file_path']
-        
-        # 如果没有找到文件路径，不过滤
-        if not file_path:
+        if not file_paths:
             return False
         
-        # 获取文件扩展名
-        _, file_extension = os.path.splitext(file_path)
+        for fp in file_paths:
+            _, ext = os.path.splitext(fp)
+            if ext.lower() in allowed_exts:
+                return False
         
-        # 检查文件扩展名是否在允许列表中
-        return file_extension.lower() not in [ext.lower() for ext in self.allowed_extensions]
+        return True
     
     def get_filter_reason(self) -> str:
         """获取过滤原因"""
