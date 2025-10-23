@@ -642,7 +642,7 @@ unit_id: {sample.get('unit_id')}
             f.write(f"- 无效修改: {total - valid_count} ({(total-valid_count)/total*100:.1f}%)\n")
             f.write(f"- 处理错误: {error_count}\n\n")
             
-            f.write("## 标签分布\n")
+            f.write("## 标签分布(有效修改)\n")
             if label_distribution:
                 for label_id, count in sorted(label_distribution.items(), key=lambda x: int(x[0])):
                     label_name = label_id_to_name.get(label_id, "")
