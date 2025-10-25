@@ -1,0 +1,299 @@
+{
+  "total": 55,
+  "passed": 55,
+  "failed": 0,
+  "modules": [
+    {
+      "module": "test_processors",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "splitter:types",
+          "passed": true,
+          "details": "valid=1 rejected=1"
+        },
+        {
+          "name": "splitter:stability",
+          "passed": true,
+          "details": ""
+        },
+        {
+          "name": "splitter:stats_dict",
+          "passed": true,
+          "details": ""
+        },
+        {
+          "name": "splitter:change_type",
+          "passed": true,
+          "details": ""
+        },
+        {
+          "name": "splitter:extract_pairs",
+          "passed": true,
+          "details": ""
+        }
+      ]
+    },
+    {
+      "module": "test_filters",
+      "total": 50,
+      "passed": 50,
+      "failed": 0,
+      "cases": [
+        {
+          "name": "type_base:modify_allowed",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "type_base:add_filtered",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "type_base:delete_filtered",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "type_base:unknown_filtered",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "type_base:long_modify_allowed",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "trivial_whitespace:spaces_only",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "trivial_whitespace:leading_trailing_blanks",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "trivial_whitespace:tabs_vs_spaces",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "trivial_whitespace:content_diff",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "trivial_whitespace:line_count_diff_but_equal_ignoring_ws",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "code_block_language_tag:lang_change",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "code_block_language_tag:switch_lang",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "code_block_language_tag:not_code_fence",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "code_block_language_tag:same_tag",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "code_block_language_tag:invalid_marker",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "url_change:query_order",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "url_change:host_diff",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "url_change:path_diff",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "url_change:query_value_diff",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "url_change:non_http",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "file_extension:md_allowed",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "file_extension:py_filtered",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "file_extension:mixed_any_allowed",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "file_extension:no_file_info",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "file_extension:uppercase_md_allowed",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "markdown_heading_level:level_change",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "markdown_heading_level:same_text_diff_level_no_space",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "markdown_heading_level:same_level",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "markdown_heading_level:text_diff",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "markdown_heading_level:non_heading",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "punctuation_change:end_punct_added",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "punctuation_change:cn_en_replacement",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "punctuation_change:multi_non_punct_diff",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "punctuation_change:single_pair",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "punctuation_change:pathological_many_changes",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "list_style_change:unordered_symbol_change",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "list_style_change:ordered_symbol_change",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "list_style_change:ordered_number_change",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "list_style_change:text_change",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "list_style_change:non_list",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "content_length:add_short",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "content_length:delete_short",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "content_length:modify_total_short",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "content_length:both_empty",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "content_length:enough_length",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "trailing_symbol_change:different_trailing",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "trailing_symbol_change:no_trailing_diff",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "trailing_symbol_change:whitespace_trailing",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "trailing_symbol_change:core_diff",
+          "passed": true,
+          "details": "ok"
+        },
+        {
+          "name": "trailing_symbol_change:empty_vs_space",
+          "passed": true,
+          "details": "ok"
+        }
+      ]
+    }
+  ],
+  "pass_rate": 100.0
+}
